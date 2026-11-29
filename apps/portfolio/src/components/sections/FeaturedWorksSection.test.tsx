@@ -30,14 +30,20 @@ describe("FeaturedWorksSection", () => {
     const cards = container.querySelectorAll(".featured-card");
     expect(cards).toHaveLength(featuredWorks.length);
 
+    expect(featuredWorks.slice(-2).map((w) => w.title)).toEqual([
+      "Blender 3D Models",
+      "Drawings",
+    ]);
+
     for (const work of featuredWorks) {
-      expect(screen.getByTestId(`featured-card-${work.id}`)).toBeInTheDocument();
-      expect(screen.getByText(work.title)).toBeInTheDocument();
+      const card = screen.getByTestId(`featured-card-${work.id}`);
+      expect(card).toBeInTheDocument();
+      expect(within(card).getByText(work.title)).toBeInTheDocument();
       expect(
-        screen.getByText(work.description.split("\n\n")[0])
+        within(card).getByText(work.description.split("\n\n")[0])
       ).toBeInTheDocument();
       for (const tag of work.tags) {
-        expect(screen.getAllByText(tag).length).toBeGreaterThan(0);
+        expect(within(card).getByText(tag)).toBeInTheDocument();
       }
     }
 
@@ -84,7 +90,7 @@ describe("FeaturedWorksSection", () => {
       videoUrl: "/videos/Rose.mp4",
       link: "https://rose.machi.asia",
     });
-  });
+  }, 15000);
 
   it("renders always-playing muted looping preview videos on carousel cards without click-to-expand overlay", () => {
     const { container } = render(

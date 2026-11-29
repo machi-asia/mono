@@ -1,76 +1,89 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import ThreeDShowcaseSection from "./ThreeDShowcaseSection";
-import { SHOWCASE_3D_MODELS } from "../../data/showcase-media";
 
 describe("ThreeDShowcaseSection", () => {
-    afterEach(() => {
-        cleanup();
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("renders Verge3D 3D Showcase with handmade sketch-to-mesh description, badges, and no eyebrow/tooltip or tracking/recenter controls", () => {
+    render(<ThreeDShowcaseSection />);
+
+    expect(screen.getByTestId("three-d-showcase-section")).toHaveAttribute("id", "3d-showcase");
+    expect(screen.getByRole("heading", { name: /3D Showcase/i })).toBeInTheDocument();
+    expect(screen.getByTestId("three-d-parallax-panel-left")).toBeInTheDocument();
+    expect(screen.getByTestId("three-d-parallax-panel-right")).toBeInTheDocument();
+    expect(screen.getByTestId("three-d-invert-panel")).toHaveStyle({
+      mixBlendMode: "difference",
+    });
+    expect(screen.getByTestId("three-d-marquee")).toBeInTheDocument();
+
+    expect(
+      screen.getByText(/Handmade from rough sketch to sculpted mesh with custom-made Blender shaders/i)
+    ).toBeInTheDocument();
+
+    const iframe = screen.getByTestId("interactive-3d-iframe");
+    expect(iframe).toHaveAttribute("src", "/models/girl/index.html");
+
+    for (const label of ["Handmade Mesh", "Custom Shaders", "Verge3D", "Eye Tracking"]) {
+      expect(screen.getByText(label)).toBeInTheDocument();
+    }
+
+    expect(screen.queryByText(/Interactive 3D Studio/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "How 3D eye tracking works" })
+    ).not.toBeInTheDocument();
+
+    expect(screen.queryByTestId("toggle-eye-tracking")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("recenter-avatar")).not.toBeInTheDocument();
+  });
+
+  it("switches between Rendered, Mesh, and Wireframe modes and posts v3d:setMode to the iframe", () => {
+    render(<ThreeDShowcaseSection />);
+
+    const iframe = screen.getByTestId("interactive-3d-iframe") as HTMLIFrameElement;
+    const mockPostMessage = vi.fn();
+    Object.defineProperty(iframe, "contentWindow", {
+      value: { postMessage: mockPostMessage },
+      configurable: true,
     });
 
-    beforeEach(() => {
-        vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
-            return setTimeout(() => cb(performance.now()), 16) as unknown as number;
-        });
-        vi.stubGlobal("cancelAnimationFrame", (id: number) => clearTimeout(id));
-    });
+    const avatar = screen.getByTestId("interactive-3d-avatar");
+    const renderedBtn = screen.getByTestId("render-mode-rendered");
+    const meshBtn = screen.getByTestId("render-mode-mesh");
+    const wireframeBtn = screen.getByTestId("render-mode-wireframe");
 
-    it("renders borderless 3D Showcase heading, parallax panels, inverted panel, 4 model tabs, render mode toggles, and stage", () => {
-        render(<ThreeDShowcaseSection />);
+    expect(renderedBtn).toHaveAttribute("aria-pressed", "true");
+    expect(meshBtn).toHaveAttribute("aria-pressed", "false");
+    expect(wireframeBtn).toHaveAttribute("aria-pressed", "false");
+    expect(avatar).toHaveAttribute("data-render-mode", "rendered");
 
-        expect(screen.getByRole("heading", { name: /3D Showcase/i })).toBeInTheDocument();
-        expect(screen.getByTestId("interactive-3d-stage")).toBeInTheDocument();
-        expect(screen.getByTestId("three-d-parallax-panel-left")).toBeInTheDocument();
-        expect(screen.getByTestId("three-d-parallax-panel-right")).toBeInTheDocument();
-        expect(screen.getByTestId("three-d-invert-panel")).toHaveStyle({ mixBlendMode: "difference" });
+    fireEvent.click(meshBtn);
+    expect(meshBtn).toHaveAttribute("aria-pressed", "true");
+    expect(renderedBtn).toHaveAttribute("aria-pressed", "false");
+    expect(avatar).toHaveAttribute("data-render-mode", "mesh");
+    expect(mockPostMessage).toHaveBeenCalledWith(
+      { type: "v3d:setMode", mode: "mesh" },
+      expect.any(String)
+    );
 
-        for (const model of SHOWCASE_3D_MODELS) {
-            expect(screen.getByTestId(`model-tab-${model.id}`)).toHaveTextContent(model.title);
-        }
+    fireEvent.click(wireframeBtn);
+    expect(wireframeBtn).toHaveAttribute("aria-pressed", "true");
+    expect(meshBtn).toHaveAttribute("aria-pressed", "false");
+    expect(avatar).toHaveAttribute("data-render-mode", "wireframe");
+    expect(mockPostMessage).toHaveBeenCalledWith(
+      { type: "v3d:setMode", mode: "wireframe" },
+      expect.any(String)
+    );
 
-        expect(screen.getByTestId("render-mode-shaded")).toBeInTheDocument();
-        expect(screen.getByTestId("render-mode-wireframe")).toBeInTheDocument();
-        expect(screen.getByTestId("render-mode-vertex")).toBeInTheDocument();
-    });
-
-    it("switches active 3D model preset and description when a model tab is clicked", () => {
-        render(<ThreeDShowcaseSection />);
-
-        const secondModel = SHOWCASE_3D_MODELS[1];
-        const stage = screen.getByTestId("interactive-3d-stage");
-
-        fireEvent.click(screen.getByTestId(`model-tab-${secondModel.id}`));
-        expect(screen.getByTestId(`model-tab-${secondModel.id}`)).toHaveAttribute("aria-selected", "true");
-        expect(stage).toHaveAttribute("data-preset", secondModel.preset);
-        expect(screen.getByText(secondModel.description)).toBeInTheDocument();
-    });
-
-    it("switches render modes between Shaded, Wireframe, and Vertex", () => {
-        render(<ThreeDShowcaseSection />);
-
-        const stage = screen.getByTestId("interactive-3d-stage");
-
-        const wireframeBtn = screen.getByTestId("render-mode-wireframe");
-        fireEvent.click(wireframeBtn);
-        expect(wireframeBtn).toHaveAttribute("aria-pressed", "true");
-        expect(stage).toHaveAttribute("data-render-mode", "wireframe");
-
-        const vertexBtn = screen.getByTestId("render-mode-vertex");
-        fireEvent.click(vertexBtn);
-        expect(vertexBtn).toHaveAttribute("aria-pressed", "true");
-        expect(stage).toHaveAttribute("data-render-mode", "vertex");
-
-        const shadedBtn = screen.getByTestId("render-mode-shaded");
-        fireEvent.click(shadedBtn);
-        expect(shadedBtn).toHaveAttribute("aria-pressed", "true");
-        expect(stage).toHaveAttribute("data-render-mode", "shaded");
-    });
-
-    it("increments bump count when clicking the 3D stage", () => {
-        render(<ThreeDShowcaseSection />);
-
-        const stage = screen.getByTestId("interactive-3d-stage");
-        fireEvent.click(stage);
-        expect(stage).toHaveAttribute("data-bump-count", "1");
-    });
+    fireEvent.click(renderedBtn);
+    expect(renderedBtn).toHaveAttribute("aria-pressed", "true");
+    expect(avatar).toHaveAttribute("data-render-mode", "rendered");
+    expect(mockPostMessage).toHaveBeenCalledWith(
+      { type: "v3d:setMode", mode: "rendered" },
+      expect.any(String)
+    );
+  });
 });

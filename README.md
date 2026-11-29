@@ -12,7 +12,7 @@ Turborepo-based monorepo for all Machi Asia applications and shared packages.
 | `calculator` | Multi-game production calculator with interactive recipe tree graph (styled throughput edge labels) and factory rate planner, a sortable item catalog (name/category carets) in gallery or list view, and per-item last-updated tracking |
 | `docs` | Documentation site — developer knowledge base, wiki articles, ADRs, component library showcases, and user manuals |
 | `hells-forge` | High-performance 2D multiplayer exploration space powered by Pixi.js, spatial circle collisions, WASD movement, and `@mono/sync` |
-| `portfolio` | Personal portfolio landing page utilizing @mono/components transparent scroll sections and showcase galleries |
+| `portfolio` | Personal portfolio landing page utilizing `@mono/components` transparent scroll sections, showcase galleries, and an interactive Verge3D 3D avatar showcase with cursor-driven eye tracking |
 | `terra-price` | Philippines agricultural food price predictor powered by a pure TypeScript 4-layer ReLU neural network, interactive Leaflet map, and Supabase datasets (`terraprice.machi.asia`) |
 | `mmm` | Collaborative Minecraft Mod Manager with Modrinth v2 integration, local JAR SHA-1 matching, orphaned dependency cleanup, and version control logs (`mmm.machi.asia`) |
 | `notes` | Tabbed split-pane Markdown workspace with interactive SVG knowledge graph, folder tree, bidirectional relations, and AI note generation (`notes.machi.asia`) |

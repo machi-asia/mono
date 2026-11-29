@@ -1,27 +1,11 @@
 import { describe, it, expect } from "vitest";
 import {
-  HERO_3D_CONFIG,
   MAIN_SHOWREEL,
   SHOWREEL_BENTO_VIDEOS,
-  SHOWCASE_3D_MODELS,
   RENDER_STILLS,
-  type GeometryPreset3D,
-  type RenderMode3D,
 } from "./showcase-media";
 
 describe("showcase-media data contract", () => {
-  it("exports valid HERO_3D_CONFIG defaults", () => {
-    expect(HERO_3D_CONFIG).toEqual({
-      preset: "torus-knot",
-      modelUrl: undefined,
-      renderMode: "shaded",
-      scrollRotationYFactor: 0.004,
-      scrollRotationXFactor: 0.002,
-      bumpScale: 1.28,
-      bumpImpulseSpeed: 0.35,
-    });
-  });
-
   it("exports MAIN_SHOWREEL with expected metadata and assets", () => {
     expect(MAIN_SHOWREEL).toMatchObject({
       index: "00",
@@ -60,31 +44,6 @@ describe("showcase-media data contract", () => {
       expect(["wide", "tall", "standard"]).toContain(item.span);
       expect(item.tags.length).toBeGreaterThan(0);
       expect(item.description.length).toBeGreaterThan(10);
-    }
-  });
-
-  it("exports 4 SHOWCASE_3D_MODELS covering all geometry presets", () => {
-    expect(SHOWCASE_3D_MODELS).toHaveLength(4);
-
-    const expectedPresets: GeometryPreset3D[] = [
-      "torus-knot",
-      "icosahedron-core",
-      "octahedron-lattice",
-      "cyber-gyroid",
-    ];
-    const validModes: RenderMode3D[] = ["shaded", "wireframe", "vertex"];
-
-    expect(SHOWCASE_3D_MODELS.map((m) => m.preset)).toEqual(expectedPresets);
-
-    for (const model of SHOWCASE_3D_MODELS) {
-      expect(validModes).toContain(model.defaultMode);
-      expect(model).toHaveProperty("modelUrl");
-      expect(model.specs.vertices.length).toBeGreaterThan(0);
-      expect(model.specs.faces.length).toBeGreaterThan(0);
-      expect(model.specs.topology.length).toBeGreaterThan(0);
-      expect(model.specs.engine.length).toBeGreaterThan(0);
-      expect(model.previewVideoUrl).toMatch(/^\/videos\/.+\.mp4$/);
-      expect(model.previewImageUrl).toMatch(/^\/images\/.+\.webp$/);
     }
   });
 

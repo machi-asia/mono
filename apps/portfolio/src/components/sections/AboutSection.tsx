@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion } from "framer-motion";
 import { Briefcase, Code, Award, GraduationCap, Maximize2 } from "lucide-react";
 import Card from "../Card";
 import Dialog from "../Dialog";
@@ -22,40 +22,6 @@ interface SelectedDiploma {
     images: string[];
 }
 
-const MANIFESTO_TEXT =
-    "Our software engineering practice builds scalable architecture, robust distributed backends, and intuitive reactive interfaces. Driven by curiosity and craft, we believe enduring technical solutions synchronize deep systems analysis with thoughtful aesthetic restraint.";
-
-const MANIFESTO_WORDS = MANIFESTO_TEXT.split(" ");
-
-interface ManifestoWordProps {
-    word: string;
-    index: number;
-    total: number;
-    progress: MotionValue<number>;
-}
-
-function ManifestoWord({ word, index, total, progress }: ManifestoWordProps) {
-    const start = (index / total) * 0.72;
-    const end = Math.min(start + 0.28, 1);
-    const opacity = useTransform(progress, [start, end], [0.45, 1]);
-    const y = useTransform(progress, [start, end], [6, 0]);
-
-    return (
-        <motion.span
-            data-testid="manifesto-word"
-            style={{
-                opacity,
-                y,
-                display: "inline-block",
-                marginRight: "0.28em",
-                willChange: "opacity, transform",
-            }}
-        >
-            {word}
-        </motion.span>
-    );
-}
-
 export default function AboutSection({
     repos = [],
     certificates = [],
@@ -63,16 +29,6 @@ export default function AboutSection({
     education = [],
 }: AboutSectionProps = {}) {
     const [selectedDiploma, setSelectedDiploma] = useState<SelectedDiploma | null>(null);
-    const manifestoRef = useRef<HTMLDivElement | null>(null);
-
-    const { scrollYProgress } = useScroll({
-        target: manifestoRef,
-        offset: ["start 0.85", "end 0.35"],
-    });
-
-    const backingPanelY = useTransform(scrollYProgress, [0, 1], [-24, 32]);
-    const invertSlabX = useTransform(scrollYProgress, [0, 1], ["-12%", "64%"]);
-    const invertSlabY = useTransform(scrollYProgress, [0, 1], ["12%", "76%"]);
 
     const { formattedExperience, formattedExperienceLong } = useMemo(() => {
         if (!workCompanies || workCompanies.length === 0) {
@@ -100,80 +56,6 @@ export default function AboutSection({
                 border: "none",
             }}
         >
-            {/* Scroll-Scrubbed Engineering Manifesto Stage */}
-            <div
-                ref={manifestoRef}
-                className="sp-editorial-intro-layout"
-                style={{
-                    position: "relative",
-                    zIndex: 2,
-                    borderBottom: "none",
-                }}
-            >
-                {/* Graphite Parallax Backing Panel */}
-                <motion.div
-                    aria-hidden="true"
-                    data-testid="about-parallax-panel"
-                    style={{
-                        position: "absolute",
-                        top: "14%",
-                        right: "-3%",
-                        width: "74%",
-                        height: "76%",
-                        backgroundColor: "var(--shade-graphite, #17171d)",
-                        y: backingPanelY,
-                        pointerEvents: "none",
-                        willChange: "transform",
-                        zIndex: 0,
-                    }}
-                />
-
-                <div className="sp-editorial-left" style={{ position: "relative", zIndex: 2 }}>
-                    <div className="sp-editorial-pinned-name">Angelo Kamachi</div>
-                </div>
-
-                <div className="sp-editorial-right" style={{ position: "relative", zIndex: 2 }}>
-                    {/* Scroll-Driven Inverted Slab Inverting Manifesto Words */}
-                    <motion.div
-                        aria-hidden="true"
-                        data-testid="about-parallax-invert-shape"
-                        className="invert-blend-shape"
-                        style={{
-                            position: "absolute",
-                            top: invertSlabY,
-                            left: invertSlabX,
-                            width: "clamp(130px, 18vw, 230px)",
-                            height: "52px",
-                            borderRadius: "9999px",
-                            backgroundColor: "var(--shade-inversion, #f4f4f0)",
-                            mixBlendMode: "difference",
-                            pointerEvents: "none",
-                            willChange: "transform",
-                            zIndex: 4,
-                        }}
-                    />
-
-                    <p
-                        className="sp-editorial-statement"
-                        style={{
-                            position: "relative",
-                            zIndex: 2,
-                            color: "var(--shade-inversion, #f4f4f0)",
-                        }}
-                    >
-                        {MANIFESTO_WORDS.map((word, idx) => (
-                            <ManifestoWord
-                                key={`${word}-${idx}`}
-                                word={word}
-                                index={idx}
-                                total={MANIFESTO_WORDS.length}
-                                progress={scrollYProgress}
-                            />
-                        ))}
-                    </p>
-                </div>
-            </div>
-
             {/* Split Stage: Profile & Borderless Stats on Left, Education Timeline on Right */}
             <div className="sp-about-split-stage" style={{ position: "relative", zIndex: 2 }}>
                 <div className="sp-about-pinned-col">

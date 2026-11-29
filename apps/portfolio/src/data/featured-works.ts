@@ -51,54 +51,6 @@ Built as rapid, playable vertical slices exploring responsive character controll
         link: "https://github.com/kamachi-dev",
     },
     {
-        id: "work3",
-        title: "Blender 3D Models",
-        description: `Portfolio of 3D models created using Blender, demonstrating low-poly and high-poly modeling, UV unwrapping, texturing, and rendering.
-
-### Overview & Workflow
-A curated body of hard-surface props, stylized assets, and sculpted studies crafted end-to-end in Blender—from initial blockout and topology cleanup through UV packing, baking, and look-dev lighting.
-
-### Key Highlights
-- **Production Topology**: Clean quad-flow modeling for subdivision surfaces alongside decimated, game-ready low-poly LOD meshes.
-- **UV & Material Authoring**: Non-overlapping UV layouts paired with procedural shader nodes and baked normal, roughness, and ambient occlusion maps.
-- **Engine-Ready Export**: Standardized scale, origin pivots, and PBR material channels verified for direct import into Unity and web 3D viewers.
-
-> [!NOTE]
-> All 3D assets are optimized for real-time game engines like Unity.
-
-| Art Asset | Workflow | Output Format |
-|---|---|---|
-| **3D Modeling** | Blender | FBX / OBJ |
-| **Texturing** | UV unwrapping & procedural shaders | PBR Textures |`,
-        videoUrl: "/videos/Blender.mp4",
-        tags: ["Blender", "3D Modeling", "Texturing"],
-        link: "https://github.com/kamachi-dev",
-    },
-    {
-        id: "work4",
-        title: "Drawings",
-        description: `Artistic hobby and digital illustrations created to equip game projects and UI mockups with custom assets and original concept art.
-
-### Overview & Creative Process
-Original character studies, anatomical sketches, and illustrated visual assets produced to give personal software and game prototypes a cohesive, hand-crafted aesthetic without relying on generic stock media.
-
-### Key Highlights
-- **Concept-to-Asset Pipeline**: Gesture thumbnails and value studies refined into clean line art, layered shading, and reusable visual props.
-- **Game & UI Integration**: Prepared with transparent alpha channels and balanced contrast ratios so illustrations integrate cleanly into HUDs, splash screens, and dark-mode interfaces.
-- **Style Exploration**: Spans painterly portrait studies, monochrome ink silhouettes, and crisp stylized sprites.
-
-> [!TIP]
-> Digital art assets are drawn natively and exported as high-resolution PNGs.
-
-| Discipline | Focus | Deliverable |
-|---|---|---|
-| **Concept Art** | Character & Anatomy Studies | Layered Digital Illustrations |
-| **UI & Game Assets** | Custom Sprites & Silhouettes | Transparent High-Res PNGs |`,
-        videoUrl: "/videos/Drawings.mp4",
-        tags: ["Art", "Media"],
-        link: "https://github.com/kamachi-dev",
-    },
-    {
         id: "work5",
         title: "TerraPrice",
         description: `Spatial AI agricultural food price forecaster predicting regional market prices across the Philippines via WebGL2 GPU heatmaps and Matérn-3/2 Regression Kriging.
@@ -209,5 +161,53 @@ Combines Supabase-backed conversation history and memory tools with built-in sla
         videoUrl: "/videos/Rose.mp4",
         tags: ["Next.js", "Capacitor", "AI Agent", "Voice AI"],
         link: "https://rose.machi.asia",
+    },
+    {
+        id: "work3",
+        title: "Blender 3D Models",
+        description: `Portfolio of 3D models created using Blender, demonstrating low-poly and high-poly modeling, UV unwrapping, texturing, and rendering.
+
+### Overview & Workflow
+A curated body of hard-surface props, stylized assets, and sculpted studies crafted end-to-end in Blender—from initial blockout and topology cleanup through UV packing, baking, and look-dev lighting.
+
+### Key Highlights
+- **Production Topology**: Clean quad-flow modeling for subdivision surfaces alongside decimated, game-ready low-poly LOD meshes.
+- **UV & Material Authoring**: Non-overlapping UV layouts paired with procedural shader nodes and baked normal, roughness, and ambient occlusion maps.
+- **Engine-Ready Export**: Standardized scale, origin pivots, and PBR material channels verified for direct import into Unity and web 3D viewers.
+
+> [!NOTE]
+> All 3D assets are optimized for real-time game engines like Unity.
+
+| Art Asset | Workflow | Output Format |
+|---|---|---|
+| **3D Modeling** | Blender | FBX / OBJ |
+| **Texturing** | UV unwrapping & procedural shaders | PBR Textures |`,
+        videoUrl: "/videos/Blender.mp4",
+        tags: ["Blender", "3D Modeling", "Texturing"],
+        link: "https://github.com/kamachi-dev",
+    },
+    {
+        id: "work4",
+        title: "Drawings",
+        description: `Artistic hobby and digital illustrations created to equip game projects and UI mockups with custom assets and original concept art.
+
+### Overview & Creative Process
+Original character studies, anatomical sketches, and illustrated visual assets produced to give personal software and game prototypes a cohesive, hand-crafted aesthetic without relying on generic stock media.
+
+### Key Highlights
+- **Concept-to-Asset Pipeline**: Gesture thumbnails and value studies refined into clean line art, layered shading, and reusable visual props.
+- **Game & UI Integration**: Prepared with transparent alpha channels and balanced contrast ratios so illustrations integrate cleanly into HUDs, splash screens, and dark-mode interfaces.
+- **Style Exploration**: Spans painterly portrait studies, monochrome ink silhouettes, and crisp stylized sprites.
+
+> [!TIP]
+> Digital art assets are drawn natively and exported as high-resolution PNGs.
+
+| Discipline | Focus | Deliverable |
+|---|---|---|
+| **Concept Art** | Character & Anatomy Studies | Layered Digital Illustrations |
+| **UI & Game Assets** | Custom Sprites & Silhouettes | Transparent High-Res PNGs |`,
+        videoUrl: "/videos/Drawings.mp4",
+        tags: ["Art", "Media"],
+        link: "https://github.com/kamachi-dev",
     },
 ];

@@ -15,7 +15,7 @@ describe("AboutSection", () => {
         expect(screen.getByText(/Full Stack Developer/i)).toBeInTheDocument();
     });
 
-    it("renders scroll-scrubbed manifesto tokens and borderless stats", () => {
+    it("renders borderless stats without the removed manifesto block", () => {
         render(
             <AboutSection
                 repos={[]}
@@ -25,13 +25,9 @@ describe("AboutSection", () => {
             />
         );
 
-        const words = screen.getAllByTestId("manifesto-word");
-        expect(words.length).toBeGreaterThan(15);
-
-        expect(screen.getByTestId("about-parallax-panel")).toBeInTheDocument();
-        expect(screen.getByTestId("about-parallax-invert-shape")).toHaveStyle({
-            mixBlendMode: "difference",
-        });
+        expect(screen.queryAllByTestId("manifesto-word")).toHaveLength(0);
+        expect(screen.queryByTestId("about-parallax-panel")).not.toBeInTheDocument();
+        expect(screen.queryByTestId("about-parallax-invert-shape")).not.toBeInTheDocument();
 
         expect(screen.getByText("Experience")).toBeInTheDocument();
         expect(screen.getByText("Projects")).toBeInTheDocument();

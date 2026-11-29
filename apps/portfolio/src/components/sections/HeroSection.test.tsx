@@ -1,13 +1,14 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import HeroSection from "./HeroSection";
+import { featuredWorks } from "../../data/featured-works";
 
 describe("HeroSection", () => {
     afterEach(() => {
         cleanup();
     });
 
-    it("renders Centra squeeze heading, 5 background editorial frames, 10 scattered vertical depth layers, and triggers callbacks", () => {
+    it("renders Centra squeeze heading, 5 background editorial frames, 10 scattered vertical depth layers with Featured Works videos, and triggers callbacks", () => {
         const handleContact = vi.fn();
         render(<HeroSection onContactOpen={handleContact} />);
 
@@ -44,14 +45,34 @@ describe("HeroSection", () => {
         expect(overlaySecondary).toHaveClass("invert-blend-text");
         expect(overlaySecondary).toHaveStyle({ mixBlendMode: "difference" });
 
-        // Tall vertical parallax canvas & 5 background frames
-        expect(screen.getByTestId("hero-perspective-stage")).toBeInTheDocument();
+        // Tall vertical parallax canvas & 5 background frames (video-only, no photos)
+        const stage = screen.getByTestId("hero-perspective-stage");
+        expect(stage).toBeInTheDocument();
         expect(screen.getByTestId("hero-bg-frame-1")).toBeInTheDocument();
         expect(screen.getByTestId("hero-bg-frame-2")).toBeInTheDocument();
         expect(screen.getByTestId("hero-bg-frame-3")).toBeInTheDocument();
         expect(screen.getByTestId("hero-bg-frame-4")).toBeInTheDocument();
         expect(screen.getByTestId("hero-bg-frame-5")).toBeInTheDocument();
-        expect(screen.getByAltText("Angelo Justine D. Kamachi portrait")).toBeInTheDocument();
+
+        expect(stage.querySelectorAll("img")).toHaveLength(0);
+
+        const stageVideos = Array.from(stage.querySelectorAll("video"));
+        expect(stageVideos).toHaveLength(15);
+
+        const expectedFeaturedUrls = new Set(featuredWorks.map((w) => w.videoUrl));
+        const renderedUrls = new Set(stageVideos.map((v) => v.getAttribute("src")));
+        for (const url of renderedUrls) {
+            expect(expectedFeaturedUrls.has(url!)).toBe(true);
+        }
+        for (const url of expectedFeaturedUrls) {
+            expect(renderedUrls.has(url)).toBe(true);
+        }
+
+        const firstVideo = stageVideos[0];
+        Object.defineProperty(firstVideo, "duration", { value: 100, configurable: true });
+        fireEvent.loadedMetadata(firstVideo);
+        expect(firstVideo.currentTime).toBeGreaterThanOrEqual(25);
+        expect(firstVideo.currentTime).toBeLessThanOrEqual(75);
 
         // Vertical-only architectural panels & difference lens
         expect(screen.getByTestId("hero-parallax-panel-top")).toBeInTheDocument();

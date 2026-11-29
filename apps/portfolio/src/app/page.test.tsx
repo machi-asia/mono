@@ -5,7 +5,7 @@ import PortfolioPage from "./page";
 
 describe("PortfolioPage", () => {
   it(
-    "renders borderless portfolio without Showreel and with parallax reveal panels",
+    "renders borderless portfolio without Showreel and with 3D Showcase and parallax reveal panels",
     () => {
       const { container } = render(
         <MockAuthProvider state="signed-out">
@@ -18,7 +18,7 @@ describe("PortfolioPage", () => {
       expect(screen.getByTestId("custom-cursor")).toBeInTheDocument();
       expect(screen.getByTestId("scroll-progress-rail")).toBeInTheDocument();
 
-      // Showreel removed
+      // Showreel removed, 3D Showcase present
       expect(container.querySelector("#showreel")).not.toBeInTheDocument();
 
       // Parallax & Reveal panels rendered between chapters

@@ -3,10 +3,19 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Button from "../Button";
 import HeroInkSplash from "../HeroInkSplash";
+import RandomMiddleVideo from "../RandomMiddleVideo";
+import { featuredWorks } from "../../data/featured-works";
 import type { Certificate, GitHubRepo, WorkCompany } from "../../data/types";
+
+const HERO_FEATURED_VIDEOS = featuredWorks.filter(
+    (work): work is typeof work & { videoUrl: string } => Boolean(work.videoUrl)
+);
+
+function getFeaturedVideo(index: number) {
+    return HERO_FEATURED_VIDEOS[index % HERO_FEATURED_VIDEOS.length];
+}
 
 export interface HeroSectionProps {
     onContactOpen: () => void;
@@ -164,17 +173,10 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-bg-frame centra-bg-frame-1"
                     style={{ y: bgFrame1Y, zIndex: 1 }}
                 >
-                    <Image
-                        src="/images/standard-hero.webp"
-                        alt="Angelo Justine D. Kamachi portrait"
-                        fill
-                        priority
-                        sizes="(max-width: 640px) 180px, (max-width: 1024px) 260px, 340px"
-                        style={{
-                            objectFit: "cover",
-                            objectPosition: "center 28%",
-                            filter: "grayscale(100%) contrast(1.08) brightness(0.88)",
-                        }}
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(0).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(0).title} preview video`}
+                        className="centra-frame-media"
                     />
                 </motion.div>
 
@@ -183,10 +185,9 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-bg-frame centra-bg-frame-2"
                     style={{ y: bgFrame2Y, zIndex: 1 }}
                 >
-                    <img
-                        src="/images/tilt-hero.webp"
-                        alt="Editorial portrait frame"
-                        draggable={false}
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(8).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(8).title} preview video`}
                         className="centra-frame-media"
                     />
                 </motion.div>
@@ -196,12 +197,9 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-bg-frame centra-bg-frame-3"
                     style={{ y: bgFrame3Y, zIndex: 1 }}
                 >
-                    <video
-                        src="/videos/WebDev.mp4"
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(1).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(1).title} preview video`}
                         className="centra-frame-media"
                     />
                 </motion.div>
@@ -211,10 +209,9 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-bg-frame centra-bg-frame-4"
                     style={{ y: bgFrame1Y, zIndex: 1 }}
                 >
-                    <img
-                        src="/experience/proj1a-system-architecture.webp"
-                        alt="System architecture overview frame"
-                        draggable={false}
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(7).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(7).title} preview video`}
                         className="centra-frame-media"
                     />
                 </motion.div>
@@ -224,10 +221,9 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-bg-frame centra-bg-frame-5"
                     style={{ y: bgFrame3Y, zIndex: 1 }}
                 >
-                    <img
-                        src="/experience/proj1j-marketplace-1.webp"
-                        alt="Marketplace platform showcase frame"
-                        draggable={false}
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(1).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(1).title} preview video`}
                         className="centra-frame-media"
                     />
                 </motion.div>
@@ -317,11 +313,10 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-depth-item centra-depth-item-1"
                     style={{ y: nearLayerY, zIndex: 4 }}
                 >
-                    <img
-                        src="/images/tilt-cut-hero.webp"
-                        alt="Angelo Kamachi foreground cutout portrait"
-                        draggable={false}
-                        className="centra-depth-cutout"
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(5).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(5).title} preview video`}
+                        className="centra-depth-card-media"
                     />
                 </motion.div>
 
@@ -330,12 +325,9 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-depth-item centra-depth-item-2"
                     style={{ y: midLayerY, zIndex: 4 }}
                 >
-                    <video
-                        src="/videos/GameDev.mp4"
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(2).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(2).title} preview video`}
                         className="centra-depth-card-media"
                     />
                 </motion.div>
@@ -345,11 +337,10 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-depth-item centra-depth-item-3"
                     style={{ y: frontLayerY, zIndex: 5 }}
                 >
-                    <img
-                        src="/rose/happy.png"
-                        alt="Rose AI Companion"
-                        draggable={false}
-                        className="centra-depth-cutout"
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(4).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(4).title} preview video`}
+                        className="centra-depth-card-media"
                     />
                 </motion.div>
 
@@ -358,12 +349,9 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-depth-item centra-depth-item-4"
                     style={{ y: nearLayerY, zIndex: 5 }}
                 >
-                    <video
-                        src="/videos/Blender.mp4"
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(6).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(6).title} preview video`}
                         className="centra-depth-card-media"
                     />
                 </motion.div>
@@ -373,11 +361,10 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-depth-item centra-depth-item-5"
                     style={{ y: frontLayerY, zIndex: 5 }}
                 >
-                    <img
-                        src="/images/standard-cut-hero.webp"
-                        alt="Full-stack systems cutout"
-                        draggable={false}
-                        className="centra-depth-cutout"
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(3).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(3).title} preview video`}
+                        className="centra-depth-card-media"
                     />
                 </motion.div>
 
@@ -386,10 +373,9 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-depth-item centra-depth-item-6"
                     style={{ y: nearLayerY, zIndex: 4 }}
                 >
-                    <img
-                        src="/images/preview.webp"
-                        alt="Interactive portfolio preview card"
-                        draggable={false}
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(9).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(9).title} preview video`}
                         className="centra-depth-card-media"
                     />
                 </motion.div>
@@ -399,12 +385,9 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-depth-item centra-depth-item-7"
                     style={{ y: midLayerY, zIndex: 4 }}
                 >
-                    <video
-                        src="/videos/Drawings.mp4"
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(10).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(10).title} preview video`}
                         className="centra-depth-card-media"
                     />
                 </motion.div>
@@ -414,10 +397,9 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-depth-item centra-depth-item-8"
                     style={{ y: nearLayerY, zIndex: 5 }}
                 >
-                    <img
-                        src="/experience/proj1d-finance.webp"
-                        alt="Financial analytics dashboard card"
-                        draggable={false}
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(0).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(0).title} preview video`}
                         className="centra-depth-card-media"
                     />
                 </motion.div>
@@ -427,11 +409,10 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-depth-item centra-depth-item-9"
                     style={{ y: frontLayerY, zIndex: 5 }}
                 >
-                    <img
-                        src="/rose/coding.png"
-                        alt="Rose AI coding assistant"
-                        draggable={false}
-                        className="centra-depth-cutout"
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(4).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(4).title} preview video`}
+                        className="centra-depth-card-media"
                     />
                 </motion.div>
 
@@ -440,10 +421,9 @@ export default function HeroSection({ onContactOpen }: HeroSectionProps) {
                     className="centra-depth-item centra-depth-item-10"
                     style={{ y: midLayerY, zIndex: 4 }}
                 >
-                    <img
-                        src="/experience/proj1a-croia-migration-1.webp"
-                        alt="Enterprise migration showcase card"
-                        draggable={false}
+                    <RandomMiddleVideo
+                        src={getFeaturedVideo(2).videoUrl}
+                        ariaLabel={`${getFeaturedVideo(2).title} preview video`}
                         className="centra-depth-card-media"
                     />
                 </motion.div>

@@ -650,22 +650,25 @@ html.light-mode .sp-hero-wireframe-box:hover {
 .centra-bg-frame-1 {
     left: 2%;
     top: -10px;
-    width: 330px;
-    height: 430px;
+    width: 380px;
+    height: 255px;
+    border-radius: 10px;
 }
 
 .centra-bg-frame-2 {
     right: 16%;
     top: 840px;
-    width: 320px;
-    height: 430px;
+    width: 380px;
+    height: 255px;
+    border-radius: 10px;
 }
 
 .centra-bg-frame-3 {
     right: 2%;
     top: 10px;
-    width: 360px;
-    height: 340px;
+    width: 380px;
+    height: 255px;
+    border-radius: 10px;
 }
 
 .centra-bg-frame-4 {
@@ -699,14 +702,6 @@ html.light-mode .sp-hero-wireframe-box:hover {
     will-change: transform;
 }
 
-.centra-depth-cutout {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: contain;
-    filter: drop-shadow(0 28px 54px rgb(0 0 0 / 85%));
-}
-
 .centra-depth-card-media {
     width: 100%;
     aspect-ratio: 16 / 10;
@@ -732,7 +727,7 @@ html.light-mode .sp-hero-wireframe-box:hover {
 .centra-depth-item-3 {
     right: 21%;
     top: -35px;
-    width: 210px;
+    width: 290px;
 }
 
 .centra-depth-item-4 {
@@ -768,7 +763,7 @@ html.light-mode .sp-hero-wireframe-box:hover {
 .centra-depth-item-9 {
     right: 30%;
     top: 1610px;
-    width: 215px;
+    width: 290px;
 }
 
 .centra-depth-item-10 {
@@ -825,20 +820,20 @@ html.light-mode .sp-hero-wireframe-box:hover {
     }
 
     .centra-bg-frame-1 {
-        width: 245px;
-        height: 320px;
+        width: 270px;
+        height: 185px;
     }
 
     .centra-bg-frame-2 {
         right: 10%;
         top: 720px;
-        width: 235px;
-        height: 320px;
+        width: 270px;
+        height: 185px;
     }
 
     .centra-bg-frame-3 {
-        width: 260px;
-        height: 250px;
+        width: 270px;
+        height: 185px;
     }
 
     .centra-bg-frame-4 {
@@ -870,7 +865,7 @@ html.light-mode .sp-hero-wireframe-box:hover {
     .centra-depth-item-3 {
         right: 16%;
         top: -25px;
-        width: 160px;
+        width: 220px;
     }
 
     .centra-depth-item-4 {
@@ -906,7 +901,7 @@ html.light-mode .sp-hero-wireframe-box:hover {
     .centra-depth-item-9 {
         right: 25%;
         top: 1380px;
-        width: 165px;
+        width: 220px;
     }
 
     .centra-depth-item-10 {
@@ -942,22 +937,22 @@ html.light-mode .sp-hero-wireframe-box:hover {
     .centra-bg-frame-1 {
         left: 2%;
         top: 0;
-        width: 165px;
-        height: 220px;
+        width: 195px;
+        height: 135px;
     }
 
     .centra-bg-frame-2 {
         right: 4%;
         top: 680px;
-        width: 165px;
-        height: 220px;
+        width: 195px;
+        height: 135px;
     }
 
     .centra-bg-frame-3 {
         right: 2%;
         top: 40px;
-        width: 170px;
-        height: 175px;
+        width: 195px;
+        height: 135px;
     }
 
     .centra-bg-frame-4 {
@@ -989,7 +984,7 @@ html.light-mode .sp-hero-wireframe-box:hover {
     .centra-depth-item-3 {
         right: 12%;
         top: -15px;
-        width: 120px;
+        width: 165px;
     }
 
     .centra-depth-item-4 {
@@ -1025,7 +1020,7 @@ html.light-mode .sp-hero-wireframe-box:hover {
     .centra-depth-item-9 {
         right: 22%;
         top: 1320px;
-        width: 125px;
+        width: 165px;
     }
 
     .centra-depth-item-10 {

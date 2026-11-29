@@ -2,274 +2,144 @@
 
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import Interactive3DCanvas from "../Interactive3DCanvas";
-import {
-    SHOWCASE_3D_MODELS,
-    type Model3DAsset,
-    type RenderMode3D,
-} from "../../data/showcase-media";
+import { Box, Eclipse, Grid3x3 } from "lucide-react";
+import { Button } from "@mono/components";
+import Badge from "../Badge";
+import Interactive3DAvatar, { type AvatarRenderMode } from "../Interactive3DAvatar";
 
-const RENDER_MODES: { mode: RenderMode3D; label: string }[] = [
-    { mode: "shaded", label: "Shaded" },
-    { mode: "wireframe", label: "Wireframe" },
-    { mode: "vertex", label: "Vertex" },
+const MARQUEE_TEXT = "MACHI_3D // EYE_TRACKING // VERGE3D // ";
+const TECH_BADGES = [
+  "Handmade Mesh",
+  "Custom Shaders",
+  "Verge3D",
+  "Eye Tracking",
+] as const;
+
+const RENDER_MODES: {
+  mode: AvatarRenderMode;
+  label: string;
+  icon: React.ReactNode;
+}[] = [
+  { mode: "rendered", label: "Rendered", icon: <Eclipse size={14} /> },
+  { mode: "mesh", label: "Mesh", icon: <Box size={14} /> },
+  { mode: "wireframe", label: "Wireframe", icon: <Grid3x3 size={14} /> },
 ];
 
 export function ThreeDShowcaseSection() {
-    const sectionRef = useRef<HTMLElement | null>(null);
-    const initialModel: Model3DAsset = SHOWCASE_3D_MODELS[0];
-    const [activeModel, setActiveModel] = useState<Model3DAsset>(initialModel);
-    const [renderMode, setRenderMode] = useState<RenderMode3D>(initialModel.defaultMode);
-    const [bumpCount, setBumpCount] = useState<number>(0);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [renderMode, setRenderMode] = useState<AvatarRenderMode>("rendered");
 
-    const canvasWrapperRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
 
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ["start end", "end start"],
-    });
+  const backdropPanelLeftY = useTransform(scrollYProgress, [0, 1], [-36, 44]);
+  const backdropPanelRightY = useTransform(scrollYProgress, [0, 1], [44, -36]);
+  const invertPanelX = useTransform(scrollYProgress, [0, 1], ["-18%", "22%"]);
+  const invertPanelRotate = useTransform(scrollYProgress, [0, 1], [-12, 16]);
 
-    const backdropPanelLeftY = useTransform(scrollYProgress, [0, 1], [-36, 44]);
-    const backdropPanelRightY = useTransform(scrollYProgress, [0, 1], [44, -36]);
-    const invertPanelX = useTransform(scrollYProgress, [0, 1], ["-18%", "22%"]);
-    const invertPanelRotate = useTransform(scrollYProgress, [0, 1], [-12, 16]);
+  return (
+    <section
+      ref={sectionRef}
+      id="3d-showcase"
+      className="three-d-showcase-section"
+      data-testid="three-d-showcase-section"
+    >
+      <motion.div
+        aria-hidden="true"
+        data-testid="three-d-parallax-panel-left"
+        className="three-d-parallax-panel-left"
+        style={{ y: backdropPanelLeftY }}
+      />
 
-    return (
-        <section
-            ref={sectionRef}
-            id="3d-showcase"
-            className="section"
-            data-testid="three-d-showcase-section"
-            style={{
-                position: "relative",
-                backgroundColor: "var(--shade-abyss, #08080b)",
-                paddingTop: "5rem",
-                paddingBottom: "5rem",
-                maxWidth: "100%",
-                overflowX: "clip",
-            }}
+      <motion.div
+        aria-hidden="true"
+        data-testid="three-d-parallax-panel-right"
+        className="three-d-parallax-panel-right"
+        style={{ y: backdropPanelRightY }}
+      />
+
+      <motion.div
+        aria-hidden="true"
+        data-testid="three-d-invert-panel"
+        className="three-d-invert-panel invert-blend-shape"
+        style={{
+          mixBlendMode: "difference",
+          x: invertPanelX,
+          rotate: invertPanelRotate,
+        }}
+      />
+
+      <div className="three-d-stage">
+        <div
+          className="three-d-marquee-wrap"
+          data-testid="three-d-marquee"
+          aria-hidden="true"
         >
-            {/* Multi-Shade Black Parallax Backdrop Panels */}
-            <motion.div
-                aria-hidden="true"
-                data-testid="three-d-parallax-panel-left"
-                style={{
-                    position: "absolute",
-                    top: "18%",
-                    left: "4%",
-                    width: "44%",
-                    height: "58%",
-                    backgroundColor: "var(--shade-carbon, #0c0c10)",
-                    y: backdropPanelLeftY,
-                    pointerEvents: "none",
-                    willChange: "transform",
-                    zIndex: 0,
-                }}
-            />
+          <div className="three-d-marquee-track">
+            <span className="three-d-marquee-chunk">
+              {MARQUEE_TEXT.repeat(3)}
+            </span>
+            <span className="three-d-marquee-chunk">
+              {MARQUEE_TEXT.repeat(3)}
+            </span>
+          </div>
+        </div>
 
-            <motion.div
-                aria-hidden="true"
-                data-testid="three-d-parallax-panel-right"
-                style={{
-                    position: "absolute",
-                    bottom: "12%",
-                    right: "4%",
-                    width: "48%",
-                    height: "54%",
-                    backgroundColor: "var(--shade-graphite, #17171d)",
-                    y: backdropPanelRightY,
-                    pointerEvents: "none",
-                    willChange: "transform",
-                    zIndex: 0,
-                }}
-            />
+        <div className="three-d-avatar-layer">
+          <Interactive3DAvatar renderMode={renderMode} />
+        </div>
 
-            <div
-                style={{
-                    position: "relative",
-                    zIndex: 2,
-                    maxWidth: "1320px",
-                    margin: "0 auto",
-                    padding: "0 1.5rem",
-                }}
-            >
-                {/* Clean Borderless Header */}
-                <div
-                    style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: "1.25rem",
-                        marginBottom: "1.5rem",
-                    }}
+        <div className="three-d-scrim" aria-hidden="true" />
+
+        <div className="three-d-editorial">
+          <h2 className="section-title">
+            3D <span className="gradient-text">Showcase</span>
+          </h2>
+
+          <p className="three-d-description">
+            Handmade from rough sketch to sculpted mesh with custom-made Blender
+            shaders, rendered live in Verge3D with continuous cursor-driven head
+            and eye tracking.
+          </p>
+
+          <div className="three-d-badges">
+            {TECH_BADGES.map((badge) => (
+              <Badge key={badge} variant="default">
+                {badge}
+              </Badge>
+            ))}
+          </div>
+
+          <div
+            className="three-d-mode-switcher"
+            role="group"
+            aria-label="3D Render Mode"
+            data-testid="render-mode-switcher"
+          >
+            {RENDER_MODES.map(({ mode, label, icon }) => {
+              const active = renderMode === mode;
+              return (
+                <Button
+                  key={mode}
+                  type="button"
+                  variant={active ? "primary" : "ghost"}
+                  size="sm"
+                  icon={icon}
+                  aria-pressed={active}
+                  data-testid={`render-mode-${mode}`}
+                  onClick={() => setRenderMode(mode)}
                 >
-                    <h2
-                        className="section-title"
-                        style={{
-                            margin: 0,
-                            color: "var(--shade-inversion, #f4f4f0)",
-                        }}
-                    >
-                        3D Showcase
-                    </h2>
-
-                    {/* Minimal Render Mode Toggles */}
-                    <div
-                        role="group"
-                        aria-label="Render Mode"
-                        style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: "0.35rem",
-                            padding: "0.25rem",
-                            borderRadius: "9999px",
-                            backgroundColor: "var(--shade-charcoal, #111116)",
-                        }}
-                    >
-                        {RENDER_MODES.map(({ mode, label }) => {
-                            const active = renderMode === mode;
-                            return (
-                                <button
-                                    key={mode}
-                                    type="button"
-                                    aria-pressed={active}
-                                    data-testid={`render-mode-${mode}`}
-                                    onClick={() => setRenderMode(mode)}
-                                    style={{
-                                        padding: "0.45rem 0.95rem",
-                                        borderRadius: "9999px",
-                                        border: "none",
-                                        cursor: "pointer",
-                                        fontSize: "0.8125rem",
-                                        fontWeight: 600,
-                                        backgroundColor: active
-                                            ? "var(--shade-inversion, #f4f4f0)"
-                                            : "transparent",
-                                        color: active
-                                            ? "var(--shade-void, #020203)"
-                                            : "var(--muted, #8e8e96)",
-                                        transition: "background-color 0.2s ease, color 0.2s ease",
-                                    }}
-                                >
-                                    {label}
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                {/* Borderless Full-Width Interactive 3D Stage with Scroll-Driven Inversion Panel */}
-                <div
-                    ref={canvasWrapperRef}
-                    data-bump-count={String(bumpCount)}
-                    style={{
-                        width: "100%",
-                        position: "relative",
-                        marginBottom: "2rem",
-                    }}
-                >
-                    <div style={{ position: "relative", zIndex: 2 }}>
-                        <Interactive3DCanvas
-                            preset={activeModel.preset}
-                            renderMode={renderMode}
-                            modelUrl={activeModel.modelUrl}
-                            height={500}
-                            interactiveOrbit={true}
-                            scrollWeight={1.15}
-                            onBump={(nextCount) => setBumpCount(nextCount)}
-                            label={activeModel.title}
-                        />
-                    </div>
-
-                    {/* Inverted Contrast Shape Translating Across the 3D Stage on Scroll */}
-                    <motion.div
-                        aria-hidden="true"
-                        data-testid="three-d-invert-panel"
-                        className="invert-blend-shape"
-                        style={{
-                            position: "absolute",
-                            top: "14%",
-                            left: "50%",
-                            width: "clamp(140px, 18vw, 240px)",
-                            height: "clamp(140px, 18vw, 240px)",
-                            marginLeft: "calc(clamp(140px, 18vw, 240px) / -2)",
-                            borderRadius: "9999px",
-                            backgroundColor: "var(--shade-inversion, #f4f4f0)",
-                            mixBlendMode: "difference",
-                            x: invertPanelX,
-                            rotate: invertPanelRotate,
-                            pointerEvents: "none",
-                            willChange: "transform",
-                            zIndex: 3,
-                        }}
-                    />
-                </div>
-
-                {/* Clean Borderless Model Switcher Tabs */}
-                <div
-                    role="tablist"
-                    aria-label="3D Models"
-                    style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        alignItems: "center",
-                        gap: "0.75rem",
-                        marginBottom: "1rem",
-                    }}
-                >
-                    {SHOWCASE_3D_MODELS.map((model) => {
-                        const isActive = activeModel.id === model.id;
-                        return (
-                            <button
-                                key={model.id}
-                                type="button"
-                                role="tab"
-                                aria-selected={isActive}
-                                data-testid={`model-tab-${model.id}`}
-                                data-cursor="INSPECT"
-                                onClick={() => setActiveModel(model)}
-                                style={{
-                                    padding: "0.6rem 1.15rem",
-                                    borderRadius: "9999px",
-                                    border: "none",
-                                    cursor: "pointer",
-                                    fontSize: "0.875rem",
-                                    fontWeight: isActive ? 600 : 500,
-                                    backgroundColor: isActive
-                                        ? "var(--shade-inversion, #f4f4f0)"
-                                        : "var(--shade-charcoal, #111116)",
-                                    color: isActive
-                                        ? "var(--shade-void, #020203)"
-                                        : "var(--foreground-muted, #d4d4d8)",
-                                    transition: "background-color 0.2s ease, color 0.2s ease",
-                                }}
-                            >
-                                {model.title}
-                            </button>
-                        );
-                    })}
-                </div>
-
-                {/* Brief 1-Line Active Model Description */}
-                <motion.p
-                    key={activeModel.id}
-                    initial={{ opacity: 0.25, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.22 }}
-                    style={{
-                        margin: 0,
-                        fontSize: "0.9375rem",
-                        lineHeight: 1.6,
-                        color: "var(--muted, #8e8e96)",
-                        maxWidth: "68ch",
-                    }}
-                >
-                    {activeModel.description}
-                </motion.p>
-            </div>
-        </section>
-    );
+                  {label}
+                </Button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default ThreeDShowcaseSection;
