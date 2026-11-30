@@ -41,10 +41,11 @@ export default function ReviewCard({
     isOwnerOrAdmin = false,
     className = "",
 }: ReviewCardProps) {
-    const formattedDate = new Date(review.created_at).toLocaleDateString(undefined, {
+    const formattedDate = new Date(review.created_at).toLocaleDateString("en-US", {
         year: "numeric",
         month: "short",
         day: "numeric",
+        timeZone: "UTC",
     });
 
     const cardClasses = [

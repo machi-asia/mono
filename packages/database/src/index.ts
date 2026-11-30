@@ -31,6 +31,7 @@ export type {
   QuickNoteRelationRecord,
   DebtDirection,
   DebtRecord,
+  PortfolioReviewRecord,
 } from "./types";
 export {
   listUserMedia,

@@ -237,6 +237,17 @@ export interface DebtRecord {
   created_at: string;
 }
 
+export interface PortfolioReviewRecord {
+  id: string;
+  user_id: string;
+  user_name: string;
+  user_avatar: string | null;
+  rating: number;
+  comment: string;
+  created_at: string;
+  updated_at: string;
+}
+
 type DbRow<T> = { [K in keyof T]: T[K] };
 
 export interface Database {
@@ -442,6 +453,19 @@ export interface Database {
           }
         >;
         Update: DbRow<Partial<Omit<DebtRecord, "id">>>;
+        Relationships: [];
+      };
+      portfolio_reviews: {
+        Row: DbRow<PortfolioReviewRecord>;
+        Insert: DbRow<
+          Omit<PortfolioReviewRecord, "id" | "user_avatar" | "created_at" | "updated_at"> & {
+            id?: string;
+            user_avatar?: string | null;
+            created_at?: string;
+            updated_at?: string;
+          }
+        >;
+        Update: DbRow<Partial<Omit<PortfolioReviewRecord, "id" | "user_id">>>;
         Relationships: [];
       };
     };

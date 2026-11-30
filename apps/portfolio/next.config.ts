@@ -18,6 +18,26 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  ...(!isStaticExport
+    ? {
+        async rewrites() {
+          return [
+            {
+              source: "/models/girl",
+              destination: "/models/girl/index.html",
+            },
+            {
+              source: "/models/girl/",
+              destination: "/models/girl/index.html",
+            },
+            {
+              source: "/api/:path*",
+              destination: "http://localhost:3005/api/:path*",
+            },
+          ];
+        },
+      }
+    : {}),
 };
 
 export default nextConfig;

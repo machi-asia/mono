@@ -588,7 +588,7 @@ export default function TechStackDiagram({
                             </div>
                         </div>
 
-                        <div className="techstack-inspector-exp">
+                        <div className="techstack-inspector-exp" suppressHydrationWarning>
                             {getYearsSince(inspectorNode.startYear)} {getYearsSince(inspectorNode.startYear) === 1 ? "Year" : "Years"} of Experience
                         </div>
 

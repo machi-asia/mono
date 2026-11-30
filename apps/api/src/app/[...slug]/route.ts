@@ -43,6 +43,12 @@ import { handleRoseSettings } from "@/server/rose/settings";
 import { handleRoseTranscribe } from "@/server/rose/transcribe";
 import { handleRoseUsage } from "@/server/rose/usage";
 import {
+  handleCreateReview,
+  handleDeleteReview,
+  handleGetReviews,
+  handleUpdateReview,
+} from "@/server/reviews/handlers";
+import {
   buildCorsHeaders,
   handleCorsPreflight,
   withApiGuard,
@@ -425,6 +431,28 @@ function resolveRoute(
     return dispatchMethods({
       PATCH: { options: { endpoint: `/uoweme/${id}`, app: "uoweme" }, run: () => handleUowemeUpdateDebt(req, id) },
       DELETE: { options: { endpoint: `/uoweme/${id}`, app: "uoweme" }, run: () => handleUowemeDeleteDebt(req, id) },
+    });
+  }
+
+  // Portfolio reviews endpoints
+  if (routePath === "/reviews") {
+    return dispatchMethods({
+      GET: {
+        options: { endpoint: "/reviews", app: "portfolio" },
+        run: (auth) => handleGetReviews(req, auth),
+      },
+      POST: {
+        options: { endpoint: "/reviews", app: "portfolio", metric: "requests", cost: 1 },
+        run: (auth) => handleCreateReview(req, auth),
+      },
+      PATCH: {
+        options: { endpoint: "/reviews", app: "portfolio", metric: "requests", cost: 1 },
+        run: (auth) => handleUpdateReview(req, auth),
+      },
+      DELETE: {
+        options: { endpoint: "/reviews", app: "portfolio", metric: "requests", cost: 1 },
+        run: (auth) => handleDeleteReview(req, auth),
+      },
     });
   }
 

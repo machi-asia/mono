@@ -27,4 +27,16 @@ describe("ReviewCard", () => {
     fireEvent.click(editBtn);
     expect(handleEdit).toHaveBeenCalled();
   });
+
+  it("formats review dates deterministically in UTC across timezones", () => {
+    render(
+      <ReviewCard
+        review={{
+          ...mockReview,
+          created_at: "2026-07-31T18:45:00Z",
+        }}
+      />
+    );
+    expect(screen.getByText("Jul 31, 2026")).toBeInTheDocument();
+  });
 });

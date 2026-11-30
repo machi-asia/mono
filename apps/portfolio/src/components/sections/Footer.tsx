@@ -187,7 +187,7 @@ export default function Footer({ onContactOpen }: FooterProps) {
 
                 {/* Bottom Colophon */}
                 <div className="footer-bottom" style={{ borderTop: "none" }}>
-                    <p className="footer-copyright">
+                    <p className="footer-copyright" suppressHydrationWarning>
                         © {new Date().getFullYear()} {profile.name}. All rights reserved.
                     </p>
 

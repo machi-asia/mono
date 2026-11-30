@@ -41,7 +41,7 @@ window.addEventListener('load', async e => {
     createApp({
         containerId: 'v3d-container',
         fsButtonId: 'fullscreen-button',
-        sceneURL: params.load || 'girl.gltf',
+        sceneURL: params.load || '/models/girl/girl.gltf',
         logicURL: params.logic,
     });
 });

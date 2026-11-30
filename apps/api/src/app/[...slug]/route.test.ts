@@ -48,6 +48,30 @@ describe("apps/api unified catch-all dispatcher", () => {
     );
     expect(uowemeRes.status).toBe(200);
     expect(await uowemeRes.json()).toEqual({ debts: [], isGuest: true });
+
+    const reviewsGetRes = await GET(
+      new Request("http://localhost:3005/api/reviews"),
+      makeContext(["api", "reviews"])
+    );
+    expect(reviewsGetRes.status).toBe(200);
+    expect(await reviewsGetRes.json()).toEqual({
+      reviews: [],
+      stats: {
+        average_rating: 0,
+        total_count: 0,
+        breakdown: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+      },
+    });
+
+    const reviewsPostBlocked = await POST(
+      new Request("http://localhost:3005/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rating: 5, comment: "Nice portfolio!" }),
+      }),
+      makeContext(["api", "reviews"])
+    );
+    expect(reviewsPostBlocked.status).toBe(401);
   });
 
   it("enforces method checks, admin guard, CORS preflight, and 404s", async () => {

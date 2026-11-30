@@ -22,7 +22,7 @@ function getTargetOrigin(): string {
 }
 
 export function Interactive3DAvatar({
-  src = "/models/girl/index.html",
+  src = "/models/girl",
   title = "Interactive 3D Avatar Scene",
   renderMode = "rendered",
   className = "",

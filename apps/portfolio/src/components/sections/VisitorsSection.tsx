@@ -7,7 +7,7 @@ import Button from "../Button";
 import Dialog from "../Dialog";
 import StarRating from "../StarRating";
 import ReviewCard from "../ReviewCard";
-import { useAuth, SignInModal } from "@mono/auth";
+import { useAuth, SignInModal, createClient } from "@mono/auth";
 import type { VisitorReview, ReviewStats } from "../../data/types";
 import { initialVisitorReviews, calculateReviewStats } from "../../data/reviews";
 import FetchBoundary from "../FetchBoundary";
@@ -74,6 +74,20 @@ export default function VisitorsSection() {
         setModalOpen(true);
     };
 
+    const getAuthHeaders = useCallback(async (): Promise<Record<string, string>> => {
+        try {
+            const supabase = createClient();
+            const { data } = await supabase.auth.getSession();
+            const token = data?.session?.access_token;
+            if (token) {
+                return { Authorization: `Bearer ${token}` };
+            }
+        } catch {
+            // Ignore session token lookup failure and fall back to cookies
+        }
+        return {};
+    }, []);
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!user) return;
@@ -91,10 +105,14 @@ export default function VisitorsSection() {
             const payload = isEdit
                 ? { id: editingReview!.id, rating, comment: comment.trim() }
                 : { rating, comment: comment.trim() };
+            const authHeaders = await getAuthHeaders();
 
             const res = await fetch("/api/reviews", {
                 method,
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    ...authHeaders,
+                },
                 body: JSON.stringify(payload),
             });
 
@@ -115,7 +133,11 @@ export default function VisitorsSection() {
 
     const handleDelete = async (id: string) => {
         try {
-            const res = await fetch(`/api/reviews?id=${id}`, { method: "DELETE" });
+            const authHeaders = await getAuthHeaders();
+            const res = await fetch(`/api/reviews?id=${encodeURIComponent(id)}`, {
+                method: "DELETE",
+                headers: authHeaders,
+            });
             if (res.ok) {
                 await fetchReviews();
             }

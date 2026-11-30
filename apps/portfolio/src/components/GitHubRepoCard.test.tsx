@@ -38,8 +38,8 @@ describe("GitHubRepoCard", () => {
     fireEvent.mouseEnter(wrapper!);
     const popup = screen.getByTestId("repo-hover-card");
     expect(popup).toHaveClass("hover-card-content");
-    expect(popup).toHaveTextContent(/Created:/);
-    expect(popup).toHaveTextContent(/Updated:/);
+    expect(popup).toHaveTextContent(/Created:\s*Jan 1, 2024/);
+    expect(popup).toHaveTextContent(/Updated:\s*Jan 2, 2024/);
     expect(screen.getByRole("link", { name: /Live Demo/i })).toHaveAttribute(
       "href",
       "https://machi.asia"

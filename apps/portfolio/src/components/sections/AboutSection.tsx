@@ -70,7 +70,8 @@ export default function AboutSection({
                             Architecting modern web applications and developer infrastructure with craft and precision.
                         </p>
                         <p className="about-text">
-                            I&apos;m a passionate Full Stack Developer and software architect with over {formattedExperienceLong} of experience building enterprise web applications, high-concurrency APIs, machine learning pipelines, and fluid reactive UI systems.
+                            I&apos;m a passionate Full Stack Developer and software architect with over{" "}
+                            <span suppressHydrationWarning>{formattedExperienceLong}</span> of experience building enterprise web applications, high-concurrency APIs, machine learning pipelines, and fluid reactive UI systems.
                         </p>
                     </div>
 
@@ -89,7 +90,7 @@ export default function AboutSection({
                                 style={{ backgroundColor: "var(--shade-carbon, #0c0c10)", border: "none", borderRadius: "6px" }}
                             >
                                 <Briefcase className="about-stat-icon" />
-                                <div className="about-stat-value">{formattedExperience}</div>
+                                <div className="about-stat-value" suppressHydrationWarning>{formattedExperience}</div>
                                 <div className="about-stat-label">Experience</div>
                             </Card>
                         </motion.div>

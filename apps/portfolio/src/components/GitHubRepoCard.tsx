@@ -34,6 +34,7 @@ export default function GitHubRepoCard({ repo }: { repo: GitHubRepo }) {
             month: "short",
             day: "numeric",
             year: "numeric",
+            timeZone: "UTC",
         });
     };
 

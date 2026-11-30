@@ -23,7 +23,7 @@ describe("Interactive3DAvatar", () => {
     expect(loadingOverlay).toHaveTextContent("Loading 3D scene... 0%");
 
     const iframe = screen.getByTestId("interactive-3d-iframe");
-    expect(iframe).toHaveAttribute("src", "/models/girl/index.html");
+    expect(iframe).toHaveAttribute("src", "/models/girl");
     expect(iframe).toHaveAttribute("title", "Interactive 3D Avatar Scene");
     expect(iframe).toHaveAttribute("loading", "lazy");
   });

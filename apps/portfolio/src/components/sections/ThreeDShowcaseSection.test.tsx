@@ -25,7 +25,7 @@ describe("ThreeDShowcaseSection", () => {
     ).toBeInTheDocument();
 
     const iframe = screen.getByTestId("interactive-3d-iframe");
-    expect(iframe).toHaveAttribute("src", "/models/girl/index.html");
+    expect(iframe).toHaveAttribute("src", "/models/girl");
 
     for (const label of ["Handmade Mesh", "Custom Shaders", "Verge3D", "Eye Tracking"]) {
       expect(screen.getByText(label)).toBeInTheDocument();
