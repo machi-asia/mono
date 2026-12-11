@@ -941,7 +941,7 @@ Machi Asia operates multiple applications across \`*.machi.asia\` and \`*.itemli
     description:
       "Migrated profile, education timeline, work experience, and certificates from the standalone machi repository.",
     category: "Biography",
-    updatedAt: "2026-11-18",
+    updatedAt: "2026-12-11",
     author: "Angelo Justine D. Kamachi",
     readTime: "4 min read",
     tags: ["portfolio", "education", "experience", "certificates", "profile"],
@@ -953,7 +953,7 @@ Machi Asia operates multiple applications across \`*.machi.asia\` and \`*.itemli
 - **Focus**: Next.js, React, TypeScript, Python, Machine Learning, and interactive 3D/AI web systems.
 
 ## Education History
-- **2022 - 2026 — B.S. Computer Science** at **Mapua Malayan Colleges Laguna**: Specializing in Software Engineering, Machine Learning, and Game Development (Graduating 2026). Dean's List (1st Year 2nd Term, 3rd Year 2nd Term, 3rd Year 3rd Term).
+- **2022 - 2026 — B.S. Computer Science (Cum Laude)** at **Mapua Malayan Colleges Laguna**: College of Computer and Information Science, conferred September 22, 2026. Specializing in Software Engineering, Machine Learning, and Game Development. Dean's List (1st Year 2nd Term, 3rd Year 2nd Term, 3rd Year 3rd Term).
 - **2020 - 2022 — Senior High School (STEM Strand)** at **Mapua Malayan Colleges Laguna**: Graduated with Academic High Distinction honors.
 - **2016 - 2020 — Junior High School** at **Dominican Colleges of Sta Rosa, Laguna**: Moving Up Honors, academic awards, and science fair recognitions.
 - **2010 - 2016 — Elementary School** at **Dominican Colleges of Sta Rosa, Laguna**: Elementary Education Graduate with active participation in campus organizations.

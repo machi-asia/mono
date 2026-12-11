@@ -3,19 +3,20 @@ import type { WikiArticle } from "./wiki-types";
 export const MIGRATED_MACHI_ARTICLES: WikiArticle[] = [
   {
     "slug": "edu-edu1",
-    "image": "/certificates/Deanslist-3rd-Year-3rd-Term.webp",
+    "image": "/images/college-graduation.webp",
     "title": "B.S. Computer Science — Mapua Malayan Colleges Laguna",
     "description": "2022 - 2026 · Mapua Malayan Colleges Laguna",
     "category": "Biography",
-    "updatedAt": "2026-11-18",
+    "updatedAt": "2026-12-11",
     "author": "Angelo Justine D. Kamachi",
     "readTime": "3 min read",
     "tags": [
       "education",
       "Mapua Malayan Colleges Laguna",
-      "2022 - 2026"
+      "2022 - 2026",
+      "Cum Laude"
     ],
-    "content": "# B.S. Computer Science\n\n## Overview\n\n| Field | Details |\n| :--- | :--- |\n| **Institution** | Mapua Malayan Colleges Laguna |\n| **Degree / Level** | B.S. Computer Science |\n| **Period** | 2022 - 2026 |\n\n## Details\n\nBachelor of Science in Computer Science degree.\n\n> [!NOTE]\n> Specializing in Software Engineering, Machine Learning, and Game Development.\n\n| Degree | Status | Institution |\n|---|---|---|\n| **B.S. Computer Science** | Graduating 2026 | Mapua Malayan Colleges Laguna |"
+    "content": "# B.S. Computer Science\n\n## Overview\n\n| Field | Details |\n| :--- | :--- |\n| **Institution** | Mapua Malayan Colleges Laguna |\n| **College** | College of Computer and Information Science |\n| **Degree / Level** | B.S. Computer Science |\n| **Honors** | Cum Laude |\n| **Period** | 2022 - 2026 |\n| **Date Conferred** | September 22, 2026 |\n\n## Details\n\nBachelor of Science in Computer Science degree conferred on September 22, 2026.\n\n> [!IMPORTANT]\n> Graduated Cum Laude, specializing in Software Engineering, Machine Learning, and Game Development.\n\n| Degree | Honors | Institution |\n|---|---|---|\n| **B.S. Computer Science** | Cum Laude (Sep 2026) | Mapua Malayan Colleges Laguna |\n\n## Gallery\n\n:::gallery Graduation & Diploma\n/images/college-graduation.webp | College Graduation Portrait\n/images/collegediploma.webp | B.S. Computer Science Diploma — Cum Laude (September 22, 2026)\n:::"
   },
   {
     "slug": "edu-edu2",

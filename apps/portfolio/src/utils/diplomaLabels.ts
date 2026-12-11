@@ -1,4 +1,6 @@
 export function getDiplomaImageLabel(url: string, fallback = "Document"): string {
+  if (url.includes("college-graduation")) return "College Graduation Portrait";
+  if (url.includes("collegediploma")) return "College Diploma";
   if (url.includes("highschool-graduation")) return "Graduation Portrait";
   if (url.includes("highschool-diploma")) return "Senior High School Diploma";
   if (url.includes("moving-up-certificate")) return "Moving-Up Certificate";

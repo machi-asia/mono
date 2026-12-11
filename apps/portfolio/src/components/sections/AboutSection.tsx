@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Briefcase, Code, Award, GraduationCap, Maximize2 } from "lucide-react";
+import { Briefcase, Code, Award, GraduationCap, Maximize2, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import Card from "../Card";
 import Dialog from "../Dialog";
 import type { Certificate, GitHubRepo, WorkCompany, Education } from "../../data/types";
 import { calculateTotalExperience, formatExperience, formatExperienceLong } from "../../utils/experienceCalculator";
+import { getDiplomaImageLabel } from "../../utils/diplomaLabels";
 
 export interface AboutSectionProps {
     repos?: GitHubRepo[];
@@ -20,6 +21,7 @@ interface SelectedDiploma {
     title: string;
     school: string;
     images: string[];
+    activeIndex: number;
 }
 
 export default function AboutSection({
@@ -29,6 +31,54 @@ export default function AboutSection({
     education = [],
 }: AboutSectionProps = {}) {
     const [selectedDiploma, setSelectedDiploma] = useState<SelectedDiploma | null>(null);
+
+    const showPreviousDiploma = useCallback(() => {
+        setSelectedDiploma((prev) => {
+            if (!prev || prev.images.length <= 1) return prev;
+            const nextIndex = (prev.activeIndex - 1 + prev.images.length) % prev.images.length;
+            return { ...prev, activeIndex: nextIndex };
+        });
+    }, []);
+
+    const showNextDiploma = useCallback(() => {
+        setSelectedDiploma((prev) => {
+            if (!prev || prev.images.length <= 1) return prev;
+            const nextIndex = (prev.activeIndex + 1) % prev.images.length;
+            return { ...prev, activeIndex: nextIndex };
+        });
+    }, []);
+
+    useEffect(() => {
+        if (!selectedDiploma || selectedDiploma.images.length <= 1) return;
+
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                showPreviousDiploma();
+            } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                showNextDiploma();
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [selectedDiploma, showPreviousDiploma, showNextDiploma]);
+
+    const activeDiplomaState = useMemo(() => {
+        if (!selectedDiploma || selectedDiploma.images.length === 0) return null;
+        const activeIndex = Math.min(Math.max(selectedDiploma.activeIndex, 0), selectedDiploma.images.length - 1);
+        const activeImage = selectedDiploma.images[activeIndex];
+        const activeLabel = getDiplomaImageLabel(activeImage, `${selectedDiploma.title} image ${activeIndex + 1}`);
+        const hasMultiple = selectedDiploma.images.length > 1;
+        return {
+            ...selectedDiploma,
+            activeIndex,
+            activeImage,
+            activeLabel,
+            hasMultiple,
+        };
+    }, [selectedDiploma]);
 
     const { formattedExperience, formattedExperienceLong } = useMemo(() => {
         if (!workCompanies || workCompanies.length === 0) {
@@ -201,6 +251,7 @@ export default function AboutSection({
                                                                     title: item.degree,
                                                                     school: item.school,
                                                                     images: item.diplomaImages || [],
+                                                                    activeIndex: imgIdx,
                                                                 })
                                                             }
                                                             style={{
@@ -210,7 +261,7 @@ export default function AboutSection({
                                                         >
                                                             <Image
                                                                 src={imgSrc}
-                                                                alt={`${item.degree} preview`}
+                                                                alt={getDiplomaImageLabel(imgSrc, `${item.degree} preview`)}
                                                                 fill
                                                                 className="education-diploma-thumb-img"
                                                                 sizes="96px"
@@ -233,31 +284,107 @@ export default function AboutSection({
 
             {/* Interactive Diploma Inspection Dialog */}
             <Dialog
-                open={selectedDiploma !== null}
+                open={activeDiplomaState !== null}
                 onOpenChange={(open) => {
                     if (!open) setSelectedDiploma(null);
                 }}
                 className="diploma-preview-dialog"
             >
-                {selectedDiploma && (
+                {activeDiplomaState && (
                     <div className="diploma-modal-content">
                         <div className="diploma-modal-header">
-                            <h3 className="diploma-modal-title">{selectedDiploma.title}</h3>
-                            <p className="diploma-modal-subtitle">{selectedDiploma.school}</p>
+                            <div className="diploma-modal-heading">
+                                <h3 className="diploma-modal-title">{activeDiplomaState.title}</h3>
+                                <p className="diploma-modal-subtitle">
+                                    {activeDiplomaState.school} &bull; {activeDiplomaState.activeLabel}
+                                    {activeDiplomaState.hasMultiple
+                                        ? ` (${activeDiplomaState.activeIndex + 1} / ${activeDiplomaState.images.length})`
+                                        : ""}
+                                </p>
+                            </div>
+                            <a
+                                href={activeDiplomaState.activeImage}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="diploma-modal-open-link"
+                                aria-label="Open full resolution image in new tab"
+                            >
+                                <ExternalLink size={14} />
+                                <span>Open original</span>
+                            </a>
                         </div>
-                        <div className="diploma-modal-gallery">
-                            {selectedDiploma.images.map((imgSrc, idx) => (
-                                <div key={idx} className="diploma-modal-image-wrap">
-                                    <Image
-                                        src={imgSrc}
-                                        alt={selectedDiploma.title}
-                                        fill
-                                        className="diploma-modal-image"
-                                        sizes="(max-width: 768px) 100vw, 800px"
-                                    />
-                                </div>
-                            ))}
+
+                        <div className="diploma-modal-stage">
+                            {activeDiplomaState.hasMultiple && (
+                                <button
+                                    type="button"
+                                    className="diploma-modal-nav diploma-modal-nav-prev"
+                                    aria-label="Previous image"
+                                    onClick={showPreviousDiploma}
+                                >
+                                    <ChevronLeft size={22} />
+                                </button>
+                            )}
+
+                            <div className="diploma-modal-image-wrap">
+                                <Image
+                                    key={activeDiplomaState.activeImage}
+                                    src={activeDiplomaState.activeImage}
+                                    alt={`${activeDiplomaState.title} — ${activeDiplomaState.activeLabel}`}
+                                    fill
+                                    unoptimized
+                                    priority
+                                    className="diploma-modal-image"
+                                    sizes="94vw"
+                                    data-testid="diploma-modal-active-image"
+                                />
+                            </div>
+
+                            {activeDiplomaState.hasMultiple && (
+                                <button
+                                    type="button"
+                                    className="diploma-modal-nav diploma-modal-nav-next"
+                                    aria-label="Next image"
+                                    onClick={showNextDiploma}
+                                >
+                                    <ChevronRight size={22} />
+                                </button>
+                            )}
                         </div>
+
+                        {activeDiplomaState.hasMultiple && (
+                            <div className="diploma-modal-thumbs">
+                                {activeDiplomaState.images.map((imgSrc, idx) => {
+                                    const thumbLabel = getDiplomaImageLabel(
+                                        imgSrc,
+                                        `${activeDiplomaState.title} image ${idx + 1}`
+                                    );
+                                    const isActive = idx === activeDiplomaState.activeIndex;
+                                    return (
+                                        <button
+                                            key={`${imgSrc}-${idx}`}
+                                            type="button"
+                                            className={`diploma-modal-thumb ${isActive ? "is-active" : ""}`}
+                                            aria-label={thumbLabel}
+                                            aria-current={isActive ? "true" : undefined}
+                                            onClick={() =>
+                                                setSelectedDiploma((prev) =>
+                                                    prev ? { ...prev, activeIndex: idx } : null
+                                                )
+                                            }
+                                        >
+                                            <Image
+                                                src={imgSrc}
+                                                alt={thumbLabel}
+                                                fill
+                                                className="diploma-modal-thumb-img"
+                                                sizes="80px"
+                                            />
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        )}
                     </div>
                 )}
             </Dialog>

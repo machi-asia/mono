@@ -65,7 +65,7 @@ export default function Dialog({
     if (!open || !mounted) return null;
 
     const dialogElement = (
-        <div className="dialog-portal-root" role="dialog" aria-modal="true">
+        <div className="dialog-portal-root" role="dialog" aria-modal="true" data-lenis-prevent="">
             <div
                 className="dialog-overlay"
                 onClick={() => onOpenChange(false)}

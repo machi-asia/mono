@@ -41,6 +41,24 @@ describe("Documentation Wiki", () => {
     expect(adrs.length).toBeGreaterThan(5);
   });
 
+  it("includes updated B.S. Computer Science Cum Laude details and college gallery assets", () => {
+    const collegeArticle = getArticleBySlug("edu-edu1");
+    expect(collegeArticle).toBeDefined();
+    expect(collegeArticle?.image).toBe("/images/college-graduation.webp");
+    expect(collegeArticle?.tags).toContain("Cum Laude");
+    expect(collegeArticle?.content).toContain(":::gallery Graduation & Diploma");
+    expect(collegeArticle?.content).toContain("/images/college-graduation.webp");
+    expect(collegeArticle?.content).toContain("/images/collegediploma.webp");
+    expect(collegeArticle?.content).toContain("Cum Laude");
+    expect(collegeArticle?.content).toContain("September 22, 2026");
+    expect(collegeArticle?.content).not.toContain("Graduating 2026");
+
+    const profileHistory = getArticleBySlug("portfolio-profile-and-history");
+    expect(profileHistory?.content).toContain("Cum Laude");
+    expect(profileHistory?.content).toContain("September 22, 2026");
+    expect(profileHistory?.content).not.toContain("Graduating 2026");
+  });
+
   it("parses TOC headings correctly", () => {
     const md = "## Overview\nSome text\n### Workspace Layout\nMore text\n## Concurrency";
     const toc = parseTocFromMarkdown(md);

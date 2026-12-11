@@ -440,14 +440,18 @@ export const educationHistory: Education[] = [
         school: "Mapua Malayan Colleges Laguna",
         period: "2022 - 2026",
         icon: `${ASSET_BASE}/icons/college.svg`,
-        description: `Bachelor of Science in Computer Science degree.
+        diplomaImages: [
+            `${ASSET_BASE}/images/college-graduation.webp`,
+            `${ASSET_BASE}/images/collegediploma.webp`,
+        ],
+        description: `Bachelor of Science in Computer Science degree, College of Computer and Information Science (conferred September 22, 2026).
 
-> [!NOTE]
-> Specializing in Software Engineering, Machine Learning, and Game Development.
+> [!IMPORTANT]
+> Graduated Cum Laude, specializing in Software Engineering, Machine Learning, and Game Development.
 
-| Degree | Status | Institution |
+| Degree | Honors | Institution |
 |---|---|---|
-| **B.S. Computer Science** | Graduating 2026 | Mapua Malayan Colleges Laguna |`,
+| **B.S. Computer Science** | Cum Laude (Sep 2026) | Mapua Malayan Colleges Laguna |`,
     },
     {
         id: "edu2",
