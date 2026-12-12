@@ -96,7 +96,7 @@ export function calculateRecipeGraph(
         nodeAcc.buildingIcon = recipe.buildingIcon;
         if (!nodeAcc.buildingIcon) {
           const buildingSlug = recipe.buildingRequired.replaceAll(" ", "_");
-          nodeAcc.buildingIcon = `/lrl/items/${buildingSlug}.png`;
+          nodeAcc.buildingIcon = `/lrl/items/${buildingSlug}.webp`;
         }
       }
       nodeAccumulators.set(key, nodeAcc);

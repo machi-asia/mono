@@ -38,7 +38,7 @@ export function ItemDetailPopup({
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-2xl border border-zinc-700/80">
               {item.icon.startsWith("/") || item.icon.startsWith("http") ? (
-                <img src={item.icon} alt={item.name} className="h-9 w-9 object-contain" />
+                <img src={item.icon} alt={item.name} className="h-9 w-9 object-contain" loading="lazy" decoding="async" />
               ) : (
                 <span>{item.icon || "📦"}</span>
               )}
@@ -143,6 +143,7 @@ export function ItemDetailPopup({
                                 referrerPolicy="no-referrer"
                                 crossOrigin="anonymous"
                                 loading="lazy"
+                                decoding="async"
                               />
                             );
                           }

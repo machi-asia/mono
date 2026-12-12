@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 
 type AvatarSize = "sm" | "md" | "lg";
 
@@ -57,10 +58,14 @@ export default function Avatar({
             }}
         >
             {src && !hasError ? (
-                <img
+                <Image
                     className={`avatar-image ${isGlitching ? "glitch-image" : ""}`}
                     src={src}
                     alt={alt}
+                    width={dims.width}
+                    height={dims.height}
+                    unoptimized
+                    loading="lazy"
                     onError={() => setHasError(true)}
                     style={{
                         width: "100%",

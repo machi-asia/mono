@@ -3,12 +3,12 @@ import { RAW_ITEM_ICONS } from "./raw-item-icons";
 
 function getIcon(name: string, fallbackSlug: string): string {
   if (RAW_ITEM_ICONS[name]) return RAW_ITEM_ICONS[name];
-  return `/items/${fallbackSlug}.png`;
+  return `/items/${fallbackSlug}.webp`;
 }
 
 function getBlockIcon(name: string, fallbackSlug: string): string {
   if (RAW_ITEM_ICONS[name]) return RAW_ITEM_ICONS[name];
-  return `/items/${fallbackSlug}.png`;
+  return `/items/${fallbackSlug}.webp`;
 }
 
 export const VANILLA_CRAFTING_ITEMS: GameItem[] = [
@@ -1539,7 +1539,7 @@ export const VANILLA_CRAFTING_ITEMS: GameItem[] = [
     id: "stripped-log",
     name: "Stripped Log",
     category: "Materials & Resources",
-    icon: "/items/stripped_oak_log.png",
+    icon: "/items/stripped_oak_log.webp",
     description: "Stripped wood log processed using an axe in a Deployer or Mechanical Saw.",
     sourceMod: "Vanilla",
     recipes: [
@@ -1573,7 +1573,7 @@ export const VANILLA_CRAFTING_ITEMS: GameItem[] = [
     id: "stripped-wood",
     name: "Stripped Wood",
     category: "Materials & Resources",
-    icon: "/items/stripped_oak_wood__ud__je1_be1.png",
+    icon: "/items/stripped_oak_wood__ud__je1_be1.webp",
     description: "Stripped wood with 6-sided bark stripped using an axe in a Deployer.",
     sourceMod: "Vanilla",
     recipes: [
@@ -1596,7 +1596,7 @@ export const VANILLA_CRAFTING_ITEMS: GameItem[] = [
     id: "sand-paper",
     name: "Sand Paper",
     category: "Tools & Equipment",
-    icon: "/items/sand_paper.png",
+    icon: "/items/sand_paper.webp",
     description: "Used for polishing items such as Rose Quartz, either manually or via Deployer.",
     sourceMod: "Create Mod",
     recipes: [
@@ -1619,7 +1619,7 @@ export const VANILLA_CRAFTING_ITEMS: GameItem[] = [
     id: "rose-quartz",
     name: "Rose Quartz",
     category: "Materials & Resources",
-    icon: "/items/rose_quartz.png",
+    icon: "/items/rose_quartz.webp",
     description: "Crystalline composite formed by crafting Nether Quartz with Redstone Dust, or mixing them.",
     sourceMod: "Create Mod",
     recipes: [
@@ -1656,7 +1656,7 @@ export const VANILLA_CRAFTING_ITEMS: GameItem[] = [
     id: "polished-rose-quartz",
     name: "Polished Rose Quartz",
     category: "Materials & Resources",
-    icon: "/items/polished_rose_quartz.png",
+    icon: "/items/polished_rose_quartz.webp",
     description: "Rose Quartz polished with Sand Paper using a Deployer, essential for Electron Tubes.",
     sourceMod: "Create Mod",
     recipes: [
@@ -1679,7 +1679,7 @@ export const VANILLA_CRAFTING_ITEMS: GameItem[] = [
     id: "basalt",
     name: "Basalt",
     category: "Materials & Resources",
-    icon: "/items/basalt.png",
+    icon: "/items/basalt.webp",
     description: "Igneous rock generated when lava flows above soul soil adjacent to blue ice, broken continuously by a Mechanical Drill.",
     sourceMod: "Vanilla",
     recipes: [

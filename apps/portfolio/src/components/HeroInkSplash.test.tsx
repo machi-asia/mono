@@ -40,7 +40,7 @@ describe("HeroInkSplash", () => {
 
         const silhouette = screen.getByTestId("hero-ink-silhouette");
         expect(silhouette).toBeInTheDocument();
-        expect(silhouette).toHaveAttribute("src", "/images/hero-ink-silhouette.png");
+        expect(silhouette).toHaveAttribute("src", "/images/hero-ink-silhouette.webp");
         expect(silhouette).toHaveClass("centra-hero-ink-silhouette");
 
         expect(mockSetConfig).toHaveBeenCalledWith(

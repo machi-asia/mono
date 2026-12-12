@@ -111,6 +111,7 @@ function RecipeProcessNodeComponent({ data }: NodeProps<RecipeCustomNode>) {
                   }
                 }
               }}
+              decoding="async"
             />
           ) : (
             <span className="text-lg">{currentIcon || "📦"}</span>
@@ -190,6 +191,7 @@ function RecipeProcessNodeComponent({ data }: NodeProps<RecipeCustomNode>) {
                           target.style.display = "none";
                         }
                       }}
+                      decoding="async"
                     />
                   ) : (
                     <span className="text-xs leading-none shrink-0">{ing.icon || "📦"}</span>
@@ -222,6 +224,7 @@ function RecipeProcessNodeComponent({ data }: NodeProps<RecipeCustomNode>) {
                   referrerPolicy="no-referrer"
                   crossOrigin="anonymous"
                   loading="lazy"
+                  decoding="async"
                 />
               ) : null}
               {data.pairedCatalystIcon ? (
@@ -233,6 +236,7 @@ function RecipeProcessNodeComponent({ data }: NodeProps<RecipeCustomNode>) {
                   referrerPolicy="no-referrer"
                   crossOrigin="anonymous"
                   loading="lazy"
+                  decoding="async"
                 />
               ) : null}
             </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import Image from "next/image";
 import { Check, Download, Plus, Search, X } from "lucide-react";
 import { Button } from "@mono/components";
 import type { ModrinthSearchResult, MmmModDependency } from "@/data/mmm-catalog";
@@ -219,7 +220,15 @@ export function ModrinthBrowserModal({
               >
                 <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", minWidth: 0 }}>
                   {hit.icon_url ? (
-                    <img src={hit.icon_url} alt={hit.title} className="mmm-mod-icon-sm" />
+                    <Image
+                      src={hit.icon_url}
+                      alt={hit.title}
+                      width={36}
+                      height={36}
+                      unoptimized
+                      loading="lazy"
+                      className="mmm-mod-icon-sm"
+                    />
                   ) : (
                     <div className="mmm-mod-icon-placeholder-sm">M</div>
                   )}

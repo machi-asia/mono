@@ -12,7 +12,7 @@ describe("showcase-media data contract", () => {
       title: "Showreel 2026 — Systems & Motion",
       category: "MASTER REEL",
       duration: "01:24",
-      videoUrl: "/videos/WebDev.mp4",
+      videoUrl: "/videos/WebDev.webm",
       posterUrl: "/images/preview.webp",
       span: "wide",
       tags: ["Framer Motion", "Next.js", "3D Pipeline"],
@@ -28,10 +28,10 @@ describe("showcase-media data contract", () => {
 
     expect(ids.size).toBe(4);
     expect(videoUrls).toEqual([
-      "/videos/WebDev.mp4",
-      "/videos/GameDev.mp4",
-      "/videos/Blender.mp4",
-      "/videos/Drawings.mp4",
+      "/videos/WebDev.webm",
+      "/videos/GameDev.webm",
+      "/videos/Blender.webm",
+      "/videos/Drawings.webm",
     ]);
     expect(posterUrls).toEqual([
       "/images/preview.webp",

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion, type MotionValue } from "framer-motion";
 import WebGLFluidEnhanced from "webgl-fluid-enhanced";
 
@@ -187,9 +188,13 @@ export default function HeroInkSplash({ parallaxY }: HeroInkSplashProps) {
                 data-testid="hero-ink-canvas"
                 className="centra-hero-ink-canvas"
             />
-            <img
-                src="/images/hero-ink-silhouette.png"
+            <Image
+                src="/images/hero-ink-silhouette.webp"
                 alt=""
+                fill
+                unoptimized
+                priority
+                sizes="100vw"
                 draggable={false}
                 data-testid="hero-ink-silhouette"
                 className="centra-hero-ink-silhouette"

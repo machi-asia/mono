@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 
 export interface WikiGalleryItem {
@@ -130,16 +131,17 @@ export function WikiGallery({ title = "Photos & Certificates", items }: WikiGall
                 background: "rgba(0, 0, 0, 0.35)",
               }}
             >
-              <img
+              <Image
                 src={item.src}
                 alt={item.caption || "Gallery image"}
+                fill
+                unoptimized
+                loading="lazy"
+                sizes="(max-width: 768px) 50vw, 240px"
                 style={{
-                  maxHeight: "100%",
-                  maxWidth: "100%",
                   objectFit: "contain",
                   display: "block",
                 }}
-                loading="lazy"
               />
               <span
                 style={{
@@ -219,10 +221,16 @@ export function WikiGallery({ title = "Photos & Certificates", items }: WikiGall
             >
               <X size={18} />
             </button>
-            <img
+            <Image
               src={lightboxItem.src}
               alt={lightboxItem.caption || "Preview"}
+              width={1600}
+              height={1200}
+              unoptimized
+              priority
               style={{
+                width: "auto",
+                height: "auto",
                 maxHeight: "80vh",
                 maxWidth: "100%",
                 borderRadius: "8px",

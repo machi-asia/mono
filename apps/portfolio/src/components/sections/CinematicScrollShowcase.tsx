@@ -148,7 +148,7 @@ export default function CinematicScrollShowcase({ featuredWorks }: CinematicScro
                                             muted
                                             loop
                                             playsInline
-                                            preload="auto"
+                                            preload="metadata"
                                         />
                                     ) : (
                                         <Image
@@ -189,6 +189,8 @@ export default function CinematicScrollShowcase({ featuredWorks }: CinematicScro
                                     src={selectedWork.videoUrl}
                                     controls
                                     autoPlay
+                                    playsInline
+                                    preload="metadata"
                                     className="featured-dialog-video"
                                 />
                             </div>

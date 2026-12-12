@@ -619,6 +619,7 @@ export function MediaLibrary({
                     alt={item.name}
                     className="m-media-thumb"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : item.type === "pdf" ? (
                   <PdfThumbnail
@@ -673,6 +674,7 @@ export function MediaLibrary({
                       alt={item.name}
                       className="m-media-list-img"
                       loading="lazy"
+                      decoding="async"
                     />
                   ) : item.type === "pdf" ? (
                     <PdfThumbnail

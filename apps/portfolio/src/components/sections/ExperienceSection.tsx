@@ -55,17 +55,25 @@ export default function ExperienceSection({ workCompanies = [] }: ExperienceSect
                                         rel="noopener noreferrer"
                                         className="experience-company-logo-link"
                                     >
-                                        <img
+                                        <Image
                                             className="experience-company-logo"
                                             src={company.companyLogo}
                                             alt={`${company.company} logo`}
+                                            width={130}
+                                            height={60}
+                                            unoptimized
+                                            loading="lazy"
                                         />
                                     </a>
                                 ) : (
-                                    <img
+                                    <Image
                                         className="experience-company-logo"
                                         src={company.companyLogo}
                                         alt={`${company.company} logo`}
+                                        width={130}
+                                        height={60}
+                                        unoptimized
+                                        loading="lazy"
                                     />
                                 )}
                                 <div className="experience-company-info">
@@ -97,10 +105,13 @@ export default function ExperienceSection({ workCompanies = [] }: ExperienceSect
                                     >
                                         {project.photos && project.photos.length > 0 ? (
                                             <div className="exp-project-image-wrapper">
-                                                <img
+                                                <Image
                                                     className="exp-project-image"
                                                     src={project.photos[0].src}
                                                     alt={project.photos[0].caption || project.title}
+                                                    width={640}
+                                                    height={360}
+                                                    unoptimized
                                                     loading="lazy"
                                                 />
                                             </div>

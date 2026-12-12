@@ -189,6 +189,7 @@ export function MFASection() {
               }
               alt="QR code for MFA enrollment"
               className="auth-mfa-qr"
+              decoding="async"
             />
           ) : null}
           <p className="auth-mfa-secret">

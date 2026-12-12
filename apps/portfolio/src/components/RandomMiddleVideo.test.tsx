@@ -36,7 +36,7 @@ describe("RandomMiddleVideo", () => {
 
     const { container } = render(
       <RandomMiddleVideo
-        src="/videos/WebDev.mp4"
+        src="/videos/WebDev.webm"
         ariaLabel="SAMS+ preview video"
         className="centra-frame-media"
       />
@@ -44,7 +44,7 @@ describe("RandomMiddleVideo", () => {
 
     const video = container.querySelector("video") as HTMLVideoElement;
     expect(video).toBeInTheDocument();
-    expect(video).toHaveAttribute("src", "/videos/WebDev.mp4");
+    expect(video).toHaveAttribute("src", "/videos/WebDev.webm");
     expect(video).toHaveAttribute("aria-label", "SAMS+ preview video");
     expect(video).toHaveAttribute("preload", "metadata");
     expect(video).not.toHaveAttribute("autoplay");
@@ -80,7 +80,7 @@ describe("RandomMiddleVideo", () => {
       .mockReturnValue(100);
 
     const { container } = render(
-      <RandomMiddleVideo src="/videos/GameDev.mp4" ariaLabel="Unity preview" />
+      <RandomMiddleVideo src="/videos/GameDev.webm" ariaLabel="Unity preview" />
     );
 
     const video = container.querySelector("video") as HTMLVideoElement;

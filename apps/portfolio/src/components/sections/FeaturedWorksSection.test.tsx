@@ -59,35 +59,35 @@ describe("FeaturedWorksSection", () => {
     expect(
       featuredWorks.find((w) => w.title === "TerraPrice")
     ).toMatchObject({
-      videoUrl: "/videos/TerraPrice.mp4",
+      videoUrl: "/videos/TerraPrice.webm",
       link: "https://terraprice.machi.asia",
     });
     expect(featuredWorks.find((w) => w.title === "ItemList")).toMatchObject({
-      videoUrl: "/videos/ItemList.mp4",
+      videoUrl: "/videos/ItemList.webm",
       link: "https://itemlist.online",
     });
     expect(
       featuredWorks.find((w) => w.title === "Smarter Home")
     ).toMatchObject({
-      videoUrl: "/videos/SmarterHome.mp4",
+      videoUrl: "/videos/SmarterHome.webm",
       link: "https://github.com/kamachi-dev/smarter-home",
     });
     expect(featuredWorks.find((w) => w.title === "MMM")).toMatchObject({
-      videoUrl: "/videos/MMM.mp4",
+      videoUrl: "/videos/MMM.webm",
       link: "https://mmm.machi.asia",
     });
     expect(
       featuredWorks.find((w) => w.title === "Machi Notes")
     ).toMatchObject({
-      videoUrl: "/videos/Notes.mp4",
+      videoUrl: "/videos/Notes.webm",
       link: "https://notes.machi.asia",
     });
     expect(featuredWorks.find((w) => w.title === "U Owe Me")).toMatchObject({
-      videoUrl: "/videos/UOweMe.mp4",
+      videoUrl: "/videos/UOweMe.webm",
       link: "https://uoweme.machi.asia",
     });
     expect(featuredWorks.find((w) => w.title === "Rose AI")).toMatchObject({
-      videoUrl: "/videos/Rose.mp4",
+      videoUrl: "/videos/Rose.webm",
       link: "https://rose.machi.asia",
     });
   }, 15000);

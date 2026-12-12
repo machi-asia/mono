@@ -232,7 +232,7 @@ export function calculateRecipeGraph(
       const found = resolveItem(candName) || resolveItem(candName.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
       const directIcon = RAW_ITEM_ICONS[candName] || found?.icon;
       const assetSlug = candName.toLowerCase().replace(/[^a-z0-9]+/g, "_");
-      const fallbackIcon = `/items/${assetSlug}.png`;
+      const fallbackIcon = `/items/${assetSlug}.webp`;
       return {
         id: found?.id || candName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
         name: found?.name || candName,
@@ -511,7 +511,7 @@ export function calculateRecipeGraph(
   }
 
   const beltItem = resolveItem("mechanical-belt") || resolveItem("mechanical belt");
-  const beltIcon = beltItem?.icon || "/items/mechanical_belt_block.png";
+  const beltIcon = beltItem?.icon || "/items/mechanical_belt_block.webp";
 
   const finalEdges: RecipeCustomEdge[] = [];
   let totalBelts = 0;

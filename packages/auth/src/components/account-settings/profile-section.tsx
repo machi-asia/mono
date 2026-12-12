@@ -259,6 +259,8 @@ export function ProfileSection({ user }: ProfileSectionProps) {
               src={activeAvatar}
               alt={displayName}
               className="auth-profile-avatar-img"
+              loading="lazy"
+              decoding="async"
               onError={(e) => {
                 // Fallback to placeholder if image load fails
                 (e.target as HTMLElement).style.display = "none";
@@ -345,6 +347,8 @@ export function ProfileSection({ user }: ProfileSectionProps) {
                     src={opt.url}
                     alt={opt.label}
                     className="auth-avatar-thumb"
+                    loading="lazy"
+                    decoding="async"
                     crossOrigin="anonymous"
                   />
                 </div>

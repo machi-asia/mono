@@ -37,6 +37,7 @@ export function MarkdownImage({ src, alt }: MarkdownImageProps) {
           alt={alt || "Image"}
           className="m-md-image"
           loading="lazy"
+          decoding="async"
           crossOrigin="anonymous"
           referrerPolicy="no-referrer"
           onClick={() => setZoomed(true)}
@@ -68,6 +69,8 @@ export function MarkdownImage({ src, alt }: MarkdownImageProps) {
                   src={src}
                   alt={alt || "Image"}
                   className="m-md-lightbox-img"
+                  loading="lazy"
+                  decoding="async"
                   crossOrigin="anonymous"
                   referrerPolicy="no-referrer"
                 />

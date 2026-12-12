@@ -362,7 +362,7 @@ export function TerraPriceDashboard() {
         <div className="header-content">
           <div className="header-logo">
             <Image
-              src="/Logo.png"
+              src="/Logo.webp"
               alt="TerraPrice logo"
               width={40}
               height={40}

@@ -205,10 +205,15 @@ export default function CertificatesSection({ certificates = [] }: CertificatesS
                 {activeCertData && (
                     <div className="certificate-dialog-body">
                         <div className="certificate-dialog-image-pane">
-                            <img
+                            <Image
                                 src={activeCertData.image}
                                 alt={activeCertData.name}
+                                width={1600}
+                                height={1200}
+                                unoptimized
+                                priority
                                 className="certificate-dialog-image"
+                                style={{ width: "auto", height: "auto" }}
                             />
                         </div>
 

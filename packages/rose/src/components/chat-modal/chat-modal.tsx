@@ -215,9 +215,11 @@ export function RoseChatModalFloatingButton({
       <div className="m-rose-fab-icon" style={{ width: "100%", height: "100%", overflow: "hidden", borderRadius: "50%" }}>
         {icon || (
           <img
-            src="/rose/happy.png"
+            src="/rose/happy.webp"
             alt="Rose"
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            loading="lazy"
+            decoding="async"
           />
         )}
       </div>
@@ -946,7 +948,7 @@ export function RoseChat({
     handleSendMessage(input);
   };
 
-  const currentAvatar = ROSE_EMOTIONS[currentEmotion] || "/rose/happy.png";
+  const currentAvatar = ROSE_EMOTIONS[currentEmotion] || "/rose/happy.webp";
 
   return (
     <div className={`m-rose-chat-container ${variant === "floating" ? "m-rose-chat-container--floating" : ""} ${className}`.trim()} data-mono="rose-chat">
@@ -975,6 +977,8 @@ export function RoseChat({
               onError={(e) => {
                 (e.target as HTMLElement).style.display = "none";
               }}
+              loading="lazy"
+              decoding="async"
             />
             <div className="m-rose-status-dot" />
           </div>
@@ -1158,6 +1162,8 @@ export function RoseChat({
                         onError={(e) => {
                           (e.target as HTMLElement).style.display = "none";
                         }}
+                        loading="lazy"
+                        decoding="async"
                       />
                     </div>
                   )}
@@ -1268,6 +1274,8 @@ export function RoseChat({
                           }
                           alt={user?.user_metadata?.name || user?.email || "User"}
                           className="m-rose-msg-avatar-img"
+                          loading="lazy"
+                          decoding="async"
                         />
                       ) : (
                         <UserIcon size={22} />

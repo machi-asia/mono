@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import NextLink from "next/link";
 import { AuthNavbar } from "@mono/auth";
 import { Button } from "@mono/components";
@@ -80,10 +81,13 @@ export function RoseNavbar({ className = "" }: RoseNavbarProps) {
                 boxShadow: "0 0 10px var(--color-primary-glow, rgb(255 255 255 / 12%))",
               }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/rose/happy.png"
+              <Image
+                src="/rose/happy.webp"
                 alt="Rose"
+                width={28}
+                height={28}
+                unoptimized
+                priority
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
             </span>

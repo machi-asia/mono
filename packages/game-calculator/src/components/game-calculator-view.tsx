@@ -734,6 +734,7 @@ export function GameCalculatorView({ dataset }: GameCalculatorViewProps) {
                                   alt={item.name}
                                   className="h-6 w-6 object-contain group-hover:scale-110 transition-transform pointer-events-none"
                                   loading="lazy"
+                                  decoding="async"
                                 />
                               ) : (
                                 <span className="text-base group-hover:scale-110 transition-transform pointer-events-none">
@@ -940,6 +941,7 @@ export function GameCalculatorView({ dataset }: GameCalculatorViewProps) {
                                   alt={item.name}
                                   className="h-full w-full object-contain pixelated"
                                   loading="lazy"
+                                  decoding="async"
                                 />
                               ) : (
                                 <span className="text-base">{item?.icon || "📦"}</span>

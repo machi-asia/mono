@@ -178,6 +178,8 @@ export function MediaModal({ item, onClose, onDelete, onRename }: MediaModalProp
                 src={item.url}
                 alt={item.name}
                 className="m-media-modal-img"
+                loading="lazy"
+                decoding="async"
               />
             ) : item.type === "pdf" ? (
               <div className="m-media-modal-pdf-wrapper">

@@ -95,22 +95,26 @@ const branch = getCurrentBranch();
 console.log(`[deploy] Syncing remote changes from 'origin/${branch}'...`);
 runCmd("git", ["pull", "--rebase", "origin", branch], { allowFailure: true });
 
-// 2. Pre-Flight Test & Lint Enforcement Stage
-console.log("\n[deploy] Step 1/4: Running test enforcement and full test suite...");
+// 2. Media Optimization Stage
+console.log("\n[deploy] Step 1/5: Optimizing images and videos (.webp / .webm)...");
+runCmd("node", ["scripts/optimize-media.mjs"]);
+
+// 3. Pre-Flight Test & Lint Enforcement Stage
+console.log("\n[deploy] Step 2/5: Running test enforcement and full test suite...");
 runCmd("node", ["scripts/verify-tests.js"]);
 runCmd("npm", ["run", "test"]);
 
-// 3. Build Stage
-console.log("\n[deploy] Step 2/4: Building web and mobile packages...");
+// 4. Build Stage
+console.log("\n[deploy] Step 3/5: Building web and mobile packages...");
 runCmd("npx", ["turbo", "build"]);
 runCmd("npx", ["turbo", "build:mobile"]);
 
-// 4. Sync Stage
-console.log("\n[deploy] Step 3/4: Syncing all Capacitor mobile repositories...");
+// 5. Sync Stage
+console.log("\n[deploy] Step 4/5: Syncing all Capacitor mobile repositories...");
 runCmd("npx", ["turbo", "cap:sync"]);
 
-// 5. Git Stage (Auto Commit & Push)
-console.log("\n[deploy] Step 4/4: Checking git state, committing and pushing...");
+// 6. Git Stage (Auto Commit & Push)
+console.log("\n[deploy] Step 5/5: Checking git state, committing and pushing...");
 const hasChanges = hasWorkingTreeChanges();
 
 if (hasChanges) {

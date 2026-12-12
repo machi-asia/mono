@@ -4,7 +4,7 @@
     <item lastUpdated="2026-09-15">
         <name>Acacia Window</name>
         <type>Components</type>
-        <icon>/create/items/acacia_window.png</icon>
+        <icon>/create/items/acacia_window.webp</icon>
         <recipe id="recipe-acacia_window-0" name="Crafting Table - Acacia Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Acacia Planks" quantity="3" />
@@ -16,7 +16,7 @@
     <item lastUpdated="2026-09-15">
         <name>Acacia Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/acacia_window.png</icon>
+        <icon>/create/items/acacia_window.webp</icon>
         <recipe id="recipe-acacia_window_pane-0" name="Crafting Table - Acacia Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Acacia Window" quantity="6" />
@@ -27,7 +27,7 @@
     <item lastUpdated="2026-09-15">
         <name>Adjustable Chain Gearshift</name>
         <type>Kinetics</type>
-        <icon>/create/items/adjustable_chain_gearshift.png</icon>
+        <icon>/create/items/adjustable_chain_gearshift.webp</icon>
         <recipe id="recipe-adjustable_chain_gearshift-0" name="Crafting Table - Adjustable Chain Gearshift">
             <building item="Crafting Table" throughput="10" />
             <input item="Encased Chain Drive" quantity="1" />
@@ -39,7 +39,7 @@
     <item lastUpdated="2026-09-15">
         <name>Analog Lever</name>
         <type>Components</type>
-        <icon>/create/items/analog_lever.png</icon>
+        <icon>/create/items/analog_lever.webp</icon>
         <recipe id="recipe-analog_lever-0" name="Crafting Table - Analog Lever">
             <building item="Crafting Table" throughput="10" />
             <input item="Rods Wooden" quantity="1" />
@@ -62,7 +62,7 @@
     <item lastUpdated="2026-09-15">
         <name>Andesite Bars</name>
         <type>Components</type>
-        <icon>/create/items/andesite_bars.png</icon>
+        <icon>/create/items/andesite_bars.webp</icon>
         <recipe id="recipe-andesite_bars_from_andesite_alloy_stonecutting-0" name="Stonecutter - Andesite Bars">
             <building item="Stonecutter" throughput="10" />
             <input item="Andesite Alloy" quantity="1" />
@@ -79,7 +79,7 @@
     <item lastUpdated="2026-09-15">
         <name>Andesite Casing</name>
         <type>Casings</type>
-        <icon>/create/items/andesite_casing.png</icon>
+        <icon>/create/items/andesite_casing.webp</icon>
         <recipe id="recipe-andesite_casing_from_log-0" name="Crafting Table - Andesite Casing">
             <building item="Crafting Table" throughput="10" />
             <input item="Stripped Logs" quantity="1" />
@@ -97,7 +97,7 @@
     <item lastUpdated="2026-09-15">
         <name>Andesite Door</name>
         <type>Components</type>
-        <icon>/create/items/andesite_door.png</icon>
+        <icon>/create/items/andesite_door.webp</icon>
         <recipe id="recipe-andesite_door-0" name="Crafting Table - Andesite Door">
             <building item="Crafting Table" throughput="10" />
             <input item="Wooden Doors" quantity="1" />
@@ -109,13 +109,13 @@
     <item lastUpdated="2026-09-15">
         <name>Andesite Encased Cogwheel</name>
         <type>Kinetics</type>
-        <icon>/create/items/andesite_casing.png</icon>
+        <icon>/create/items/andesite_casing.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Andesite Encased Large Cogwheel</name>
         <type>Kinetics</type>
-        <icon>/create/items/andesite_casing.png</icon>
+        <icon>/create/items/andesite_casing.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -127,7 +127,7 @@
     <item lastUpdated="2026-09-15">
         <name>Andesite Funnel</name>
         <type>Logistics</type>
-        <icon>/create/items/andesite_funnel.png</icon>
+        <icon>/create/items/andesite_funnel.webp</icon>
         <recipe id="recipe-andesite_funnel-0" name="Crafting Table - Andesite Funnel">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Alloy" quantity="1" />
@@ -139,7 +139,7 @@
     <item lastUpdated="2026-09-15">
         <name>Andesite Ladder</name>
         <type>Components</type>
-        <icon>/create/items/ladder_andesite.png</icon>
+        <icon>/create/items/ladder_andesite.webp</icon>
         <recipe id="recipe-andesite_ladder_from_andesite_alloy_stonecutting-0" name="Stonecutter - Andesite Ladder">
             <building item="Stonecutter" throughput="10" />
             <input item="Andesite Alloy" quantity="1" />
@@ -172,7 +172,7 @@
     <item lastUpdated="2026-09-15">
         <name>Andesite Table Cover</name>
         <type>Components</type>
-        <icon>/create/items/andesite.png</icon>
+        <icon>/create/items/andesite.webp</icon>
         <recipe id="recipe-andesite_table_cloth_from_andesite_alloy_stonecutting-0" name="Stonecutter - Andesite Table Cover">
             <building item="Stonecutter" throughput="10" />
             <input item="Andesite Alloy" quantity="1" />
@@ -188,7 +188,7 @@
     <item lastUpdated="2026-09-15">
         <name>Andesite Tunnel</name>
         <type>Components</type>
-        <icon>/create/items/andesite_tunnel.png</icon>
+        <icon>/create/items/andesite_tunnel.webp</icon>
         <recipe id="recipe-andesite_tunnel-0" name="Crafting Table - Andesite Tunnel">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Alloy" quantity="2" />
@@ -200,7 +200,7 @@
     <item lastUpdated="2026-09-15">
         <name>Asurine</name>
         <type>Components</type>
-        <icon>/create/items/asurine_1.png</icon>
+        <icon>/create/items/asurine_1.webp</icon>
         <recipe id="recipe-asurine_from_stone_types_asurine_stonecutting-0" name="Stonecutter - Asurine">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Asurine" quantity="1" />
@@ -222,7 +222,7 @@
     <item lastUpdated="2026-09-15">
         <name>Bamboo Window</name>
         <type>Components</type>
-        <icon>/create/items/bamboo_window.png</icon>
+        <icon>/create/items/bamboo_window.webp</icon>
         <recipe id="recipe-bamboo_window-0" name="Crafting Table - Bamboo Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Bamboo Planks" quantity="3" />
@@ -234,7 +234,7 @@
     <item lastUpdated="2026-09-15">
         <name>Bamboo Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/bamboo_window.png</icon>
+        <icon>/create/items/bamboo_window.webp</icon>
         <recipe id="recipe-bamboo_window_pane-0" name="Crafting Table - Bamboo Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Bamboo Window" quantity="6" />
@@ -245,7 +245,7 @@
     <item lastUpdated="2026-09-15">
         <name>Basin</name>
         <type>Components</type>
-        <icon>/create/items/basin.png</icon>
+        <icon>/create/items/basin.webp</icon>
         <recipe id="recipe-basin-0" name="Crafting Table - Basin">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Alloy" quantity="5" />
@@ -256,13 +256,13 @@
     <item lastUpdated="2026-09-15">
         <name>Belt</name>
         <type>Logistics</type>
-        <icon>/create/items/belt.png</icon>
+        <icon>/create/items/belt.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Birch Window</name>
         <type>Components</type>
-        <icon>/create/items/birch_window.png</icon>
+        <icon>/create/items/birch_window.webp</icon>
         <recipe id="recipe-birch_window-0" name="Crafting Table - Birch Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Birch Planks" quantity="3" />
@@ -274,7 +274,7 @@
     <item lastUpdated="2026-09-15">
         <name>Birch Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/birch_window.png</icon>
+        <icon>/create/items/birch_window.webp</icon>
         <recipe id="recipe-birch_window_pane-0" name="Crafting Table - Birch Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Birch Window" quantity="6" />
@@ -291,7 +291,7 @@
     <item lastUpdated="2026-09-15">
         <name>Black Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_black.png</icon>
+        <icon>/create/items/post_box_black.webp</icon>
         <recipe id="recipe-black_postbox_from_other_postbox-0" name="Crafting Table - Black Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Black" quantity="1" />
@@ -334,7 +334,7 @@
     <item lastUpdated="2026-09-15">
         <name>Black Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/black.png</icon>
+        <icon>/create/items/black.webp</icon>
         <recipe id="recipe-black_table_cloth_clear-0" name="Crafting Table - Black Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Black Table Cloth" quantity="1" />
@@ -357,7 +357,7 @@
     <item lastUpdated="2026-09-15">
         <name>Black Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/black.png</icon>
+        <icon>/create/items/black.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -387,7 +387,7 @@
     <item lastUpdated="2026-09-15">
         <name>Blue Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_blue.png</icon>
+        <icon>/create/items/post_box_blue.webp</icon>
         <recipe id="recipe-blue_postbox-0" name="Crafting Table - Blue Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Blue" quantity="1" />
@@ -430,7 +430,7 @@
     <item lastUpdated="2026-09-15">
         <name>Blue Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/blue.png</icon>
+        <icon>/create/items/blue.webp</icon>
         <recipe id="recipe-blue_table_cloth_clear-0" name="Crafting Table - Blue Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Blue Table Cloth" quantity="1" />
@@ -453,7 +453,7 @@
     <item lastUpdated="2026-09-15">
         <name>Blue Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/blue.png</icon>
+        <icon>/create/items/blue.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -489,7 +489,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Bars</name>
         <type>Components</type>
-        <icon>/create/items/brass_bars.png</icon>
+        <icon>/create/items/brass_bars.webp</icon>
         <recipe id="recipe-brass_bars_from_ingots_brass_stonecutting-0" name="Stonecutter - Brass Bars">
             <building item="Stonecutter" throughput="10" />
             <input item="Ingots Brass" quantity="1" />
@@ -506,7 +506,7 @@
     <item lastUpdated="2026-09-15">
         <name>Block of Brass</name>
         <type>Components</type>
-        <icon>/create/items/brass_block.png</icon>
+        <icon>/create/items/brass_block.webp</icon>
         <recipe id="recipe-brass_block_from_compacting-0" name="Crafting Table - Block of Brass">
             <building item="Crafting Table" throughput="10" />
             <input item="Ingots Brass" quantity="9" />
@@ -517,7 +517,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Casing</name>
         <type>Casings</type>
-        <icon>/create/items/brass_casing.png</icon>
+        <icon>/create/items/brass_casing.webp</icon>
         <recipe id="recipe-brass_casing_from_log-0" name="Crafting Table - Brass Casing">
             <building item="Crafting Table" throughput="10" />
             <input item="Stripped Logs" quantity="1" />
@@ -535,7 +535,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Door</name>
         <type>Components</type>
-        <icon>/create/items/brass_door.png</icon>
+        <icon>/create/items/brass_door.webp</icon>
         <recipe id="recipe-brass_door-0" name="Crafting Table - Brass Door">
             <building item="Crafting Table" throughput="10" />
             <input item="Wooden Doors" quantity="1" />
@@ -547,13 +547,13 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Encased Cogwheel</name>
         <type>Kinetics</type>
-        <icon>/create/items/brass_casing.png</icon>
+        <icon>/create/items/brass_casing.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Brass Encased Large Cogwheel</name>
         <type>Kinetics</type>
-        <icon>/create/items/brass_casing.png</icon>
+        <icon>/create/items/brass_casing.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -565,7 +565,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Funnel</name>
         <type>Logistics</type>
-        <icon>/create/items/brass_funnel.png</icon>
+        <icon>/create/items/brass_funnel.webp</icon>
         <recipe id="recipe-brass_funnel-0" name="Crafting Table - Brass Funnel">
             <building item="Crafting Table" throughput="10" />
             <input item="Electron Tube" quantity="1" />
@@ -578,7 +578,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Ladder</name>
         <type>Components</type>
-        <icon>/create/items/ladder_brass.png</icon>
+        <icon>/create/items/ladder_brass.webp</icon>
         <recipe id="recipe-brass_ladder_from_ingots_brass_stonecutting-0" name="Stonecutter - Brass Ladder">
             <building item="Stonecutter" throughput="10" />
             <input item="Ingots Brass" quantity="1" />
@@ -600,7 +600,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Table Cover</name>
         <type>Components</type>
-        <icon>/create/items/brass.png</icon>
+        <icon>/create/items/brass.webp</icon>
         <recipe id="recipe-brass_table_cloth_clear-0" name="Crafting Table - Brass Table Cover">
             <building item="Crafting Table" throughput="10" />
             <input item="Brass Table Cover" quantity="1" />
@@ -616,7 +616,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Tunnel</name>
         <type>Components</type>
-        <icon>/create/items/brass_tunnel.png</icon>
+        <icon>/create/items/brass_tunnel.webp</icon>
         <recipe id="recipe-brass_tunnel-0" name="Crafting Table - Brass Tunnel">
             <building item="Crafting Table" throughput="10" />
             <input item="Electron Tube" quantity="1" />
@@ -635,7 +635,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brown Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_brown.png</icon>
+        <icon>/create/items/post_box_brown.webp</icon>
         <recipe id="recipe-brown_postbox-0" name="Crafting Table - Brown Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Brown" quantity="1" />
@@ -678,7 +678,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brown Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/brown.png</icon>
+        <icon>/create/items/brown.webp</icon>
         <recipe id="recipe-brown_table_cloth-0" name="Crafting Table - Brown Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Brown Wool" quantity="1" />
@@ -701,7 +701,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brown Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/brown.png</icon>
+        <icon>/create/items/brown.webp</icon>
         <recipe id="recipe-brown_toolbox-0" name="Crafting Table - Brown Toolbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Cogwheel" quantity="1" />
@@ -774,7 +774,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cherry Window</name>
         <type>Components</type>
-        <icon>/create/items/cherry_window.png</icon>
+        <icon>/create/items/cherry_window.webp</icon>
         <recipe id="recipe-cherry_window-0" name="Crafting Table - Cherry Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Cherry Planks" quantity="3" />
@@ -786,7 +786,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cherry Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/cherry_window.png</icon>
+        <icon>/create/items/cherry_window.webp</icon>
         <recipe id="recipe-cherry_window_pane-0" name="Crafting Table - Cherry Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Cherry Window" quantity="6" />
@@ -815,7 +815,7 @@
     <item lastUpdated="2026-09-15">
         <name>Chute</name>
         <type>Logistics</type>
-        <icon>/create/items/chute.png</icon>
+        <icon>/create/items/chute.webp</icon>
         <recipe id="recipe-chute-0" name="Crafting Table - Chute">
             <building item="Crafting Table" throughput="10" />
             <input item="Plates Iron" quantity="2" />
@@ -827,7 +827,7 @@
     <item lastUpdated="2026-09-15">
         <name>Clipboard</name>
         <type>Components</type>
-        <icon>/create/items/clipboard.png</icon>
+        <icon>/create/items/clipboard.webp</icon>
         <recipe id="recipe-clipboard_clear-0" name="Crafting Table - Clipboard">
             <building item="Crafting Table" throughput="10" />
             <input item="Clipboard" quantity="1" />
@@ -845,7 +845,7 @@
     <item lastUpdated="2026-09-15">
         <name>Clockwork Bearing</name>
         <type>Kinetics</type>
-        <icon>/create/items/brass_gearbox.png</icon>
+        <icon>/create/items/brass_gearbox.webp</icon>
         <recipe id="recipe-clockwork_bearing-0" name="Crafting Table - Clockwork Bearing">
             <building item="Crafting Table" throughput="10" />
             <input item="Wooden Slabs" quantity="1" />
@@ -871,7 +871,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cogwheel</name>
         <type>Kinetics</type>
-        <icon>/create/items/cogwheel.png</icon>
+        <icon>/create/items/cogwheel.webp</icon>
         <recipe id="recipe-cogwheel-0" name="Deployer - Cogwheel">
             <building item="Deployer" throughput="10" />
             <input item="Shaft" quantity="1" />
@@ -889,7 +889,7 @@
     <item lastUpdated="2026-09-15">
         <name>Smart Observer</name>
         <type>Components</type>
-        <icon>/create/items/content_observer.png</icon>
+        <icon>/create/items/content_observer.webp</icon>
         <recipe id="recipe-content_observer-0" name="Crafting Table - Smart Observer">
             <building item="Crafting Table" throughput="10" />
             <input item="Electron Tube" quantity="1" />
@@ -902,7 +902,7 @@
     <item lastUpdated="2026-09-15">
         <name>Contraption Controls</name>
         <type>Components</type>
-        <icon>/create/items/contraption_controls.png</icon>
+        <icon>/create/items/contraption_controls.webp</icon>
         <recipe id="recipe-contraption_controls-0" name="Crafting Table - Contraption Controls">
             <building item="Crafting Table" throughput="10" />
             <input item="Buttons" quantity="1" />
@@ -915,7 +915,7 @@
     <item lastUpdated="2026-09-15">
         <name>Controller Rail</name>
         <type>Components</type>
-        <icon>/create/items/controller_rail.png</icon>
+        <icon>/create/items/controller_rail.webp</icon>
         <recipe id="recipe-controller_rail-0" name="Crafting Table - Controller Rail">
             <building item="Crafting Table" throughput="10" />
             <input item="Ingots Gold" quantity="6" />
@@ -928,7 +928,7 @@
     <item lastUpdated="2026-09-15">
         <name>Train Controls</name>
         <type>Components</type>
-        <icon>/create/items/controls.png</icon>
+        <icon>/create/items/controls.webp</icon>
         <recipe id="recipe-controls-0" name="Crafting Table - Train Controls">
             <building item="Crafting Table" throughput="10" />
             <input item="Lever" quantity="1" />
@@ -941,7 +941,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Backtank</name>
         <type>Fluids</type>
-        <icon>/create/items/copper_backtank.png</icon>
+        <icon>/create/items/copper_backtank.webp</icon>
         <recipe id="recipe-copper_backtank-0" name="Crafting Table - Copper Backtank">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Alloy" quantity="2" />
@@ -955,7 +955,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Bars</name>
         <type>Components</type>
-        <icon>/create/items/copper_bars.png</icon>
+        <icon>/create/items/copper_bars.webp</icon>
         <recipe id="recipe-copper_bars_from_ingots_copper_stonecutting-0" name="Stonecutter - Copper Bars">
             <building item="Stonecutter" throughput="10" />
             <input item="Ingots Copper" quantity="1" />
@@ -966,7 +966,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Casing</name>
         <type>Casings</type>
-        <icon>/create/items/copper_casing.png</icon>
+        <icon>/create/items/copper_casing.webp</icon>
         <recipe id="recipe-copper_casing_from_wood-0" name="Crafting Table - Copper Casing">
             <building item="Crafting Table" throughput="10" />
             <input item="Stripped Woods" quantity="1" />
@@ -984,7 +984,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Door</name>
         <type>Components</type>
-        <icon>/create/items/copper_door.png</icon>
+        <icon>/create/items/copper_door.webp</icon>
         <recipe id="recipe-copper_door_from_deoxidising-0" name="Deployer - Copper Door">
             <building item="Deployer" throughput="10" />
             <input item="Exposed Copper Door" quantity="1" />
@@ -1008,7 +1008,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Ladder</name>
         <type>Components</type>
-        <icon>/create/items/ladder_copper.png</icon>
+        <icon>/create/items/ladder_copper.webp</icon>
         <recipe id="recipe-copper_ladder_from_ingots_copper_stonecutting-0" name="Stonecutter - Copper Ladder">
             <building item="Stonecutter" throughput="10" />
             <input item="Ingots Copper" quantity="1" />
@@ -1086,7 +1086,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Shingles</name>
         <type>Components</type>
-        <icon>/create/items/copper_shingles.png</icon>
+        <icon>/create/items/copper_shingles.webp</icon>
         <recipe id="recipe-copper_shingles_from_removing_wax-0" name="Deployer - Copper Shingles">
             <building item="Deployer" throughput="10" />
             <input item="Waxed Copper Shingles" quantity="1" />
@@ -1109,7 +1109,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Table Cover</name>
         <type>Components</type>
-        <icon>/create/items/copper.png</icon>
+        <icon>/create/items/copper.webp</icon>
         <recipe id="recipe-copper_table_cloth_clear-0" name="Crafting Table - Copper Table Cover">
             <building item="Crafting Table" throughput="10" />
             <input item="Copper Table Cover" quantity="1" />
@@ -1181,7 +1181,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Tiles</name>
         <type>Components</type>
-        <icon>/create/items/copper_tiles.png</icon>
+        <icon>/create/items/copper_tiles.webp</icon>
         <recipe id="recipe-copper_tiles_from_deoxidising-0" name="Deployer - Copper Tiles">
             <building item="Deployer" throughput="10" />
             <input item="Exposed Copper Tiles" quantity="1" />
@@ -1227,7 +1227,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copycat Base</name>
         <type>Components</type>
-        <icon>/create/items/copycat_base.png</icon>
+        <icon>/create/items/copycat_base.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -1261,19 +1261,19 @@
     <item lastUpdated="2026-09-15">
         <name>Creative Fluid Tank</name>
         <type>Fluids</type>
-        <icon>/create/items/creative_fluid_tank.png</icon>
+        <icon>/create/items/creative_fluid_tank.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Creative Motor</name>
         <type>Components</type>
-        <icon>/create/items/creative_motor.png</icon>
+        <icon>/create/items/creative_motor.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Crimsite</name>
         <type>Components</type>
-        <icon>/create/items/crimsite_1.png</icon>
+        <icon>/create/items/crimsite_1.webp</icon>
         <recipe id="recipe-crimsite_from_stone_types_crimsite_stonecutting-0" name="Stonecutter - Crimsite">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Crimsite" quantity="1" />
@@ -1295,7 +1295,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crimson Window</name>
         <type>Components</type>
-        <icon>/create/items/crimson_window.png</icon>
+        <icon>/create/items/crimson_window.webp</icon>
         <recipe id="recipe-crimson_window-0" name="Crafting Table - Crimson Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Crimson Planks" quantity="3" />
@@ -1307,7 +1307,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crimson Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/crimson_window.png</icon>
+        <icon>/create/items/crimson_window.webp</icon>
         <recipe id="recipe-crimson_window_pane-0" name="Crafting Table - Crimson Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Crimson Window" quantity="6" />
@@ -1337,7 +1337,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cuckoo Clock</name>
         <type>Components</type>
-        <icon>/create/items/cuckoo_clock.png</icon>
+        <icon>/create/items/cuckoo_clock.webp</icon>
         <recipe id="recipe-cuckoo_clock-0" name="Crafting Table - Cuckoo Clock">
             <building item="Crafting Table" throughput="10" />
             <input item="Planks" quantity="1" />
@@ -1398,7 +1398,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Andesite Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/andesite_cut_brick.png</icon>
+        <icon>/create/items/andesite_cut_brick.webp</icon>
         <recipe id="recipe-cut_andesite_brick_wall_from_stone_types_andesite_stonecutting-0" name="Stonecutter - Cut Andesite Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Andesite" quantity="1" />
@@ -1462,7 +1462,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Andesite Wall</name>
         <type>Components</type>
-        <icon>/create/items/andesite_cut.png</icon>
+        <icon>/create/items/andesite_cut.webp</icon>
         <recipe id="recipe-cut_andesite_wall_from_stone_types_andesite_stonecutting-0" name="Stonecutter - Cut Andesite Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Andesite" quantity="1" />
@@ -1526,7 +1526,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Asurine Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/asurine_cut_brick.png</icon>
+        <icon>/create/items/asurine_cut_brick.webp</icon>
         <recipe id="recipe-cut_asurine_brick_wall_from_stone_types_asurine_stonecutting-0" name="Stonecutter - Cut Asurine Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Asurine" quantity="1" />
@@ -1590,7 +1590,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Asurine Wall</name>
         <type>Components</type>
-        <icon>/create/items/asurine_cut.png</icon>
+        <icon>/create/items/asurine_cut.webp</icon>
         <recipe id="recipe-cut_asurine_wall-0" name="Crafting Table - Cut Asurine Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Asurine" quantity="6" />
@@ -1654,7 +1654,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Calcite Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/calcite_cut_brick.png</icon>
+        <icon>/create/items/calcite_cut_brick.webp</icon>
         <recipe id="recipe-cut_calcite_brick_wall_from_stone_types_calcite_stonecutting-0" name="Stonecutter - Cut Calcite Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Calcite" quantity="1" />
@@ -1718,7 +1718,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Calcite Wall</name>
         <type>Components</type>
-        <icon>/create/items/calcite_cut.png</icon>
+        <icon>/create/items/calcite_cut.webp</icon>
         <recipe id="recipe-cut_calcite_wall_from_stone_types_calcite_stonecutting-0" name="Stonecutter - Cut Calcite Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Calcite" quantity="1" />
@@ -1782,7 +1782,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Crimsite Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/crimsite_cut_brick.png</icon>
+        <icon>/create/items/crimsite_cut_brick.webp</icon>
         <recipe id="recipe-cut_crimsite_brick_wall_from_stone_types_crimsite_stonecutting-0" name="Stonecutter - Cut Crimsite Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Crimsite" quantity="1" />
@@ -1846,7 +1846,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Crimsite Wall</name>
         <type>Components</type>
-        <icon>/create/items/crimsite_cut.png</icon>
+        <icon>/create/items/crimsite_cut.webp</icon>
         <recipe id="recipe-cut_crimsite_wall-0" name="Crafting Table - Cut Crimsite Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Crimsite" quantity="6" />
@@ -1910,7 +1910,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Deepslate Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/deepslate_cut_brick.png</icon>
+        <icon>/create/items/deepslate_cut_brick.webp</icon>
         <recipe id="recipe-cut_deepslate_brick_wall-0" name="Crafting Table - Cut Deepslate Brick Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Deepslate Bricks" quantity="6" />
@@ -1974,7 +1974,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Deepslate Wall</name>
         <type>Components</type>
-        <icon>/create/items/deepslate_cut.png</icon>
+        <icon>/create/items/deepslate_cut.webp</icon>
         <recipe id="recipe-cut_deepslate_wall_from_stone_types_deepslate_stonecutting-0" name="Stonecutter - Cut Deepslate Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Deepslate" quantity="1" />
@@ -2038,7 +2038,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Diorite Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/diorite_cut_brick.png</icon>
+        <icon>/create/items/diorite_cut_brick.webp</icon>
         <recipe id="recipe-cut_diorite_brick_wall_from_stone_types_diorite_stonecutting-0" name="Stonecutter - Cut Diorite Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Diorite" quantity="1" />
@@ -2102,7 +2102,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Diorite Wall</name>
         <type>Components</type>
-        <icon>/create/items/diorite_cut.png</icon>
+        <icon>/create/items/diorite_cut.webp</icon>
         <recipe id="recipe-cut_diorite_wall-0" name="Crafting Table - Cut Diorite Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Diorite" quantity="6" />
@@ -2166,7 +2166,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Dripstone Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/dripstone_cut_brick.png</icon>
+        <icon>/create/items/dripstone_cut_brick.webp</icon>
         <recipe id="recipe-cut_dripstone_brick_wall-0" name="Crafting Table - Cut Dripstone Brick Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Dripstone Bricks" quantity="6" />
@@ -2230,7 +2230,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Dripstone Wall</name>
         <type>Components</type>
-        <icon>/create/items/dripstone_cut.png</icon>
+        <icon>/create/items/dripstone_cut.webp</icon>
         <recipe id="recipe-cut_dripstone_wall-0" name="Crafting Table - Cut Dripstone Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Dripstone" quantity="6" />
@@ -2294,7 +2294,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Granite Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/granite_cut_brick.png</icon>
+        <icon>/create/items/granite_cut_brick.webp</icon>
         <recipe id="recipe-cut_granite_brick_wall-0" name="Crafting Table - Cut Granite Brick Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Granite Bricks" quantity="6" />
@@ -2358,7 +2358,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Granite Wall</name>
         <type>Components</type>
-        <icon>/create/items/granite_cut.png</icon>
+        <icon>/create/items/granite_cut.webp</icon>
         <recipe id="recipe-cut_granite_wall-0" name="Crafting Table - Cut Granite Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Granite" quantity="6" />
@@ -2422,7 +2422,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Limestone Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/limestone_cut_brick.png</icon>
+        <icon>/create/items/limestone_cut_brick.webp</icon>
         <recipe id="recipe-cut_limestone_brick_wall_from_stone_types_limestone_stonecutting-0" name="Stonecutter - Cut Limestone Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Limestone" quantity="1" />
@@ -2486,7 +2486,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Limestone Wall</name>
         <type>Components</type>
-        <icon>/create/items/limestone_cut.png</icon>
+        <icon>/create/items/limestone_cut.webp</icon>
         <recipe id="recipe-cut_limestone_wall-0" name="Crafting Table - Cut Limestone Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Limestone" quantity="6" />
@@ -2550,7 +2550,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Ochrum Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/ochrum_cut_brick.png</icon>
+        <icon>/create/items/ochrum_cut_brick.webp</icon>
         <recipe id="recipe-cut_ochrum_brick_wall-0" name="Crafting Table - Cut Ochrum Brick Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Ochrum Bricks" quantity="6" />
@@ -2614,7 +2614,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Ochrum Wall</name>
         <type>Components</type>
-        <icon>/create/items/ochrum_cut.png</icon>
+        <icon>/create/items/ochrum_cut.webp</icon>
         <recipe id="recipe-cut_ochrum_wall_from_stone_types_ochrum_stonecutting-0" name="Stonecutter - Cut Ochrum Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Ochrum" quantity="1" />
@@ -2678,7 +2678,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Scorchia Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/scorchia_cut_brick.png</icon>
+        <icon>/create/items/scorchia_cut_brick.webp</icon>
         <recipe id="recipe-cut_scorchia_brick_wall_from_stone_types_scorchia_stonecutting-0" name="Stonecutter - Cut Scorchia Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Scorchia" quantity="1" />
@@ -2742,7 +2742,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Scorchia Wall</name>
         <type>Components</type>
-        <icon>/create/items/scorchia_cut.png</icon>
+        <icon>/create/items/scorchia_cut.webp</icon>
         <recipe id="recipe-cut_scorchia_wall-0" name="Crafting Table - Cut Scorchia Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Scorchia" quantity="6" />
@@ -2806,7 +2806,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Scoria Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/scoria_cut_brick.png</icon>
+        <icon>/create/items/scoria_cut_brick.webp</icon>
         <recipe id="recipe-cut_scoria_brick_wall_from_stone_types_scoria_stonecutting-0" name="Stonecutter - Cut Scoria Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Scoria" quantity="1" />
@@ -2870,7 +2870,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Scoria Wall</name>
         <type>Components</type>
-        <icon>/create/items/scoria_cut.png</icon>
+        <icon>/create/items/scoria_cut.webp</icon>
         <recipe id="recipe-cut_scoria_wall_from_stone_types_scoria_stonecutting-0" name="Stonecutter - Cut Scoria Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Scoria" quantity="1" />
@@ -2934,7 +2934,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Tuff Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/tuff_cut_brick.png</icon>
+        <icon>/create/items/tuff_cut_brick.webp</icon>
         <recipe id="recipe-cut_tuff_brick_wall_from_stone_types_tuff_stonecutting-0" name="Stonecutter - Cut Tuff Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Tuff" quantity="1" />
@@ -2998,7 +2998,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Tuff Wall</name>
         <type>Components</type>
-        <icon>/create/items/tuff_cut.png</icon>
+        <icon>/create/items/tuff_cut.webp</icon>
         <recipe id="recipe-cut_tuff_wall-0" name="Crafting Table - Cut Tuff Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Tuff" quantity="6" />
@@ -3062,7 +3062,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Veridium Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/veridium_cut_brick.png</icon>
+        <icon>/create/items/veridium_cut_brick.webp</icon>
         <recipe id="recipe-cut_veridium_brick_wall-0" name="Crafting Table - Cut Veridium Brick Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Veridium Bricks" quantity="6" />
@@ -3126,7 +3126,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cut Veridium Wall</name>
         <type>Components</type>
-        <icon>/create/items/veridium_cut.png</icon>
+        <icon>/create/items/veridium_cut.webp</icon>
         <recipe id="recipe-cut_veridium_wall-0" name="Crafting Table - Cut Veridium Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Cut Veridium" quantity="6" />
@@ -3148,7 +3148,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cyan Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_cyan.png</icon>
+        <icon>/create/items/post_box_cyan.webp</icon>
         <recipe id="recipe-cyan_postbox-0" name="Crafting Table - Cyan Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Cyan" quantity="1" />
@@ -3191,7 +3191,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cyan Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/cyan.png</icon>
+        <icon>/create/items/cyan.webp</icon>
         <recipe id="recipe-cyan_table_cloth_from_other_table_cloth-0" name="Crafting Table - Cyan Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Cyan" quantity="1" />
@@ -3214,7 +3214,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cyan Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/cyan.png</icon>
+        <icon>/create/items/cyan.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -3232,7 +3232,7 @@
     <item lastUpdated="2026-09-15">
         <name>Dark Oak Window</name>
         <type>Components</type>
-        <icon>/create/items/dark_oak_window.png</icon>
+        <icon>/create/items/dark_oak_window.webp</icon>
         <recipe id="recipe-dark_oak_window-0" name="Crafting Table - Dark Oak Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Dark Oak Planks" quantity="3" />
@@ -3244,7 +3244,7 @@
     <item lastUpdated="2026-09-15">
         <name>Dark Oak Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/dark_oak_window.png</icon>
+        <icon>/create/items/dark_oak_window.webp</icon>
         <recipe id="recipe-dark_oak_window_pane-0" name="Crafting Table - Dark Oak Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Dark Oak Window" quantity="6" />
@@ -3266,13 +3266,13 @@
     <item lastUpdated="2026-09-15">
         <name>Deepslate Zinc Ore</name>
         <type>Components</type>
-        <icon>/create/items/deepslate_zinc_ore.png</icon>
+        <icon>/create/items/deepslate_zinc_ore.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Deployer</name>
         <type>Components</type>
-        <icon>/create/items/deployer.png</icon>
+        <icon>/create/items/deployer.webp</icon>
         <recipe id="recipe-deployer-0" name="Crafting Table - Deployer">
             <building item="Crafting Table" throughput="10" />
             <input item="Electron Tube" quantity="1" />
@@ -3297,7 +3297,7 @@
     <item lastUpdated="2026-09-15">
         <name>Desk Bell</name>
         <type>Components</type>
-        <icon>/create/items/desk_bell.png</icon>
+        <icon>/create/items/desk_bell.webp</icon>
         <recipe id="recipe-desk_bell-0" name="Crafting Table - Desk Bell">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Casing" quantity="1" />
@@ -3332,7 +3332,7 @@
     <item lastUpdated="2026-09-15">
         <name>Display Link</name>
         <type>Components</type>
-        <icon>/create/items/display_link.png</icon>
+        <icon>/create/items/display_link.webp</icon>
         <recipe id="recipe-display_link-0" name="Crafting Table - Display Link">
             <building item="Crafting Table" throughput="10" />
             <input item="Transmitter" quantity="1" />
@@ -3361,7 +3361,7 @@
     <item lastUpdated="2026-09-15">
         <name>Elevator Pulley</name>
         <type>Components</type>
-        <icon>/create/items/elevator_pulley.png</icon>
+        <icon>/create/items/elevator_pulley.webp</icon>
         <recipe id="recipe-elevator_pulley-0" name="Crafting Table - Elevator Pulley">
             <building item="Crafting Table" throughput="10" />
             <input item="Brass Casing" quantity="1" />
@@ -3374,7 +3374,7 @@
     <item lastUpdated="2026-09-15">
         <name>Encased Chain Drive</name>
         <type>Components</type>
-        <icon>/create/items/encased_chain_drive.png</icon>
+        <icon>/create/items/encased_chain_drive.webp</icon>
         <recipe id="recipe-encased_chain_drive-0" name="Crafting Table - Encased Chain Drive">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Casing" quantity="1" />
@@ -3411,7 +3411,7 @@
     <item lastUpdated="2026-09-15">
         <name>Block of Experience</name>
         <type>Components</type>
-        <icon>/create/items/experience_block.png</icon>
+        <icon>/create/items/experience_block.webp</icon>
         <recipe id="recipe-experience_block-0" name="Crafting Table - Block of Experience">
             <building item="Crafting Table" throughput="10" />
             <input item="Nugget of Experience" quantity="9" />
@@ -3478,7 +3478,7 @@
     <item lastUpdated="2026-09-15">
         <name>Exposed Copper Shingles</name>
         <type>Components</type>
-        <icon>/create/items/exposed_copper_shingles.png</icon>
+        <icon>/create/items/exposed_copper_shingles.webp</icon>
         <recipe id="recipe-exposed_copper_shingles_from_deoxidising-0" name="Deployer - Exposed Copper Shingles">
             <building item="Deployer" throughput="10" />
             <input item="Weathered Copper Shingles" quantity="1" />
@@ -3552,7 +3552,7 @@
     <item lastUpdated="2026-09-15">
         <name>Exposed Copper Tiles</name>
         <type>Components</type>
-        <icon>/create/items/exposed_copper_tiles.png</icon>
+        <icon>/create/items/exposed_copper_tiles.webp</icon>
         <recipe id="recipe-exposed_copper_tiles_from_deoxidising-0" name="Deployer - Exposed Copper Tiles">
             <building item="Deployer" throughput="10" />
             <input item="Weathered Copper Tiles" quantity="1" />
@@ -3570,7 +3570,7 @@
     <item lastUpdated="2026-09-15">
         <name>Factory Gauge</name>
         <type>Components</type>
-        <icon>/create/items/factory_gauge.png</icon>
+        <icon>/create/items/factory_gauge.webp</icon>
         <recipe id="recipe-factory_gauge_clear-0" name="Crafting Table - Factory Gauge">
             <building item="Crafting Table" throughput="10" />
             <input item="Factory Gauge" quantity="1" />
@@ -3611,7 +3611,7 @@
     <item lastUpdated="2026-09-15">
         <name>Fluid Tank</name>
         <type>Fluids</type>
-        <icon>/create/items/fluid_tank.png</icon>
+        <icon>/create/items/fluid_tank.webp</icon>
         <recipe id="recipe-fluid_tank-0" name="Crafting Table - Fluid Tank">
             <building item="Crafting Table" throughput="10" />
             <input item="Plates Copper" quantity="2" />
@@ -3623,7 +3623,7 @@
     <item lastUpdated="2026-09-15">
         <name>Fluid Valve</name>
         <type>Fluids</type>
-        <icon>/create/items/fluid_valve.png</icon>
+        <icon>/create/items/fluid_valve.webp</icon>
         <recipe id="recipe-fluid_valve-0" name="Crafting Table - Fluid Valve">
             <building item="Crafting Table" throughput="10" />
             <input item="Plates Iron" quantity="1" />
@@ -3635,7 +3635,7 @@
     <item lastUpdated="2026-09-15">
         <name>Flywheel</name>
         <type>Components</type>
-        <icon>/create/items/flywheel.png</icon>
+        <icon>/create/items/flywheel.webp</icon>
         <recipe id="recipe-flywheel-0" name="Crafting Table - Flywheel">
             <building item="Crafting Table" throughput="10" />
             <input item="Ingots Brass" quantity="8" />
@@ -3647,7 +3647,7 @@
     <item lastUpdated="2026-09-15">
         <name>Framed Glass</name>
         <type>Components</type>
-        <icon>/create/items/framed_glass.png</icon>
+        <icon>/create/items/framed_glass.webp</icon>
         <recipe id="recipe-framed_glass_from_glass_blocks_colorless_stonecutting-0" name="Stonecutter - Framed Glass">
             <building item="Stonecutter" throughput="10" />
             <input item="Glass Blocks Colorless" quantity="1" />
@@ -3658,7 +3658,7 @@
     <item lastUpdated="2026-09-15">
         <name>Framed Glass Door</name>
         <type>Components</type>
-        <icon>/create/items/glass_door.png</icon>
+        <icon>/create/items/glass_door.webp</icon>
         <recipe id="recipe-framed_glass_door-0" name="Crafting Table - Framed Glass Door">
             <building item="Crafting Table" throughput="10" />
             <input item="Wooden Doors" quantity="1" />
@@ -3670,7 +3670,7 @@
     <item lastUpdated="2026-09-15">
         <name>Framed Glass Pane</name>
         <type>Components</type>
-        <icon>/create/items/framed_glass.png</icon>
+        <icon>/create/items/framed_glass.webp</icon>
         <recipe id="recipe-framed_glass_pane_from_glass_panes_colorless_stonecutting-0" name="Stonecutter - Framed Glass Pane">
             <building item="Stonecutter" throughput="10" />
             <input item="Glass Panes Colorless" quantity="1" />
@@ -3711,7 +3711,7 @@
     <item lastUpdated="2026-09-15">
         <name>Gantry Shaft</name>
         <type>Kinetics</type>
-        <icon>/create/items/gantry_shaft.png</icon>
+        <icon>/create/items/gantry_shaft.webp</icon>
         <recipe id="recipe-gantry_shaft-0" name="Crafting Table - Gantry Shaft">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Alloy" quantity="2" />
@@ -3723,7 +3723,7 @@
     <item lastUpdated="2026-09-15">
         <name>Gearbox</name>
         <type>Kinetics</type>
-        <icon>/create/items/gearbox.png</icon>
+        <icon>/create/items/gearbox.webp</icon>
         <recipe id="recipe-gearbox-0" name="Crafting Table - Gearbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Cogwheel" quantity="4" />
@@ -3753,7 +3753,7 @@
     <item lastUpdated="2026-09-15">
         <name>Glass Fluid Pipe</name>
         <type>Fluids</type>
-        <icon>/create/items/glass_fluid_pipe.png</icon>
+        <icon>/create/items/glass_fluid_pipe.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -3776,7 +3776,7 @@
     <item lastUpdated="2026-09-15">
         <name>Gray Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_gray.png</icon>
+        <icon>/create/items/post_box_gray.webp</icon>
         <recipe id="recipe-gray_postbox-0" name="Crafting Table - Gray Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Gray" quantity="1" />
@@ -3819,7 +3819,7 @@
     <item lastUpdated="2026-09-15">
         <name>Gray Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/gray.png</icon>
+        <icon>/create/items/gray.webp</icon>
         <recipe id="recipe-gray_table_cloth-0" name="Crafting Table - Gray Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Gray Wool" quantity="1" />
@@ -3842,7 +3842,7 @@
     <item lastUpdated="2026-09-15">
         <name>Gray Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/gray.png</icon>
+        <icon>/create/items/gray.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -3866,7 +3866,7 @@
     <item lastUpdated="2026-09-15">
         <name>Green Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_green.png</icon>
+        <icon>/create/items/post_box_green.webp</icon>
         <recipe id="recipe-green_postbox-0" name="Crafting Table - Green Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Green" quantity="1" />
@@ -3909,7 +3909,7 @@
     <item lastUpdated="2026-09-15">
         <name>Green Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/green.png</icon>
+        <icon>/create/items/green.webp</icon>
         <recipe id="recipe-green_table_cloth_clear-0" name="Crafting Table - Green Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Green Table Cloth" quantity="1" />
@@ -3932,7 +3932,7 @@
     <item lastUpdated="2026-09-15">
         <name>Green Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/green.png</icon>
+        <icon>/create/items/green.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -3984,7 +3984,7 @@
     <item lastUpdated="2026-09-15">
         <name>Horizontal Framed Glass</name>
         <type>Components</type>
-        <icon>/create/items/horizontal_framed_glass.png</icon>
+        <icon>/create/items/horizontal_framed_glass.webp</icon>
         <recipe id="recipe-horizontal_framed_glass_from_glass_blocks_colorless_stonecutting-0" name="Stonecutter - Horizontal Framed Glass">
             <building item="Stonecutter" throughput="10" />
             <input item="Glass Blocks Colorless" quantity="1" />
@@ -3995,7 +3995,7 @@
     <item lastUpdated="2026-09-15">
         <name>Horizontal Framed Glass Pane</name>
         <type>Components</type>
-        <icon>/create/items/horizontal_framed_glass.png</icon>
+        <icon>/create/items/horizontal_framed_glass.webp</icon>
         <recipe id="recipe-horizontal_framed_glass_pane-0" name="Crafting Table - Horizontal Framed Glass Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Horizontal Framed Glass" quantity="6" />
@@ -4011,7 +4011,7 @@
     <item lastUpdated="2026-09-15">
         <name>Hose Pulley</name>
         <type>Components</type>
-        <icon>/create/items/hose_pulley.png</icon>
+        <icon>/create/items/hose_pulley.webp</icon>
         <recipe id="recipe-hose_pulley-0" name="Crafting Table - Hose Pulley">
             <building item="Crafting Table" throughput="10" />
             <input item="Copper Casing" quantity="1" />
@@ -4024,7 +4024,7 @@
     <item lastUpdated="2026-09-15">
         <name>Block of Industrial Iron</name>
         <type>Components</type>
-        <icon>/create/items/industrial_iron_block.png</icon>
+        <icon>/create/items/industrial_iron_block.webp</icon>
         <recipe id="recipe-industrial_iron_block_from_ingots_iron_stonecutting-0" name="Stonecutter - Block of Industrial Iron">
             <building item="Stonecutter" throughput="10" />
             <input item="Ingots Iron" quantity="1" />
@@ -4035,7 +4035,7 @@
     <item lastUpdated="2026-09-15">
         <name>Industrial Iron Window</name>
         <type>Components</type>
-        <icon>/create/items/industrial_iron_window.png</icon>
+        <icon>/create/items/industrial_iron_window.webp</icon>
         <recipe id="recipe-industrial_iron_window-0" name="Crafting Table - Industrial Iron Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Block of Industrial Iron" quantity="3" />
@@ -4047,7 +4047,7 @@
     <item lastUpdated="2026-09-15">
         <name>Industrial Iron Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/industrial_iron_window.png</icon>
+        <icon>/create/items/industrial_iron_window.webp</icon>
         <recipe id="recipe-industrial_iron_window_pane-0" name="Crafting Table - Industrial Iron Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Industrial Iron Window" quantity="6" />
@@ -4094,7 +4094,7 @@
     <item lastUpdated="2026-09-15">
         <name>Jungle Window</name>
         <type>Components</type>
-        <icon>/create/items/jungle_window.png</icon>
+        <icon>/create/items/jungle_window.webp</icon>
         <recipe id="recipe-jungle_window-0" name="Crafting Table - Jungle Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Jungle Planks" quantity="3" />
@@ -4106,7 +4106,7 @@
     <item lastUpdated="2026-09-15">
         <name>Jungle Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/jungle_window.png</icon>
+        <icon>/create/items/jungle_window.webp</icon>
         <recipe id="recipe-jungle_window_pane-0" name="Crafting Table - Jungle Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Jungle Window" quantity="6" />
@@ -4123,7 +4123,7 @@
     <item lastUpdated="2026-09-15">
         <name>Large Cogwheel</name>
         <type>Kinetics</type>
-        <icon>/create/items/large_cogwheel.png</icon>
+        <icon>/create/items/large_cogwheel.webp</icon>
         <recipe id="recipe-large_cogwheel-0" name="Deployer - Large Cogwheel">
             <building item="Deployer" throughput="10" />
             <input item="Cogwheel" quantity="1" />
@@ -4325,7 +4325,7 @@
     <item lastUpdated="2026-09-15">
         <name>Light Blue Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_light_blue.png</icon>
+        <icon>/create/items/post_box_light_blue.webp</icon>
         <recipe id="recipe-light_blue_postbox-0" name="Crafting Table - Light Blue Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Light Blue" quantity="1" />
@@ -4368,7 +4368,7 @@
     <item lastUpdated="2026-09-15">
         <name>Light Blue Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/light_blue.png</icon>
+        <icon>/create/items/light_blue.webp</icon>
         <recipe id="recipe-light_blue_table_cloth_clear-0" name="Crafting Table - Light Blue Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Light Blue Table Cloth" quantity="1" />
@@ -4391,7 +4391,7 @@
     <item lastUpdated="2026-09-15">
         <name>Light Blue Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/light_blue.png</icon>
+        <icon>/create/items/light_blue.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -4415,7 +4415,7 @@
     <item lastUpdated="2026-09-15">
         <name>Light Gray Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_light_gray.png</icon>
+        <icon>/create/items/post_box_light_gray.webp</icon>
         <recipe id="recipe-light_gray_postbox_from_other_postbox-0" name="Crafting Table - Light Gray Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Light Gray" quantity="1" />
@@ -4458,7 +4458,7 @@
     <item lastUpdated="2026-09-15">
         <name>Light Gray Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/light_gray.png</icon>
+        <icon>/create/items/light_gray.webp</icon>
         <recipe id="recipe-light_gray_table_cloth-0" name="Crafting Table - Light Gray Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Light Gray Wool" quantity="1" />
@@ -4481,7 +4481,7 @@
     <item lastUpdated="2026-09-15">
         <name>Light Gray Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/light_gray.png</icon>
+        <icon>/create/items/light_gray.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -4505,7 +4505,7 @@
     <item lastUpdated="2026-09-15">
         <name>Lime Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_lime.png</icon>
+        <icon>/create/items/post_box_lime.webp</icon>
         <recipe id="recipe-lime_postbox_from_other_postbox-0" name="Crafting Table - Lime Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Lime" quantity="1" />
@@ -4548,7 +4548,7 @@
     <item lastUpdated="2026-09-15">
         <name>Lime Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/lime.png</icon>
+        <icon>/create/items/lime.webp</icon>
         <recipe id="recipe-lime_table_cloth_clear-0" name="Crafting Table - Lime Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Lime Table Cloth" quantity="1" />
@@ -4571,7 +4571,7 @@
     <item lastUpdated="2026-09-15">
         <name>Lime Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/lime.png</icon>
+        <icon>/create/items/lime.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -4589,7 +4589,7 @@
     <item lastUpdated="2026-09-15">
         <name>Limestone</name>
         <type>Components</type>
-        <icon>/create/items/limestone.png</icon>
+        <icon>/create/items/limestone.webp</icon>
         <recipe id="recipe-limestone_from_stone_types_limestone_stonecutting-0" name="Stonecutter - Limestone">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Limestone" quantity="1" />
@@ -4640,7 +4640,7 @@
     <item lastUpdated="2026-09-15">
         <name>Magenta Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_magenta.png</icon>
+        <icon>/create/items/post_box_magenta.webp</icon>
         <recipe id="recipe-magenta_postbox-0" name="Crafting Table - Magenta Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Magenta" quantity="1" />
@@ -4683,7 +4683,7 @@
     <item lastUpdated="2026-09-15">
         <name>Magenta Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/magenta.png</icon>
+        <icon>/create/items/magenta.webp</icon>
         <recipe id="recipe-magenta_table_cloth_clear-0" name="Crafting Table - Magenta Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Magenta Table Cloth" quantity="1" />
@@ -4706,7 +4706,7 @@
     <item lastUpdated="2026-09-15">
         <name>Magenta Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/magenta.png</icon>
+        <icon>/create/items/magenta.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -4724,7 +4724,7 @@
     <item lastUpdated="2026-09-15">
         <name>Mangrove Window</name>
         <type>Components</type>
-        <icon>/create/items/mangrove_window.png</icon>
+        <icon>/create/items/mangrove_window.webp</icon>
         <recipe id="recipe-mangrove_window-0" name="Crafting Table - Mangrove Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Mangrove Planks" quantity="3" />
@@ -4736,7 +4736,7 @@
     <item lastUpdated="2026-09-15">
         <name>Mangrove Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/mangrove_window.png</icon>
+        <icon>/create/items/mangrove_window.webp</icon>
         <recipe id="recipe-mangrove_window_pane-0" name="Crafting Table - Mangrove Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Mangrove Window" quantity="6" />
@@ -4747,7 +4747,7 @@
     <item lastUpdated="2026-09-15">
         <name>Mechanical Arm</name>
         <type>Logistics</type>
-        <icon>/create/items/mechanical_arm.png</icon>
+        <icon>/create/items/mechanical_arm.webp</icon>
         <recipe id="recipe-mechanical_arm-0" name="Crafting Table - Mechanical Arm">
             <building item="Crafting Table" throughput="10" />
             <input item="Plates Brass" quantity="3" />
@@ -4761,7 +4761,7 @@
     <item lastUpdated="2026-09-15">
         <name>Mechanical Bearing</name>
         <type>Kinetics</type>
-        <icon>/create/items/gearbox.png</icon>
+        <icon>/create/items/gearbox.webp</icon>
         <recipe id="recipe-mechanical_bearing-0" name="Crafting Table - Mechanical Bearing">
             <building item="Crafting Table" throughput="10" />
             <input item="Wooden Slabs" quantity="1" />
@@ -4909,7 +4909,7 @@
     <item lastUpdated="2026-09-15">
         <name>Metal Bracket</name>
         <type>Components</type>
-        <icon>/create/items/bracket_metal.png</icon>
+        <icon>/create/items/bracket_metal.webp</icon>
         <recipe id="recipe-metal_bracket-0" name="Crafting Table - Metal Bracket">
             <building item="Crafting Table" throughput="10" />
             <input item="Nuggets Iron" quantity="3" />
@@ -4940,7 +4940,7 @@
     <item lastUpdated="2026-09-15">
         <name>Millstone</name>
         <type>Machines</type>
-        <icon>/create/items/millstone.png</icon>
+        <icon>/create/items/millstone.webp</icon>
         <recipe id="recipe-millstone-0" name="Crafting Table - Millstone">
             <building item="Crafting Table" throughput="10" />
             <input item="Cogwheel" quantity="1" />
@@ -4971,13 +4971,13 @@
     <item lastUpdated="2026-09-15">
         <name>Netherite Backtank</name>
         <type>Fluids</type>
-        <icon>/create/items/netherite_backtank.png</icon>
+        <icon>/create/items/netherite_backtank.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Nixie Tube</name>
         <type>Components</type>
-        <icon>/create/items/nixie_tube.png</icon>
+        <icon>/create/items/nixie_tube.webp</icon>
         <recipe id="recipe-nixie_tube-0" name="Crafting Table - Nixie Tube">
             <building item="Crafting Table" throughput="10" />
             <input item="Electron Tube" quantity="2" />
@@ -5000,7 +5000,7 @@
     <item lastUpdated="2026-09-15">
         <name>Oak Window</name>
         <type>Components</type>
-        <icon>/create/items/oak_window.png</icon>
+        <icon>/create/items/oak_window.webp</icon>
         <recipe id="recipe-oak_window-0" name="Crafting Table - Oak Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Oak Planks" quantity="3" />
@@ -5012,7 +5012,7 @@
     <item lastUpdated="2026-09-15">
         <name>Oak Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/oak_window.png</icon>
+        <icon>/create/items/oak_window.webp</icon>
         <recipe id="recipe-oak_window_pane-0" name="Crafting Table - Oak Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Oak Window" quantity="6" />
@@ -5023,7 +5023,7 @@
     <item lastUpdated="2026-09-15">
         <name>Ochrum</name>
         <type>Components</type>
-        <icon>/create/items/ochrum_1.png</icon>
+        <icon>/create/items/ochrum_1.webp</icon>
         <recipe id="recipe-ochrum_from_stone_types_ochrum_stonecutting-0" name="Stonecutter - Ochrum">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Ochrum" quantity="1" />
@@ -5045,7 +5045,7 @@
     <item lastUpdated="2026-09-15">
         <name>Orange Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_orange.png</icon>
+        <icon>/create/items/post_box_orange.webp</icon>
         <recipe id="recipe-orange_postbox-0" name="Crafting Table - Orange Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Orange" quantity="1" />
@@ -5088,7 +5088,7 @@
     <item lastUpdated="2026-09-15">
         <name>Orange Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/orange.png</icon>
+        <icon>/create/items/orange.webp</icon>
         <recipe id="recipe-orange_table_cloth_clear-0" name="Crafting Table - Orange Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Orange Table Cloth" quantity="1" />
@@ -5111,7 +5111,7 @@
     <item lastUpdated="2026-09-15">
         <name>Orange Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/orange.png</icon>
+        <icon>/create/items/orange.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -5129,7 +5129,7 @@
     <item lastUpdated="2026-09-15">
         <name>Ornate Iron Window</name>
         <type>Components</type>
-        <icon>/create/items/ornate_iron_window.png</icon>
+        <icon>/create/items/ornate_iron_window.webp</icon>
         <recipe id="recipe-ornate_iron_window-0" name="Crafting Table - Ornate Iron Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Iron Nugget" quantity="3" />
@@ -5141,7 +5141,7 @@
     <item lastUpdated="2026-09-15">
         <name>Ornate Iron Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/ornate_iron_window.png</icon>
+        <icon>/create/items/ornate_iron_window.webp</icon>
         <recipe id="recipe-ornate_iron_window_pane-0" name="Crafting Table - Ornate Iron Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Ornate Iron Window" quantity="6" />
@@ -5196,7 +5196,7 @@
     <item lastUpdated="2026-09-15">
         <name>Oxidized Copper Shingles</name>
         <type>Components</type>
-        <icon>/create/items/oxidized_copper_shingles.png</icon>
+        <icon>/create/items/oxidized_copper_shingles.webp</icon>
         <recipe id="recipe-oxidized_copper_shingles_from_removing_wax-0" name="Deployer - Oxidized Copper Shingles">
             <building item="Deployer" throughput="10" />
             <input item="Waxed Oxidized Copper Shingles" quantity="1" />
@@ -5252,7 +5252,7 @@
     <item lastUpdated="2026-09-15">
         <name>Oxidized Copper Tiles</name>
         <type>Components</type>
-        <icon>/create/items/oxidized_copper_tiles.png</icon>
+        <icon>/create/items/oxidized_copper_tiles.webp</icon>
         <recipe id="recipe-oxidized_copper_tiles_from_removing_wax-0" name="Deployer - Oxidized Copper Tiles">
             <building item="Deployer" throughput="10" />
             <input item="Waxed Oxidized Copper Tiles" quantity="1" />
@@ -5313,7 +5313,7 @@
     <item lastUpdated="2026-09-15">
         <name>Pink Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_pink.png</icon>
+        <icon>/create/items/post_box_pink.webp</icon>
         <recipe id="recipe-pink_postbox_from_other_postbox-0" name="Crafting Table - Pink Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Pink" quantity="1" />
@@ -5356,7 +5356,7 @@
     <item lastUpdated="2026-09-15">
         <name>Pink Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/pink.png</icon>
+        <icon>/create/items/pink.webp</icon>
         <recipe id="recipe-pink_table_cloth_clear-0" name="Crafting Table - Pink Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Pink Table Cloth" quantity="1" />
@@ -5379,7 +5379,7 @@
     <item lastUpdated="2026-09-15">
         <name>Pink Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/pink.png</icon>
+        <icon>/create/items/pink.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -5409,7 +5409,7 @@
     <item lastUpdated="2026-09-15">
         <name>Placard</name>
         <type>Components</type>
-        <icon>/create/items/placard.png</icon>
+        <icon>/create/items/placard.webp</icon>
         <recipe id="recipe-placard-0" name="Crafting Table - Placard">
             <building item="Crafting Table" throughput="10" />
             <input item="Item Frame" quantity="1" />
@@ -5469,7 +5469,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Andesite Wall</name>
         <type>Components</type>
-        <icon>/create/items/andesite_cut_polished.png</icon>
+        <icon>/create/items/andesite_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_andesite_wall_from_stone_types_andesite_stonecutting-0" name="Stonecutter - Polished Cut Andesite Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Andesite" quantity="1" />
@@ -5533,7 +5533,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Asurine Wall</name>
         <type>Components</type>
-        <icon>/create/items/asurine_cut_polished.png</icon>
+        <icon>/create/items/asurine_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_asurine_wall_from_stone_types_asurine_stonecutting-0" name="Stonecutter - Polished Cut Asurine Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Asurine" quantity="1" />
@@ -5597,7 +5597,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Calcite Wall</name>
         <type>Components</type>
-        <icon>/create/items/calcite_cut_polished.png</icon>
+        <icon>/create/items/calcite_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_calcite_wall_from_stone_types_calcite_stonecutting-0" name="Stonecutter - Polished Cut Calcite Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Calcite" quantity="1" />
@@ -5661,7 +5661,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Crimsite Wall</name>
         <type>Components</type>
-        <icon>/create/items/crimsite_cut_polished.png</icon>
+        <icon>/create/items/crimsite_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_crimsite_wall-0" name="Crafting Table - Polished Cut Crimsite Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Polished Cut Crimsite" quantity="6" />
@@ -5725,7 +5725,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Deepslate Wall</name>
         <type>Components</type>
-        <icon>/create/items/deepslate_cut_polished.png</icon>
+        <icon>/create/items/deepslate_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_deepslate_wall_from_stone_types_deepslate_stonecutting-0" name="Stonecutter - Polished Cut Deepslate Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Deepslate" quantity="1" />
@@ -5789,7 +5789,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Diorite Wall</name>
         <type>Components</type>
-        <icon>/create/items/diorite_cut_polished.png</icon>
+        <icon>/create/items/diorite_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_diorite_wall-0" name="Crafting Table - Polished Cut Diorite Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Polished Cut Diorite" quantity="6" />
@@ -5853,7 +5853,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Dripstone Wall</name>
         <type>Components</type>
-        <icon>/create/items/dripstone_cut_polished.png</icon>
+        <icon>/create/items/dripstone_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_dripstone_wall-0" name="Crafting Table - Polished Cut Dripstone Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Polished Cut Dripstone" quantity="6" />
@@ -5917,7 +5917,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Granite Wall</name>
         <type>Components</type>
-        <icon>/create/items/granite_cut_polished.png</icon>
+        <icon>/create/items/granite_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_granite_wall_from_stone_types_granite_stonecutting-0" name="Stonecutter - Polished Cut Granite Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Granite" quantity="1" />
@@ -5981,7 +5981,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Limestone Wall</name>
         <type>Components</type>
-        <icon>/create/items/limestone_cut_polished.png</icon>
+        <icon>/create/items/limestone_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_limestone_wall-0" name="Crafting Table - Polished Cut Limestone Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Polished Cut Limestone" quantity="6" />
@@ -6045,7 +6045,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Ochrum Wall</name>
         <type>Components</type>
-        <icon>/create/items/ochrum_cut_polished.png</icon>
+        <icon>/create/items/ochrum_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_ochrum_wall_from_stone_types_ochrum_stonecutting-0" name="Stonecutter - Polished Cut Ochrum Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Ochrum" quantity="1" />
@@ -6109,7 +6109,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Scorchia Wall</name>
         <type>Components</type>
-        <icon>/create/items/scorchia_cut_polished.png</icon>
+        <icon>/create/items/scorchia_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_scorchia_wall_from_stone_types_scorchia_stonecutting-0" name="Stonecutter - Polished Cut Scorchia Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Scorchia" quantity="1" />
@@ -6173,7 +6173,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Scoria Wall</name>
         <type>Components</type>
-        <icon>/create/items/scoria_cut_polished.png</icon>
+        <icon>/create/items/scoria_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_scoria_wall_from_stone_types_scoria_stonecutting-0" name="Stonecutter - Polished Cut Scoria Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Scoria" quantity="1" />
@@ -6237,7 +6237,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Tuff Wall</name>
         <type>Components</type>
-        <icon>/create/items/tuff_cut_polished.png</icon>
+        <icon>/create/items/tuff_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_tuff_wall-0" name="Crafting Table - Polished Cut Tuff Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Polished Cut Tuff" quantity="6" />
@@ -6301,7 +6301,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Cut Veridium Wall</name>
         <type>Components</type>
-        <icon>/create/items/veridium_cut_polished.png</icon>
+        <icon>/create/items/veridium_cut_polished.webp</icon>
         <recipe id="recipe-polished_cut_veridium_wall-0" name="Crafting Table - Polished Cut Veridium Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Polished Cut Veridium" quantity="6" />
@@ -6317,7 +6317,7 @@
     <item lastUpdated="2026-09-15">
         <name>Portable Fluid Interface</name>
         <type>Fluids</type>
-        <icon>/create/items/portable_fluid_interface.png</icon>
+        <icon>/create/items/portable_fluid_interface.webp</icon>
         <recipe id="recipe-portable_fluid_interface-0" name="Crafting Table - Portable Fluid Interface">
             <building item="Crafting Table" throughput="10" />
             <input item="Copper Casing" quantity="1" />
@@ -6329,7 +6329,7 @@
     <item lastUpdated="2026-09-15">
         <name>Portable Storage Interface</name>
         <type>Components</type>
-        <icon>/create/items/portable_storage_interface.png</icon>
+        <icon>/create/items/portable_storage_interface.webp</icon>
         <recipe id="recipe-portable_storage_interface-0" name="Crafting Table - Portable Storage Interface">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Casing" quantity="1" />
@@ -6374,13 +6374,13 @@
     <item lastUpdated="2026-09-15">
         <name>Pulley Magnet</name>
         <type>Components</type>
-        <icon>/create/items/pulley_magnet.png</icon>
+        <icon>/create/items/pulley_magnet.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Pulse Extender</name>
         <type>Components</type>
-        <icon>/create/items/item.png</icon>
+        <icon>/create/items/item.webp</icon>
         <recipe id="recipe-pulse_extender-0" name="Crafting Table - Pulse Extender">
             <building item="Crafting Table" throughput="10" />
             <input item="Redstone Torch" quantity="2" />
@@ -6394,7 +6394,7 @@
     <item lastUpdated="2026-09-15">
         <name>Pulse Repeater</name>
         <type>Components</type>
-        <icon>/create/items/item.png</icon>
+        <icon>/create/items/item.webp</icon>
         <recipe id="recipe-pulse_repeater-0" name="Crafting Table - Pulse Repeater">
             <building item="Crafting Table" throughput="10" />
             <input item="Dusts Redstone" quantity="1" />
@@ -6408,7 +6408,7 @@
     <item lastUpdated="2026-09-15">
         <name>Pulse Timer</name>
         <type>Components</type>
-        <icon>/create/items/item.png</icon>
+        <icon>/create/items/item.webp</icon>
         <recipe id="recipe-pulse_timer-0" name="Crafting Table - Pulse Timer">
             <building item="Crafting Table" throughput="10" />
             <input item="Amethyst Shard" quantity="1" />
@@ -6428,7 +6428,7 @@
     <item lastUpdated="2026-09-15">
         <name>Purple Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_purple.png</icon>
+        <icon>/create/items/post_box_purple.webp</icon>
         <recipe id="recipe-purple_postbox-0" name="Crafting Table - Purple Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Purple" quantity="1" />
@@ -6471,7 +6471,7 @@
     <item lastUpdated="2026-09-15">
         <name>Purple Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/purple.png</icon>
+        <icon>/create/items/purple.webp</icon>
         <recipe id="recipe-purple_table_cloth-0" name="Crafting Table - Purple Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Purple Wool" quantity="1" />
@@ -6494,7 +6494,7 @@
     <item lastUpdated="2026-09-15">
         <name>Purple Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/purple.png</icon>
+        <icon>/create/items/purple.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -6512,7 +6512,7 @@
     <item lastUpdated="2026-09-15">
         <name>Radial Chassis</name>
         <type>Components</type>
-        <icon>/create/items/radial_chassis_end.png</icon>
+        <icon>/create/items/radial_chassis_end.webp</icon>
         <recipe id="recipe-radial_chassis-0" name="Crafting Table - Radial Chassis">
             <building item="Crafting Table" throughput="10" />
             <input item="Logs" quantity="3" />
@@ -6524,7 +6524,7 @@
     <item lastUpdated="2026-09-15">
         <name>Train Casing</name>
         <type>Casings</type>
-        <icon>/create/items/railway_casing.png</icon>
+        <icon>/create/items/railway_casing.webp</icon>
         <recipe id="recipe-railway_casing-0" name="Crafting Table - Train Casing">
             <building item="Crafting Table" throughput="10" />
             <input item="Brass Casing" quantity="1" />
@@ -6536,7 +6536,7 @@
     <item lastUpdated="2026-09-15">
         <name>Block of Raw Zinc</name>
         <type>Materials</type>
-        <icon>/create/items/raw_zinc_block.png</icon>
+        <icon>/create/items/raw_zinc_block.webp</icon>
         <recipe id="recipe-raw_zinc_block-0" name="Crafting Table - Block of Raw Zinc">
             <building item="Crafting Table" throughput="10" />
             <input item="Raw Zinc" quantity="9" />
@@ -6553,7 +6553,7 @@
     <item lastUpdated="2026-09-15">
         <name>Red Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_red.png</icon>
+        <icon>/create/items/post_box_red.webp</icon>
         <recipe id="recipe-red_postbox-0" name="Crafting Table - Red Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Red" quantity="1" />
@@ -6596,7 +6596,7 @@
     <item lastUpdated="2026-09-15">
         <name>Red Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/red.png</icon>
+        <icon>/create/items/red.webp</icon>
         <recipe id="recipe-red_table_cloth-0" name="Crafting Table - Red Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Red Wool" quantity="1" />
@@ -6619,7 +6619,7 @@
     <item lastUpdated="2026-09-15">
         <name>Red Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/red.png</icon>
+        <icon>/create/items/red.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -6662,7 +6662,7 @@
     <item lastUpdated="2026-09-15">
         <name>Redstone Requester</name>
         <type>Components</type>
-        <icon>/create/items/redstone_requester.png</icon>
+        <icon>/create/items/redstone_requester.webp</icon>
         <recipe id="recipe-redstone_requester-0" name="Crafting Table - Redstone Requester">
             <building item="Crafting Table" throughput="10" />
             <input item="Dusts Redstone" quantity="1" />
@@ -6680,7 +6680,7 @@
     <item lastUpdated="2026-09-15">
         <name>Radiant Casing</name>
         <type>Casings</type>
-        <icon>/create/items/refined_radiance_casing.png</icon>
+        <icon>/create/items/refined_radiance_casing.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -6703,7 +6703,7 @@
     <item lastUpdated="2026-09-15">
         <name>Rope Pulley</name>
         <type>Components</type>
-        <icon>/create/items/rope_pulley.png</icon>
+        <icon>/create/items/rope_pulley.webp</icon>
         <recipe id="recipe-rope_pulley-0" name="Crafting Table - Rope Pulley">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Casing" quantity="1" />
@@ -6727,7 +6727,7 @@
     <item lastUpdated="2026-09-15">
         <name>Rose Quartz Lamp</name>
         <type>Components</type>
-        <icon>/create/items/rose_quartz_lamp.png</icon>
+        <icon>/create/items/rose_quartz_lamp.webp</icon>
         <recipe id="recipe-rose_quartz_lamp-0" name="Crafting Table - Rose Quartz Lamp">
             <building item="Crafting Table" throughput="10" />
             <input item="Polished Rose Quartz" quantity="1" />
@@ -6740,7 +6740,7 @@
     <item lastUpdated="2026-09-15">
         <name>Rose Quartz Tiles</name>
         <type>Components</type>
-        <icon>/create/items/rose_quartz_tiles.png</icon>
+        <icon>/create/items/rose_quartz_tiles.webp</icon>
         <recipe id="recipe-rose_quartz_tiles_from_conversion-0" name="Crafting Table - Rose Quartz Tiles">
             <building item="Crafting Table" throughput="10" />
             <input item="Small Rose Quartz Tiles" quantity="1" />
@@ -6756,7 +6756,7 @@
     <item lastUpdated="2026-09-15">
         <name>Rotation Speed Controller</name>
         <type>Components</type>
-        <icon>/create/items/rotation_speed_controller.png</icon>
+        <icon>/create/items/rotation_speed_controller.webp</icon>
         <recipe id="recipe-rotation_speed_controller-0" name="Crafting Table - Rotation Speed Controller">
             <building item="Crafting Table" throughput="10" />
             <input item="Precision Mechanism" quantity="1" />
@@ -6791,7 +6791,7 @@
     <item lastUpdated="2026-09-15">
         <name>Schematicannon</name>
         <type>Components</type>
-        <icon>/create/items/schematicannon.png</icon>
+        <icon>/create/items/schematicannon.webp</icon>
         <recipe id="recipe-schematicannon-0" name="Crafting Table - Schematicannon">
             <building item="Crafting Table" throughput="10" />
             <input item="Iron Block" quantity="2" />
@@ -6805,7 +6805,7 @@
     <item lastUpdated="2026-09-15">
         <name>Scorchia</name>
         <type>Components</type>
-        <icon>/create/items/scorchia.png</icon>
+        <icon>/create/items/scorchia.webp</icon>
         <recipe id="recipe-scorchia_from_stone_types_scorchia_stonecutting-0" name="Stonecutter - Scorchia">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Scorchia" quantity="1" />
@@ -6833,7 +6833,7 @@
     <item lastUpdated="2026-09-15">
         <name>Scoria</name>
         <type>Components</type>
-        <icon>/create/items/scoria.png</icon>
+        <icon>/create/items/scoria.webp</icon>
         <recipe id="recipe-scoria-0" name="Furnace (Smelting) - Scoria">
             <building item="Furnace (Smelting)" throughput="6" />
             <input item="Soul Sand" quantity="1" />
@@ -6871,7 +6871,7 @@
     <item lastUpdated="2026-09-15">
         <name>Sequenced Gearshift</name>
         <type>Kinetics</type>
-        <icon>/create/items/sequenced_gearshift.png</icon>
+        <icon>/create/items/sequenced_gearshift.webp</icon>
         <recipe id="recipe-sequenced_gearshift-0" name="Crafting Table - Sequenced Gearshift">
             <building item="Crafting Table" throughput="10" />
             <input item="Brass Casing" quantity="1" />
@@ -6884,7 +6884,7 @@
     <item lastUpdated="2026-09-15">
         <name>Shadow Casing</name>
         <type>Casings</type>
-        <icon>/create/items/shadow_steel_casing.png</icon>
+        <icon>/create/items/shadow_steel_casing.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -6938,7 +6938,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Andesite Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/andesite_cut_small_brick.png</icon>
+        <icon>/create/items/andesite_cut_small_brick.webp</icon>
         <recipe id="recipe-small_andesite_brick_wall_from_stone_types_andesite_stonecutting-0" name="Stonecutter - Small Andesite Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Andesite" quantity="1" />
@@ -7002,7 +7002,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Asurine Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/asurine_cut_small_brick.png</icon>
+        <icon>/create/items/asurine_cut_small_brick.webp</icon>
         <recipe id="recipe-small_asurine_brick_wall-0" name="Crafting Table - Small Asurine Brick Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Small Asurine Bricks" quantity="6" />
@@ -7072,7 +7072,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Calcite Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/calcite_cut_small_brick.png</icon>
+        <icon>/create/items/calcite_cut_small_brick.webp</icon>
         <recipe id="recipe-small_calcite_brick_wall-0" name="Crafting Table - Small Calcite Brick Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Small Calcite Bricks" quantity="6" />
@@ -7136,7 +7136,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Crimsite Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/crimsite_cut_small_brick.png</icon>
+        <icon>/create/items/crimsite_cut_small_brick.webp</icon>
         <recipe id="recipe-small_crimsite_brick_wall_from_stone_types_crimsite_stonecutting-0" name="Stonecutter - Small Crimsite Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Crimsite" quantity="1" />
@@ -7200,7 +7200,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Deepslate Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/deepslate_cut_small_brick.png</icon>
+        <icon>/create/items/deepslate_cut_small_brick.webp</icon>
         <recipe id="recipe-small_deepslate_brick_wall_from_stone_types_deepslate_stonecutting-0" name="Stonecutter - Small Deepslate Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Deepslate" quantity="1" />
@@ -7264,7 +7264,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Diorite Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/diorite_cut_small_brick.png</icon>
+        <icon>/create/items/diorite_cut_small_brick.webp</icon>
         <recipe id="recipe-small_diorite_brick_wall_from_stone_types_diorite_stonecutting-0" name="Stonecutter - Small Diorite Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Diorite" quantity="1" />
@@ -7328,7 +7328,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Dripstone Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/dripstone_cut_small_brick.png</icon>
+        <icon>/create/items/dripstone_cut_small_brick.webp</icon>
         <recipe id="recipe-small_dripstone_brick_wall_from_stone_types_dripstone_stonecutting-0" name="Stonecutter - Small Dripstone Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Dripstone" quantity="1" />
@@ -7392,7 +7392,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Granite Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/granite_cut_small_brick.png</icon>
+        <icon>/create/items/granite_cut_small_brick.webp</icon>
         <recipe id="recipe-small_granite_brick_wall_from_stone_types_granite_stonecutting-0" name="Stonecutter - Small Granite Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Granite" quantity="1" />
@@ -7456,7 +7456,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Limestone Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/limestone_cut_small_brick.png</icon>
+        <icon>/create/items/limestone_cut_small_brick.webp</icon>
         <recipe id="recipe-small_limestone_brick_wall-0" name="Crafting Table - Small Limestone Brick Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Small Limestone Bricks" quantity="6" />
@@ -7520,7 +7520,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Ochrum Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/ochrum_cut_small_brick.png</icon>
+        <icon>/create/items/ochrum_cut_small_brick.webp</icon>
         <recipe id="recipe-small_ochrum_brick_wall-0" name="Crafting Table - Small Ochrum Brick Wall">
             <building item="Crafting Table" throughput="10" />
             <input item="Small Ochrum Bricks" quantity="6" />
@@ -7552,7 +7552,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Rose Quartz Tiles</name>
         <type>Components</type>
-        <icon>/create/items/small_rose_quartz_tiles.png</icon>
+        <icon>/create/items/small_rose_quartz_tiles.webp</icon>
         <recipe id="recipe-small_rose_quartz_tiles_from_polished_rose_quartz_stonecutting-0" name="Stonecutter - Small Rose Quartz Tiles">
             <building item="Stonecutter" throughput="10" />
             <input item="Polished Rose Quartz" quantity="1" />
@@ -7600,7 +7600,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Scorchia Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/scorchia_cut_small_brick.png</icon>
+        <icon>/create/items/scorchia_cut_small_brick.webp</icon>
         <recipe id="recipe-small_scorchia_brick_wall_from_stone_types_scorchia_stonecutting-0" name="Stonecutter - Small Scorchia Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Scorchia" quantity="1" />
@@ -7664,7 +7664,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Scoria Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/scoria_cut_small_brick.png</icon>
+        <icon>/create/items/scoria_cut_small_brick.webp</icon>
         <recipe id="recipe-small_scoria_brick_wall_from_stone_types_scoria_stonecutting-0" name="Stonecutter - Small Scoria Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Scoria" quantity="1" />
@@ -7728,7 +7728,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Tuff Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/tuff_cut_small_brick.png</icon>
+        <icon>/create/items/tuff_cut_small_brick.webp</icon>
         <recipe id="recipe-small_tuff_brick_wall_from_stone_types_tuff_stonecutting-0" name="Stonecutter - Small Tuff Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Tuff" quantity="1" />
@@ -7792,7 +7792,7 @@
     <item lastUpdated="2026-09-15">
         <name>Small Veridium Brick Wall</name>
         <type>Components</type>
-        <icon>/create/items/veridium_cut_small_brick.png</icon>
+        <icon>/create/items/veridium_cut_small_brick.webp</icon>
         <recipe id="recipe-small_veridium_brick_wall_from_stone_types_veridium_stonecutting-0" name="Stonecutter - Small Veridium Brick Wall">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Veridium" quantity="1" />
@@ -7867,7 +7867,7 @@
     <item lastUpdated="2026-09-15">
         <name>Spout</name>
         <type>Machines</type>
-        <icon>/create/items/spout.png</icon>
+        <icon>/create/items/spout.webp</icon>
         <recipe id="recipe-spout-0" name="Crafting Table - Spout">
             <building item="Crafting Table" throughput="10" />
             <input item="Copper Casing" quantity="1" />
@@ -7879,7 +7879,7 @@
     <item lastUpdated="2026-09-15">
         <name>Spruce Window</name>
         <type>Components</type>
-        <icon>/create/items/spruce_window.png</icon>
+        <icon>/create/items/spruce_window.webp</icon>
         <recipe id="recipe-spruce_window-0" name="Crafting Table - Spruce Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Spruce Planks" quantity="3" />
@@ -7891,7 +7891,7 @@
     <item lastUpdated="2026-09-15">
         <name>Spruce Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/spruce_window.png</icon>
+        <icon>/create/items/spruce_window.webp</icon>
         <recipe id="recipe-spruce_window_pane-0" name="Crafting Table - Spruce Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Spruce Window" quantity="6" />
@@ -7933,7 +7933,7 @@
     <item lastUpdated="2026-09-15">
         <name>Sticker</name>
         <type>Components</type>
-        <icon>/create/items/sticker.png</icon>
+        <icon>/create/items/sticker.webp</icon>
         <recipe id="recipe-sticker-0" name="Crafting Table - Sticker">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Alloy" quantity="2" />
@@ -7959,7 +7959,7 @@
     <item lastUpdated="2026-09-15">
         <name>Stock Link</name>
         <type>Components</type>
-        <icon>/create/items/stock_link.png</icon>
+        <icon>/create/items/stock_link.webp</icon>
         <recipe id="recipe-stock_link-0" name="Crafting Table - Stock Link">
             <building item="Crafting Table" throughput="10" />
             <input item="Transmitter" quantity="1" />
@@ -7976,7 +7976,7 @@
     <item lastUpdated="2026-09-15">
         <name>Stock Ticker</name>
         <type>Components</type>
-        <icon>/create/items/stock_ticker.png</icon>
+        <icon>/create/items/stock_ticker.webp</icon>
         <recipe id="recipe-stock_ticker-0" name="Crafting Table - Stock Ticker">
             <building item="Crafting Table" throughput="10" />
             <input item="Glass Blocks" quantity="1" />
@@ -8018,7 +8018,7 @@
     <item lastUpdated="2026-09-15">
         <name>Tiled Glass</name>
         <type>Components</type>
-        <icon>/create/items/tiled_glass.png</icon>
+        <icon>/create/items/tiled_glass.webp</icon>
         <recipe id="recipe-tiled_glass_from_glass_blocks_colorless_stonecutting-0" name="Stonecutter - Tiled Glass">
             <building item="Stonecutter" throughput="10" />
             <input item="Glass Blocks Colorless" quantity="1" />
@@ -8029,7 +8029,7 @@
     <item lastUpdated="2026-09-15">
         <name>Tiled Glass Pane</name>
         <type>Components</type>
-        <icon>/create/items/tiled_glass.png</icon>
+        <icon>/create/items/tiled_glass.webp</icon>
         <recipe id="recipe-tiled_glass_pane_from_glass_panes_colorless_stonecutting-0" name="Stonecutter - Tiled Glass Pane">
             <building item="Stonecutter" throughput="10" />
             <input item="Glass Panes Colorless" quantity="1" />
@@ -8045,7 +8045,7 @@
     <item lastUpdated="2026-09-15">
         <name>Train Track</name>
         <type>Trains</type>
-        <icon>/create/items/track.png</icon>
+        <icon>/create/items/track.webp</icon>
         <recipe id="recipe-track-0" name="Sequenced Assembly Line - Train Track">
             <building item="Sequenced Assembly Line" throughput="10" />
             <input item="Sleepers" quantity="1" />
@@ -8098,7 +8098,7 @@
     <item lastUpdated="2026-09-15">
         <name>Train Door</name>
         <type>Trains</type>
-        <icon>/create/items/train_door.png</icon>
+        <icon>/create/items/train_door.webp</icon>
         <recipe id="recipe-train_door-0" name="Crafting Table - Train Door">
             <building item="Crafting Table" throughput="10" />
             <input item="Wooden Doors" quantity="1" />
@@ -8110,7 +8110,7 @@
     <item lastUpdated="2026-09-15">
         <name>Train Trapdoor</name>
         <type>Trains</type>
-        <icon>/create/items/train_trapdoor.png</icon>
+        <icon>/create/items/train_trapdoor.webp</icon>
         <recipe id="recipe-train_trapdoor-0" name="Crafting Table - Train Trapdoor">
             <building item="Crafting Table" throughput="10" />
             <input item="Wooden Trapdoors" quantity="1" />
@@ -8145,7 +8145,7 @@
     <item lastUpdated="2026-09-15">
         <name>Veridium</name>
         <type>Components</type>
-        <icon>/create/items/veridium_1.png</icon>
+        <icon>/create/items/veridium_1.webp</icon>
         <recipe id="recipe-veridium_from_stone_types_veridium_stonecutting-0" name="Stonecutter - Veridium">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Veridium" quantity="1" />
@@ -8167,7 +8167,7 @@
     <item lastUpdated="2026-09-15">
         <name>Vertical Framed Glass</name>
         <type>Components</type>
-        <icon>/create/items/vertical_framed_glass.png</icon>
+        <icon>/create/items/vertical_framed_glass.webp</icon>
         <recipe id="recipe-vertical_framed_glass_from_glass_blocks_colorless_stonecutting-0" name="Stonecutter - Vertical Framed Glass">
             <building item="Stonecutter" throughput="10" />
             <input item="Glass Blocks Colorless" quantity="1" />
@@ -8178,7 +8178,7 @@
     <item lastUpdated="2026-09-15">
         <name>Vertical Framed Glass Pane</name>
         <type>Components</type>
-        <icon>/create/items/vertical_framed_glass.png</icon>
+        <icon>/create/items/vertical_framed_glass.webp</icon>
         <recipe id="recipe-vertical_framed_glass_pane-0" name="Crafting Table - Vertical Framed Glass Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Vertical Framed Glass" quantity="6" />
@@ -8194,7 +8194,7 @@
     <item lastUpdated="2026-09-15">
         <name>Warped Window</name>
         <type>Components</type>
-        <icon>/create/items/warped_window.png</icon>
+        <icon>/create/items/warped_window.webp</icon>
         <recipe id="recipe-warped_window-0" name="Crafting Table - Warped Window">
             <building item="Crafting Table" throughput="10" />
             <input item="Warped Planks" quantity="3" />
@@ -8206,7 +8206,7 @@
     <item lastUpdated="2026-09-15">
         <name>Warped Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/warped_window.png</icon>
+        <icon>/create/items/warped_window.webp</icon>
         <recipe id="recipe-warped_window_pane-0" name="Crafting Table - Warped Window Pane">
             <building item="Crafting Table" throughput="10" />
             <input item="Warped Window" quantity="6" />
@@ -8883,7 +8883,7 @@
     <item lastUpdated="2026-09-15">
         <name>Weathered Copper Shingles</name>
         <type>Components</type>
-        <icon>/create/items/weathered_copper_shingles.png</icon>
+        <icon>/create/items/weathered_copper_shingles.webp</icon>
         <recipe id="recipe-weathered_copper_shingles_from_removing_wax-0" name="Deployer - Weathered Copper Shingles">
             <building item="Deployer" throughput="10" />
             <input item="Waxed Weathered Copper Shingles" quantity="1" />
@@ -8957,7 +8957,7 @@
     <item lastUpdated="2026-09-15">
         <name>Weathered Copper Tiles</name>
         <type>Components</type>
-        <icon>/create/items/weathered_copper_tiles.png</icon>
+        <icon>/create/items/weathered_copper_tiles.webp</icon>
         <recipe id="recipe-weathered_copper_tiles_from_deoxidising-0" name="Deployer - Weathered Copper Tiles">
             <building item="Deployer" throughput="10" />
             <input item="Oxidized Copper Tiles" quantity="1" />
@@ -8975,7 +8975,7 @@
     <item lastUpdated="2026-09-15">
         <name>Block of Weathered Iron</name>
         <type>Components</type>
-        <icon>/create/items/weathered_iron_block.png</icon>
+        <icon>/create/items/weathered_iron_block.webp</icon>
         <recipe id="recipe-industrial_iron_block-0" name="Encased Fan (Bulk Washing) - Block of Weathered Iron">
             <building item="Encased Fan (Bulk Washing)" throughput="10" />
             <input item="Block of Industrial Iron" quantity="1" />
@@ -8991,7 +8991,7 @@
     <item lastUpdated="2026-09-15">
         <name>Weathered Iron Window</name>
         <type>Components</type>
-        <icon>/create/items/weathered_iron_window.png</icon>
+        <icon>/create/items/weathered_iron_window.webp</icon>
         <recipe id="recipe-industrial_iron_window-0" name="Encased Fan (Bulk Washing) - Weathered Iron Window">
             <building item="Encased Fan (Bulk Washing)" throughput="10" />
             <input item="Industrial Iron Window" quantity="1" />
@@ -9008,7 +9008,7 @@
     <item lastUpdated="2026-09-15">
         <name>Weathered Iron Window Pane</name>
         <type>Components</type>
-        <icon>/create/items/weathered_iron_window.png</icon>
+        <icon>/create/items/weathered_iron_window.webp</icon>
         <recipe id="recipe-industrial_iron_window_pane-0" name="Encased Fan (Bulk Washing) - Weathered Iron Window Pane">
             <building item="Encased Fan (Bulk Washing)" throughput="10" />
             <input item="Industrial Iron Window Pane" quantity="1" />
@@ -9043,7 +9043,7 @@
     <item lastUpdated="2026-09-15">
         <name>White Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_white.png</icon>
+        <icon>/create/items/post_box_white.webp</icon>
         <recipe id="recipe-white_postbox-0" name="Crafting Table - White Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes White" quantity="1" />
@@ -9098,7 +9098,7 @@
     <item lastUpdated="2026-09-15">
         <name>White Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/white.png</icon>
+        <icon>/create/items/white.webp</icon>
         <recipe id="recipe-white_table_cloth_from_other_table_cloth-0" name="Crafting Table - White Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes White" quantity="1" />
@@ -9121,7 +9121,7 @@
     <item lastUpdated="2026-09-15">
         <name>White Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/white.png</icon>
+        <icon>/create/items/white.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -9139,7 +9139,7 @@
     <item lastUpdated="2026-09-15">
         <name>Windmill Bearing</name>
         <type>Kinetics</type>
-        <icon>/create/items/gearbox.png</icon>
+        <icon>/create/items/gearbox.webp</icon>
         <recipe id="recipe-windmill_bearing-0" name="Crafting Table - Windmill Bearing">
             <building item="Crafting Table" throughput="10" />
             <input item="Wooden Slabs" quantity="1" />
@@ -9152,7 +9152,7 @@
     <item lastUpdated="2026-09-15">
         <name>Wooden Bracket</name>
         <type>Components</type>
-        <icon>/create/items/bracket_wooden.png</icon>
+        <icon>/create/items/bracket_wooden.webp</icon>
         <recipe id="recipe-wooden_bracket-0" name="Crafting Table - Wooden Bracket">
             <building item="Crafting Table" throughput="10" />
             <input item="Rods Wooden" quantity="3" />
@@ -9171,7 +9171,7 @@
     <item lastUpdated="2026-09-15">
         <name>Yellow Postbox</name>
         <type>Components</type>
-        <icon>/create/items/post_box_yellow.png</icon>
+        <icon>/create/items/post_box_yellow.webp</icon>
         <recipe id="recipe-yellow_postbox-0" name="Crafting Table - Yellow Postbox">
             <building item="Crafting Table" throughput="10" />
             <input item="Dyes Yellow" quantity="1" />
@@ -9214,7 +9214,7 @@
     <item lastUpdated="2026-09-15">
         <name>Yellow Table Cloth</name>
         <type>Components</type>
-        <icon>/create/items/yellow.png</icon>
+        <icon>/create/items/yellow.webp</icon>
         <recipe id="recipe-yellow_table_cloth-0" name="Crafting Table - Yellow Table Cloth">
             <building item="Crafting Table" throughput="10" />
             <input item="Yellow Wool" quantity="1" />
@@ -9237,7 +9237,7 @@
     <item lastUpdated="2026-09-15">
         <name>Yellow Toolbox</name>
         <type>Components</type>
-        <icon>/create/items/yellow.png</icon>
+        <icon>/create/items/yellow.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -9255,7 +9255,7 @@
     <item lastUpdated="2026-09-15">
         <name>Block of Zinc</name>
         <type>Components</type>
-        <icon>/create/items/zinc_block.png</icon>
+        <icon>/create/items/zinc_block.webp</icon>
         <recipe id="recipe-zinc_block_from_compacting-0" name="Crafting Table - Block of Zinc">
             <building item="Crafting Table" throughput="10" />
             <input item="Ingots Zinc" quantity="9" />
@@ -9266,13 +9266,13 @@
     <item lastUpdated="2026-09-15">
         <name>Zinc Ore</name>
         <type>Components</type>
-        <icon>/create/items/zinc_ore.png</icon>
+        <icon>/create/items/zinc_ore.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Andesite Alloy</name>
         <type>Materials</type>
-        <icon>/create/items/andesite_alloy.png</icon>
+        <icon>/create/items/andesite_alloy.webp</icon>
         <recipe id="recipe-andesite_alloy_from_zinc-0" name="Mechanical Mixer - Andesite Alloy">
             <building item="Mechanical Mixer" throughput="10" />
             <input item="Andesite" quantity="1" />
@@ -9307,7 +9307,7 @@
     <item lastUpdated="2026-09-15">
         <name>Attribute Filter</name>
         <type>Components</type>
-        <icon>/create/items/attribute_filter.png</icon>
+        <icon>/create/items/attribute_filter.webp</icon>
         <recipe id="recipe-attribute_filter_clear-0" name="Crafting Table - Attribute Filter">
             <building item="Crafting Table" throughput="10" />
             <input item="Attribute Filter" quantity="1" />
@@ -9324,7 +9324,7 @@
     <item lastUpdated="2026-09-15">
         <name>Bar of Chocolate</name>
         <type>Components</type>
-        <icon>/create/items/bar_of_chocolate.png</icon>
+        <icon>/create/items/bar_of_chocolate.webp</icon>
         <recipe id="recipe-chocolate-0" name="Mechanical Press (Compacting) - Bar of Chocolate">
             <building item="Mechanical Press (Compacting)" throughput="10" />
             <input item="Chocolate" quantity="1" />
@@ -9335,7 +9335,7 @@
     <item lastUpdated="2026-09-15">
         <name>Mechanical Belt</name>
         <type>Logistics</type>
-        <icon>/create/items/belt_connector.png</icon>
+        <icon>/create/items/belt_connector.webp</icon>
         <recipe id="recipe-belt_connector-0" name="Crafting Table - Mechanical Belt">
             <building item="Crafting Table" throughput="10" />
             <input item="Dried Kelp" quantity="6" />
@@ -9346,7 +9346,7 @@
     <item lastUpdated="2026-09-15">
         <name>Blaze Cake</name>
         <type>Components</type>
-        <icon>/create/items/blaze_cake.png</icon>
+        <icon>/create/items/blaze_cake.webp</icon>
         <recipe id="recipe-blaze_cake-0" name="Spout - Blaze Cake">
             <building item="Spout" throughput="10" />
             <input item="Blaze Cake Base" quantity="1" />
@@ -9358,7 +9358,7 @@
     <item lastUpdated="2026-09-15">
         <name>Blaze Cake Base</name>
         <type>Components</type>
-        <icon>/create/items/blaze_cake_base.png</icon>
+        <icon>/create/items/blaze_cake_base.webp</icon>
         <recipe id="recipe-blaze_cake-0" name="Mechanical Press (Compacting) - Blaze Cake Base">
             <building item="Mechanical Press (Compacting)" throughput="10" />
             <input item="Eggs" quantity="1" />
@@ -9371,7 +9371,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Hand</name>
         <type>Components</type>
-        <icon>/create/items/brass_hand.png</icon>
+        <icon>/create/items/brass_hand.webp</icon>
         <recipe id="recipe-brass_hand-0" name="Crafting Table - Brass Hand">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Alloy" quantity="1" />
@@ -9383,7 +9383,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Ingot</name>
         <type>Materials</type>
-        <icon>/create/items/brass_ingot.png</icon>
+        <icon>/create/items/brass_ingot.webp</icon>
         <recipe id="recipe-brass_ingot-0" name="Mechanical Mixer - Brass Ingot">
             <building item="Mechanical Mixer" throughput="10" />
             <input item="Ingots Copper" quantity="1" />
@@ -9405,7 +9405,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Nugget</name>
         <type>Materials</type>
-        <icon>/create/items/brass_nugget.png</icon>
+        <icon>/create/items/brass_nugget.webp</icon>
         <recipe id="recipe-brass_nugget_from_decompacting-0" name="Crafting Table - Brass Nugget">
             <building item="Crafting Table" throughput="10" />
             <input item="Ingots Brass" quantity="1" />
@@ -9416,7 +9416,7 @@
     <item lastUpdated="2026-09-15">
         <name>Brass Sheet</name>
         <type>Materials</type>
-        <icon>/create/items/brass_sheet.png</icon>
+        <icon>/create/items/brass_sheet.webp</icon>
         <recipe id="recipe-brass_ingot-0" name="Mechanical Press - Brass Sheet">
             <building item="Mechanical Press" throughput="10" />
             <input item="Ingots Brass" quantity="1" />
@@ -9427,7 +9427,7 @@
     <item lastUpdated="2026-09-15">
         <name>Builder&apos;s Tea</name>
         <type>Components</type>
-        <icon>/create/items/builders_tea.png</icon>
+        <icon>/create/items/builders_tea.webp</icon>
         <recipe id="recipe-builders_tea-0" name="Spout - Builder&apos;s Tea">
             <building item="Spout" throughput="10" />
             <input item="Glass Bottle" quantity="1" />
@@ -9439,7 +9439,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cardboard</name>
         <type>Components</type>
-        <icon>/create/items/cardboard.png</icon>
+        <icon>/create/items/cardboard.webp</icon>
         <recipe id="recipe-cardboard-0" name="Mechanical Press - Cardboard">
             <building item="Mechanical Press" throughput="10" />
             <input item="Pulp" quantity="1" />
@@ -9460,7 +9460,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cardboard Boots</name>
         <type>Components</type>
-        <icon>/create/items/cardboard_boots.png</icon>
+        <icon>/create/items/cardboard_boots.webp</icon>
         <recipe id="recipe-cardboard_boots-0" name="Crafting Table - Cardboard Boots">
             <building item="Crafting Table" throughput="10" />
             <input item="Cardboard" quantity="4" />
@@ -9471,7 +9471,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cardboard Chestplate</name>
         <type>Materials</type>
-        <icon>/create/items/cardboard_chestplate.png</icon>
+        <icon>/create/items/cardboard_chestplate.webp</icon>
         <recipe id="recipe-cardboard_chestplate-0" name="Crafting Table - Cardboard Chestplate">
             <building item="Crafting Table" throughput="10" />
             <input item="Cardboard" quantity="8" />
@@ -9482,7 +9482,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cardboard Helmet</name>
         <type>Components</type>
-        <icon>/create/items/cardboard_helmet.png</icon>
+        <icon>/create/items/cardboard_helmet.webp</icon>
         <recipe id="recipe-cardboard_helmet-0" name="Crafting Table - Cardboard Helmet">
             <building item="Crafting Table" throughput="10" />
             <input item="Cardboard" quantity="5" />
@@ -9493,7 +9493,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cardboard Leggings</name>
         <type>Components</type>
-        <icon>/create/items/cardboard_leggings.png</icon>
+        <icon>/create/items/cardboard_leggings.webp</icon>
         <recipe id="recipe-cardboard_leggings-0" name="Crafting Table - Cardboard Leggings">
             <building item="Crafting Table" throughput="10" />
             <input item="Cardboard" quantity="7" />
@@ -9504,7 +9504,7 @@
     <item lastUpdated="2026-09-15">
         <name>Cardboard Sword</name>
         <type>Components</type>
-        <icon>/create/items/cardboard_sword.png</icon>
+        <icon>/create/items/cardboard_sword.webp</icon>
         <recipe id="recipe-cardboard_sword-0" name="Crafting Table - Cardboard Sword">
             <building item="Crafting Table" throughput="10" />
             <input item="Cardboard" quantity="2" />
@@ -9516,19 +9516,19 @@
     <item lastUpdated="2026-09-15">
         <name>Chest Minecart Contraption</name>
         <type>Components</type>
-        <icon>/create/items/chest_minecart_contraption.png</icon>
+        <icon>/create/items/chest_minecart_contraption.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Chocolate Bucket</name>
         <type>Components</type>
-        <icon>/create/items/chocolate_bucket.png</icon>
+        <icon>/create/items/chocolate_bucket.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Chocolate Glazed Berries</name>
         <type>Components</type>
-        <icon>/create/items/chocolate_glazed_berries.png</icon>
+        <icon>/create/items/chocolate_glazed_berries.webp</icon>
         <recipe id="recipe-chocolate_glazed_berries-0" name="Spout - Chocolate Glazed Berries">
             <building item="Spout" throughput="10" />
             <input item="Sweet Berries" quantity="1" />
@@ -9540,13 +9540,13 @@
     <item lastUpdated="2026-09-15">
         <name>Chromatic Compound</name>
         <type>Components</type>
-        <icon>/create/items/chromatic_compound_0.png</icon>
+        <icon>/create/items/chromatic_compound_0.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Cinder Flour</name>
         <type>Components</type>
-        <icon>/create/items/cinder_flour.png</icon>
+        <icon>/create/items/cinder_flour.webp</icon>
         <recipe id="recipe-netherrack-0" name="Crushing Wheel - Cinder Flour">
             <building item="Crushing Wheel" throughput="4.8" />
             <input item="Netherrack" quantity="1" />
@@ -9564,7 +9564,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Diving Boots</name>
         <type>Components</type>
-        <icon>/create/items/copper_diving_boots.png</icon>
+        <icon>/create/items/copper_diving_boots.webp</icon>
         <recipe id="recipe-copper_diving_boots-0" name="Crafting Table - Copper Diving Boots">
             <building item="Crafting Table" throughput="10" />
             <input item="Ingots Copper" quantity="4" />
@@ -9576,7 +9576,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Diving Helmet</name>
         <type>Components</type>
-        <icon>/create/items/copper_diving_helmet.png</icon>
+        <icon>/create/items/copper_diving_helmet.webp</icon>
         <recipe id="recipe-copper_diving_helmet-0" name="Crafting Table - Copper Diving Helmet">
             <building item="Crafting Table" throughput="10" />
             <input item="Ingots Copper" quantity="5" />
@@ -9588,7 +9588,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Nugget</name>
         <type>Materials</type>
-        <icon>/create/items/copper_nugget.png</icon>
+        <icon>/create/items/copper_nugget.webp</icon>
         <recipe id="recipe-crushed_raw_copper-0" name="Encased Fan (Bulk Washing) - Copper Nugget">
             <building item="Encased Fan (Bulk Washing)" throughput="10" />
             <input item="Crushed Raw Copper" quantity="1" />
@@ -9605,7 +9605,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Sheet</name>
         <type>Materials</type>
-        <icon>/create/items/copper_sheet.png</icon>
+        <icon>/create/items/copper_sheet.webp</icon>
         <recipe id="recipe-copper_ingot-0" name="Mechanical Press - Copper Sheet">
             <building item="Mechanical Press" throughput="10" />
             <input item="Ingots Copper" quantity="1" />
@@ -9616,7 +9616,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crafter Slot Cover</name>
         <type>Machines</type>
-        <icon>/create/items/crafter_slot_cover.png</icon>
+        <icon>/create/items/crafter_slot_cover.webp</icon>
         <recipe id="recipe-crafter_slot_cover-0" name="Crafting Table - Crafter Slot Cover">
             <building item="Crafting Table" throughput="10" />
             <input item="Nuggets Brass" quantity="3" />
@@ -9627,7 +9627,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crafting Blueprint</name>
         <type>Components</type>
-        <icon>/create/items/crafting_blueprint.png</icon>
+        <icon>/create/items/crafting_blueprint.webp</icon>
         <recipe id="recipe-crafting_blueprint-0" name="Crafting Table - Crafting Blueprint">
             <building item="Crafting Table" throughput="10" />
             <input item="Painting" quantity="1" />
@@ -9663,13 +9663,13 @@
     <item lastUpdated="2026-09-15">
         <name>Creative Blaze Cake</name>
         <type>Components</type>
-        <icon>/create/items/creative_blaze_cake.png</icon>
+        <icon>/create/items/creative_blaze_cake.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Aluminum</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_aluminum.png</icon>
+        <icon>/create/items/crushed_raw_aluminum.webp</icon>
         <recipe id="recipe-raw_aluminum-0" name="Crushing Wheel - Crushed Raw Aluminum">
             <building item="Crushing Wheel" throughput="3" />
             <input item="Raw Materials Aluminum" quantity="1" />
@@ -9694,7 +9694,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Copper</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_copper.png</icon>
+        <icon>/create/items/crushed_raw_copper.webp</icon>
         <recipe id="recipe-veridium-0" name="Crushing Wheel - Crushed Raw Copper">
             <building item="Crushing Wheel" throughput="4.8" />
             <input item="Veridium" quantity="1" />
@@ -9736,7 +9736,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Gold</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_gold.png</icon>
+        <icon>/create/items/crushed_raw_gold.webp</icon>
         <recipe id="recipe-gold_ore-0" name="Crushing Wheel - Crushed Raw Gold">
             <building item="Crushing Wheel" throughput="4.8" />
             <input item="Gold Ore" quantity="1" />
@@ -9767,7 +9767,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Iron</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_iron.png</icon>
+        <icon>/create/items/crushed_raw_iron.webp</icon>
         <recipe id="recipe-raw_iron_block-0" name="Crushing Wheel - Crushed Raw Iron">
             <building item="Crushing Wheel" throughput="3" />
             <input item="Storage Blocks Raw Iron" quantity="1" />
@@ -9798,7 +9798,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Lead</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_lead.png</icon>
+        <icon>/create/items/crushed_raw_lead.webp</icon>
         <recipe id="recipe-raw_lead_block-0" name="Crushing Wheel - Crushed Raw Lead">
             <building item="Crushing Wheel" throughput="3" />
             <input item="Storage Blocks Raw Lead" quantity="1" />
@@ -9823,7 +9823,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Nickel</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_nickel.png</icon>
+        <icon>/create/items/crushed_raw_nickel.webp</icon>
         <recipe id="recipe-raw_nickel-0" name="Crushing Wheel - Crushed Raw Nickel">
             <building item="Crushing Wheel" throughput="3" />
             <input item="Raw Materials Nickel" quantity="1" />
@@ -9848,7 +9848,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Osmium</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_osmium.png</icon>
+        <icon>/create/items/crushed_raw_osmium.webp</icon>
         <recipe id="recipe-raw_osmium_block-0" name="Crushing Wheel - Crushed Raw Osmium">
             <building item="Crushing Wheel" throughput="3" />
             <input item="Storage Blocks Raw Osmium" quantity="1" />
@@ -9873,7 +9873,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Platinum</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_platinum.png</icon>
+        <icon>/create/items/crushed_raw_platinum.webp</icon>
         <recipe id="recipe-raw_platinum_block-0" name="Crushing Wheel - Crushed Raw Platinum">
             <building item="Crushing Wheel" throughput="3" />
             <input item="Storage Blocks Raw Platinum" quantity="1" />
@@ -9898,7 +9898,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Quicksilver</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_quicksilver.png</icon>
+        <icon>/create/items/crushed_raw_quicksilver.webp</icon>
         <recipe id="recipe-raw_quicksilver-0" name="Crushing Wheel - Crushed Raw Quicksilver">
             <building item="Crushing Wheel" throughput="3" />
             <input item="Raw Materials Quicksilver" quantity="1" />
@@ -9923,7 +9923,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Silver</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_silver.png</icon>
+        <icon>/create/items/crushed_raw_silver.webp</icon>
         <recipe id="recipe-silver_ore-0" name="Crushing Wheel - Crushed Raw Silver">
             <building item="Crushing Wheel" throughput="3" />
             <input item="Ores Silver" quantity="1" />
@@ -9948,7 +9948,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Tin</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_tin.png</icon>
+        <icon>/create/items/crushed_raw_tin.webp</icon>
         <recipe id="recipe-raw_tin-0" name="Crushing Wheel - Crushed Raw Tin">
             <building item="Crushing Wheel" throughput="3" />
             <input item="Raw Materials Tin" quantity="1" />
@@ -9973,7 +9973,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Uranium</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_uranium.png</icon>
+        <icon>/create/items/crushed_raw_uranium.webp</icon>
         <recipe id="recipe-raw_uranium-0" name="Crushing Wheel - Crushed Raw Uranium">
             <building item="Crushing Wheel" throughput="3" />
             <input item="Raw Materials Uranium" quantity="1" />
@@ -9998,7 +9998,7 @@
     <item lastUpdated="2026-09-15">
         <name>Crushed Raw Zinc</name>
         <type>Materials</type>
-        <icon>/create/items/crushed_raw_zinc.png</icon>
+        <icon>/create/items/crushed_raw_zinc.webp</icon>
         <recipe id="recipe-deepslate_zinc_ore-0" name="Crushing Wheel - Crushed Raw Zinc">
             <building item="Crushing Wheel" throughput="3.4" />
             <input item="Deepslate Zinc Ore" quantity="1" />
@@ -10029,7 +10029,7 @@
     <item lastUpdated="2026-09-15">
         <name>Dough</name>
         <type>Components</type>
-        <icon>/create/items/dough.png</icon>
+        <icon>/create/items/dough.webp</icon>
         <recipe id="recipe-dough_by_mixing-0" name="Mechanical Mixer - Dough">
             <building item="Mechanical Mixer" throughput="10" />
             <input item="Flours Wheat" quantity="1" />
@@ -10052,7 +10052,7 @@
     <item lastUpdated="2026-09-15">
         <name>Electron Tube</name>
         <type>Components</type>
-        <icon>/create/items/electron_tube.png</icon>
+        <icon>/create/items/electron_tube.webp</icon>
         <recipe id="recipe-electron_tube-0" name="Crafting Table - Electron Tube">
             <building item="Crafting Table" throughput="10" />
             <input item="Polished Rose Quartz" quantity="1" />
@@ -10076,7 +10076,7 @@
     <item lastUpdated="2026-09-15">
         <name>Empty Schematic</name>
         <type>Components</type>
-        <icon>/create/items/empty_schematic.png</icon>
+        <icon>/create/items/empty_schematic.webp</icon>
         <recipe id="recipe-empty_schematic-0" name="Crafting Table - Empty Schematic">
             <building item="Crafting Table" throughput="10" />
             <input item="Paper" quantity="1" />
@@ -10088,7 +10088,7 @@
     <item lastUpdated="2026-09-15">
         <name>Nugget of Experience</name>
         <type>Materials</type>
-        <icon>/create/items/experience_nugget.png</icon>
+        <icon>/create/items/experience_nugget.webp</icon>
         <recipe id="recipe-experience_nugget_from_block-0" name="Crafting Table - Nugget of Experience">
             <building item="Crafting Table" throughput="10" />
             <input item="Block of Experience" quantity="1" />
@@ -10099,7 +10099,7 @@
     <item lastUpdated="2026-09-15">
         <name>Extendo Grip</name>
         <type>Components</type>
-        <icon>/create/items/extendo_grip.png</icon>
+        <icon>/create/items/extendo_grip.webp</icon>
         <recipe id="recipe-extendo_grip-0" name="Mechanical Crafter - Extendo Grip">
             <building item="Mechanical Crafter" throughput="10" />
             <input item="Ingots Brass" quantity="1" />
@@ -10113,7 +10113,7 @@
     <item lastUpdated="2026-09-15">
         <name>List Filter</name>
         <type>Components</type>
-        <icon>/create/items/filter.png</icon>
+        <icon>/create/items/filter.webp</icon>
         <recipe id="recipe-filter_clear-0" name="Crafting Table - List Filter">
             <building item="Crafting Table" throughput="10" />
             <input item="List Filter" quantity="1" />
@@ -10130,13 +10130,13 @@
     <item lastUpdated="2026-09-15">
         <name>Furnace Minecart Contraption</name>
         <type>Components</type>
-        <icon>/create/items/furnace_minecart_contraption.png</icon>
+        <icon>/create/items/furnace_minecart_contraption.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Engineer&apos;s Goggles</name>
         <type>Components</type>
-        <icon>/create/items/goggles.png</icon>
+        <icon>/create/items/goggles.webp</icon>
         <recipe id="recipe-goggles-0" name="Crafting Table - Engineer&apos;s Goggles">
             <building item="Crafting Table" throughput="10" />
             <input item="Strings" quantity="1" />
@@ -10149,7 +10149,7 @@
     <item lastUpdated="2026-09-15">
         <name>Golden Sheet</name>
         <type>Materials</type>
-        <icon>/create/items/golden_sheet.png</icon>
+        <icon>/create/items/golden_sheet.webp</icon>
         <recipe id="recipe-gold_ingot-0" name="Mechanical Press - Golden Sheet">
             <building item="Mechanical Press" throughput="10" />
             <input item="Ingots Gold" quantity="1" />
@@ -10166,13 +10166,13 @@
     <item lastUpdated="2026-09-15">
         <name>Honey Bucket</name>
         <type>Components</type>
-        <icon>/create/items/honey_bucket.png</icon>
+        <icon>/create/items/honey_bucket.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Honeyed Apple</name>
         <type>Components</type>
-        <icon>/create/items/honeyed_apple.png</icon>
+        <icon>/create/items/honeyed_apple.webp</icon>
         <recipe id="recipe-honeyed_apple-0" name="Spout - Honeyed Apple">
             <building item="Spout" throughput="10" />
             <input item="Apple" quantity="1" />
@@ -10184,19 +10184,19 @@
     <item lastUpdated="2026-09-15">
         <name>Incomplete Precision Mechanism</name>
         <type>Components</type>
-        <icon>/create/items/incomplete_precision_mechanism.png</icon>
+        <icon>/create/items/incomplete_precision_mechanism.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Incomplete Track</name>
         <type>Trains</type>
-        <icon>/create/items/incomplete_track.png</icon>
+        <icon>/create/items/incomplete_track.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Iron Sheet</name>
         <type>Materials</type>
-        <icon>/create/items/iron_sheet.png</icon>
+        <icon>/create/items/iron_sheet.webp</icon>
         <recipe id="recipe-iron_ingot-0" name="Mechanical Press - Iron Sheet">
             <building item="Mechanical Press" throughput="10" />
             <input item="Ingots Iron" quantity="1" />
@@ -10207,7 +10207,7 @@
     <item lastUpdated="2026-09-15">
         <name>Linked Controller</name>
         <type>Components</type>
-        <icon>/create/items/linked_controller.png</icon>
+        <icon>/create/items/linked_controller.webp</icon>
         <recipe id="recipe-linked_controller-0" name="Crafting Table - Linked Controller">
             <building item="Crafting Table" throughput="10" />
             <input item="Wooden Buttons" quantity="6" />
@@ -10219,13 +10219,13 @@
     <item lastUpdated="2026-09-15">
         <name>Minecart Contraption</name>
         <type>Components</type>
-        <icon>/create/items/minecart_contraption.png</icon>
+        <icon>/create/items/minecart_contraption.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Minecart Coupling</name>
         <type>Components</type>
-        <icon>/create/items/minecart_coupling.png</icon>
+        <icon>/create/items/minecart_coupling.webp</icon>
         <recipe id="recipe-minecart_coupling-0" name="Crafting Table - Minecart Coupling">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Alloy" quantity="2" />
@@ -10243,13 +10243,13 @@
     <item lastUpdated="2026-09-15">
         <name>Netherite Diving Boots</name>
         <type>Components</type>
-        <icon>/create/items/netherite_diving_boots.png</icon>
+        <icon>/create/items/netherite_diving_boots.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Netherite Diving Helmet</name>
         <type>Components</type>
-        <icon>/create/items/netherite_diving_helmet.png</icon>
+        <icon>/create/items/netherite_diving_helmet.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -10261,7 +10261,7 @@
     <item lastUpdated="2026-09-15">
         <name>Package Filter</name>
         <type>Components</type>
-        <icon>/create/items/package_filter.png</icon>
+        <icon>/create/items/package_filter.webp</icon>
         <recipe id="recipe-package_filter_clear-0" name="Crafting Table - Package Filter">
             <building item="Crafting Table" throughput="10" />
             <input item="Package Filter" quantity="1" />
@@ -10278,7 +10278,7 @@
     <item lastUpdated="2026-09-15">
         <name>Polished Rose Quartz</name>
         <type>Components</type>
-        <icon>/create/items/polished_rose_quartz.png</icon>
+        <icon>/create/items/polished_rose_quartz.webp</icon>
         <recipe id="recipe-rose_quartz-0" name="Crafting Table - Polished Rose Quartz">
             <building item="Crafting Table" throughput="10" />
             <input item="Rose Quartz" quantity="1" />
@@ -10289,7 +10289,7 @@
     <item lastUpdated="2026-09-15">
         <name>Potato Cannon</name>
         <type>Components</type>
-        <icon>/create/items/potato_cannon.png</icon>
+        <icon>/create/items/potato_cannon.webp</icon>
         <recipe id="recipe-potato_cannon-0" name="Mechanical Crafter - Potato Cannon">
             <building item="Mechanical Crafter" throughput="10" />
             <input item="Andesite Alloy" quantity="1" />
@@ -10303,7 +10303,7 @@
     <item lastUpdated="2026-09-15">
         <name>Powdered Obsidian</name>
         <type>Components</type>
-        <icon>/create/items/powdered_obsidian.png</icon>
+        <icon>/create/items/powdered_obsidian.webp</icon>
         <recipe id="recipe-obsidian-0" name="Crushing Wheel - Powdered Obsidian">
             <building item="Crushing Wheel" throughput="2.4" />
             <input item="Obsidian" quantity="1" />
@@ -10315,7 +10315,7 @@
     <item lastUpdated="2026-09-15">
         <name>Precision Mechanism</name>
         <type>Components</type>
-        <icon>/create/items/precision_mechanism.png</icon>
+        <icon>/create/items/precision_mechanism.webp</icon>
         <recipe id="recipe-precision_mechanism-0" name="Sequenced Assembly Line - Precision Mechanism">
             <building item="Sequenced Assembly Line" throughput="10" />
             <input item="Plates Gold" quantity="1" />
@@ -10334,7 +10334,7 @@
     <item lastUpdated="2026-09-15">
         <name>Propeller</name>
         <type>Components</type>
-        <icon>/create/items/propeller.png</icon>
+        <icon>/create/items/propeller.webp</icon>
         <recipe id="recipe-propeller-0" name="Crafting Table - Propeller">
             <building item="Crafting Table" throughput="10" />
             <input item="Plates Iron" quantity="4" />
@@ -10346,7 +10346,7 @@
     <item lastUpdated="2026-09-15">
         <name>Pulp</name>
         <type>Components</type>
-        <icon>/create/items/pulp.png</icon>
+        <icon>/create/items/pulp.webp</icon>
         <recipe id="recipe-cardboard_pulp-0" name="Mechanical Mixer - Pulp">
             <building item="Mechanical Mixer" throughput="10" />
             <input item="Pulpifiable" quantity="4" />
@@ -10364,7 +10364,7 @@
     <item lastUpdated="2026-09-15">
         <name>Raw Zinc</name>
         <type>Materials</type>
-        <icon>/create/items/raw_zinc.png</icon>
+        <icon>/create/items/raw_zinc.webp</icon>
         <recipe id="recipe-raw_zinc-0" name="Crafting Table - Raw Zinc">
             <building item="Crafting Table" throughput="10" />
             <input item="Block of Raw Zinc" quantity="1" />
@@ -10375,7 +10375,7 @@
     <item lastUpdated="2026-09-15">
         <name>Red Sand Paper</name>
         <type>Components</type>
-        <icon>/create/items/red_sand_paper.png</icon>
+        <icon>/create/items/red_sand_paper.webp</icon>
         <recipe id="recipe-red_sand_paper-0" name="Crafting Table - Red Sand Paper">
             <building item="Crafting Table" throughput="10" />
             <input item="Paper" quantity="1" />
@@ -10387,13 +10387,13 @@
     <item lastUpdated="2026-09-15">
         <name>Refined Radiance</name>
         <type>Components</type>
-        <icon>/create/items/refined_radiance.png</icon>
+        <icon>/create/items/refined_radiance.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Rose Quartz</name>
         <type>Components</type>
-        <icon>/create/items/rose_quartz.png</icon>
+        <icon>/create/items/rose_quartz.webp</icon>
         <recipe id="recipe-rose_quartz-0" name="Crafting Table - Rose Quartz">
             <building item="Crafting Table" throughput="10" />
             <input item="Gems Quartz" quantity="1" />
@@ -10405,7 +10405,7 @@
     <item lastUpdated="2026-09-15">
         <name>Sand Paper</name>
         <type>Components</type>
-        <icon>/create/items/sand_paper.png</icon>
+        <icon>/create/items/sand_paper.webp</icon>
         <recipe id="recipe-sand_paper-0" name="Crafting Table - Sand Paper">
             <building item="Crafting Table" throughput="10" />
             <input item="Paper" quantity="1" />
@@ -10417,7 +10417,7 @@
     <item lastUpdated="2026-09-15">
         <name>Train Schedule</name>
         <type>Trains</type>
-        <icon>/create/items/schedule.png</icon>
+        <icon>/create/items/schedule.webp</icon>
         <recipe id="recipe-schedule_clear-0" name="Crafting Table - Train Schedule">
             <building item="Crafting Table" throughput="10" />
             <input item="Train Schedule" quantity="1" />
@@ -10434,13 +10434,13 @@
     <item lastUpdated="2026-09-15">
         <name>Schematic</name>
         <type>Components</type>
-        <icon>/create/items/schematic.png</icon>
+        <icon>/create/items/schematic.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Schematic And Quill</name>
         <type>Components</type>
-        <icon>/create/items/schematic_and_quill.png</icon>
+        <icon>/create/items/schematic_and_quill.webp</icon>
         <recipe id="recipe-schematic_and_quill-0" name="Crafting Table - Schematic And Quill">
             <building item="Crafting Table" throughput="10" />
             <input item="Empty Schematic" quantity="1" />
@@ -10452,19 +10452,19 @@
     <item lastUpdated="2026-09-15">
         <name>Shadow Steel</name>
         <type>Components</type>
-        <icon>/create/items/shadow_steel.png</icon>
+        <icon>/create/items/shadow_steel.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Shopping List</name>
         <type>Components</type>
-        <icon>/create/items/shopping_list.png</icon>
+        <icon>/create/items/shopping_list.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
         <name>Sturdy Sheet</name>
         <type>Materials</type>
-        <icon>/create/items/sturdy_sheet.png</icon>
+        <icon>/create/items/sturdy_sheet.webp</icon>
         <recipe id="recipe-sturdy_sheet-0" name="Sequenced Assembly Line - Sturdy Sheet">
             <building item="Sequenced Assembly Line" throughput="10" />
             <input item="Dusts Obsidian" quantity="1" />
@@ -10475,7 +10475,7 @@
     <item lastUpdated="2026-09-15">
         <name>Super Glue</name>
         <type>Components</type>
-        <icon>/create/items/super_glue.png</icon>
+        <icon>/create/items/super_glue.webp</icon>
         <recipe id="recipe-super_glue-0" name="Crafting Table - Super Glue">
             <building item="Crafting Table" throughput="10" />
             <input item="Slimeballs" quantity="2" />
@@ -10488,7 +10488,7 @@
     <item lastUpdated="2026-09-15">
         <name>Sweet Roll</name>
         <type>Components</type>
-        <icon>/create/items/sweet_roll.png</icon>
+        <icon>/create/items/sweet_roll.webp</icon>
         <recipe id="recipe-sweet_roll-0" name="Spout - Sweet Roll">
             <building item="Spout" throughput="10" />
             <input item="Bread" quantity="1" />
@@ -10500,7 +10500,7 @@
     <item lastUpdated="2026-09-15">
         <name>Transmitter</name>
         <type>Components</type>
-        <icon>/create/items/transmitter.png</icon>
+        <icon>/create/items/transmitter.webp</icon>
         <recipe id="recipe-transmitter-0" name="Crafting Table - Transmitter">
             <building item="Crafting Table" throughput="10" />
             <input item="Lightning Rod" quantity="1" />
@@ -10513,7 +10513,7 @@
     <item lastUpdated="2026-09-15">
         <name>Tree Fertilizer</name>
         <type>Components</type>
-        <icon>/create/items/tree_fertilizer.png</icon>
+        <icon>/create/items/tree_fertilizer.webp</icon>
         <recipe id="recipe-tree_fertilizer-0" name="Crafting Table - Tree Fertilizer">
             <building item="Crafting Table" throughput="10" />
             <input item="Small Flowers" quantity="2" />
@@ -10533,7 +10533,7 @@
     <item lastUpdated="2026-09-15">
         <name>Unprocessed Obsidian Sheet</name>
         <type>Materials</type>
-        <icon>/create/items/unprocessed_obsidian_sheet.png</icon>
+        <icon>/create/items/unprocessed_obsidian_sheet.webp</icon>
     </item>
 
     <item lastUpdated="2026-09-15">
@@ -10571,7 +10571,7 @@
     <item lastUpdated="2026-09-15">
         <name>Wheat Flour</name>
         <type>Components</type>
-        <icon>/create/items/wheat_flour.png</icon>
+        <icon>/create/items/wheat_flour.webp</icon>
         <recipe id="recipe-wheat-0" name="Millstone - Wheat Flour">
             <building item="Millstone" throughput="8" />
             <input item="Wheat" quantity="1" />
@@ -10582,7 +10582,7 @@
     <item lastUpdated="2026-09-15">
         <name>Whisk</name>
         <type>Components</type>
-        <icon>/create/items/whisk.png</icon>
+        <icon>/create/items/whisk.webp</icon>
         <recipe id="recipe-whisk-0" name="Crafting Table - Whisk">
             <building item="Crafting Table" throughput="10" />
             <input item="Andesite Alloy" quantity="2" />
@@ -10594,7 +10594,7 @@
     <item lastUpdated="2026-09-15">
         <name>Wrench</name>
         <type>Components</type>
-        <icon>/create/items/wrench.png</icon>
+        <icon>/create/items/wrench.webp</icon>
         <recipe id="recipe-wrench-0" name="Crafting Table - Wrench">
             <building item="Crafting Table" throughput="10" />
             <input item="Plates Gold" quantity="3" />
@@ -10607,7 +10607,7 @@
     <item lastUpdated="2026-09-15">
         <name>Zinc Ingot</name>
         <type>Materials</type>
-        <icon>/create/items/zinc_ingot.png</icon>
+        <icon>/create/items/zinc_ingot.webp</icon>
         <recipe id="recipe-zinc_ingot_from_crushed-0" name="Furnace (Smelting) - Zinc Ingot">
             <building item="Furnace (Smelting)" throughput="6" />
             <input item="Crushed Raw Zinc" quantity="1" />
@@ -10653,7 +10653,7 @@
     <item lastUpdated="2026-09-15">
         <name>Zinc Nugget</name>
         <type>Materials</type>
-        <icon>/create/items/zinc_nugget.png</icon>
+        <icon>/create/items/zinc_nugget.webp</icon>
         <recipe id="recipe-crushed_raw_zinc-0" name="Encased Fan (Bulk Washing) - Zinc Nugget">
             <building item="Encased Fan (Bulk Washing)" throughput="10" />
             <input item="Crushed Raw Zinc" quantity="1" />
@@ -10753,7 +10753,7 @@
     <item lastUpdated="2026-09-15">
         <name>Andesite</name>
         <type>Components</type>
-        <icon>/create/items/andesite.png</icon>
+        <icon>/create/items/andesite.webp</icon>
         <recipe id="recipe-andesite_from_stone_types_andesite_stonecutting-0" name="Stonecutter - Andesite">
             <building item="Stonecutter" throughput="10" />
             <input item="Stone Types Andesite" quantity="1" />
@@ -13191,7 +13191,7 @@
     <item lastUpdated="2026-09-15">
         <name>Copper Ingot</name>
         <type>Materials</type>
-        <icon>/create/items/copper_ingot.png</icon>
+        <icon>/create/items/copper_ingot.webp</icon>
         <recipe id="recipe-copper_ingot_from_crushed-0" name="Furnace (Smelting) - Copper Ingot">
             <building item="Furnace (Smelting)" throughput="6" />
             <input item="Crushed Raw Copper" quantity="1" />

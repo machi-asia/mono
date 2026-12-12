@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Search,
@@ -246,12 +247,16 @@ export function WikiHomeClient({
                             gap: 0,
                           }}
                         >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
+                          <Image
                             src={article.image || "/icon.png"}
                             alt={article.title}
+                            width={150}
+                            height={150}
+                            unoptimized
+                            loading="lazy"
                             style={{
                               width: "150px",
+                              height: "auto",
                               minHeight: "100%",
                               objectFit: "cover",
                               flexShrink: 0,
@@ -400,12 +405,16 @@ export function WikiHomeClient({
                             gap: 0,
                           }}
                         >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
+                          <Image
                             src={article.image || "/icon.png"}
                             alt={article.title}
+                            width={150}
+                            height={150}
+                            unoptimized
+                            loading="lazy"
                             style={{
                               width: "150px",
+                              height: "auto",
                               minHeight: "100%",
                               objectFit: "cover",
                               flexShrink: 0,

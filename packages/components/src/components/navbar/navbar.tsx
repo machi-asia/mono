@@ -267,7 +267,7 @@ export function Navbar({
                 aria-expanded={menuOpen}
               >
                 {auth.avatar ? (
-                  <img src={auth.avatar} alt={auth.name} className="m-navbar-avatar" />
+                  <img src={auth.avatar} alt={auth.name} className="m-navbar-avatar" loading="lazy" decoding="async" />
                 ) : (
                   <AvatarFallback name={auth.name} />
                 )}
@@ -278,7 +278,7 @@ export function Navbar({
                 <div className={`m-navbar-auth-menu ${entered ? "m-navbar-auth-menu--entered" : ""}`} role="menu">
                   <div className="m-navbar-auth-menu-header">
                     {auth.avatar ? (
-                      <img src={auth.avatar} alt="" className="m-navbar-auth-menu-avatar" />
+                      <img src={auth.avatar} alt="" className="m-navbar-auth-menu-avatar" loading="lazy" decoding="async" />
                     ) : (
                       <AvatarFallback name={auth.name} />
                     )}
@@ -307,7 +307,7 @@ export function Navbar({
                               }}
                             >
                               {acc.avatar ? (
-                                <img src={acc.avatar} alt="" className="m-navbar-auth-account-avatar" />
+                                <img src={acc.avatar} alt="" className="m-navbar-auth-account-avatar" loading="lazy" decoding="async" />
                               ) : (
                                 <AvatarFallback name={acc.name} className="m-navbar-auth-account-avatar" />
                               )}
@@ -484,7 +484,7 @@ export function Navbar({
                   >
                     <div className="m-navbar-mobile-auth-trigger-user">
                       {auth.avatar ? (
-                        <img src={auth.avatar} alt={auth.name} className="m-navbar-avatar" />
+                        <img src={auth.avatar} alt={auth.name} className="m-navbar-avatar" loading="lazy" decoding="async" />
                       ) : (
                         <AvatarFallback name={auth.name} />
                       )}
@@ -521,7 +521,7 @@ export function Navbar({
                                   }}
                                 >
                                   {acc.avatar ? (
-                                    <img src={acc.avatar} alt="" className="m-navbar-auth-account-avatar" />
+                                    <img src={acc.avatar} alt="" className="m-navbar-auth-account-avatar" loading="lazy" decoding="async" />
                                   ) : (
                                     <AvatarFallback name={acc.name} className="m-navbar-auth-account-avatar" />
                                   )}

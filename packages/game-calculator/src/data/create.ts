@@ -11,7 +11,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "adjustable-chain-gearshift",
       "name": "Adjustable Chain Gearshift",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/adjustable_chain_gearshift.png",
+      "icon": "/items/adjustable_chain_gearshift.webp",
       "description": "The Adjustable Chain Gearshift functions similarly to Encased Chain Drive, but can change the speed of the output when powered with redstone.",
       "recipes": [
         {
@@ -49,7 +49,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "analog-lever",
       "name": "Analog Lever",
       "category": "Redstone & Displays",
-      "icon": "/items/analog_lever.png",
+      "icon": "/items/analog_lever.webp",
       "description": "The Analog Lever is used to emit a variable signal via player input.",
       "recipes": [
         {
@@ -87,7 +87,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "andesite",
       "name": "Andesite",
       "category": "Materials & Resources",
-      "icon": "/items/andesite.png",
+      "icon": "/items/andesite.webp",
       "description": "Cut Andesite Slab.png|Cut Slab",
       "recipes": [
         {
@@ -157,7 +157,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "andesite-funnel",
       "name": "Andesite Funnel",
       "category": "Logistics & Fluids",
-      "icon": "/items/andesite_funnel.png",
+      "icon": "/items/andesite_funnel.webp",
       "description": "Andesite Belt Funnel.png|Belt",
       "recipes": [
         {
@@ -195,7 +195,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "andesite-tunnel",
       "name": "Andesite Tunnel",
       "category": "Logistics & Fluids",
-      "icon": "/items/andesite_tunnel.png",
+      "icon": "/items/andesite_tunnel.webp",
       "description": "A decorative Tunnel for Mechanical Belts.",
       "recipes": [
         {
@@ -233,7 +233,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "asurine",
       "name": "Asurine",
       "category": "Materials & Resources",
-      "icon": "/items/asurine.png",
+      "icon": "/items/asurine.webp",
       "description": "Polished Cut Asurine.png|Polished Cut",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -242,7 +242,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "basin",
       "name": "Basin",
       "category": "Automation Machines",
-      "icon": "/items/basin.png",
+      "icon": "/items/basin.webp",
       "description": "The Basin is a block that holds items and fluids used in Packing, Compacting, and Mixing recipes. A basin can also function as an interaction point in fluid systems as fluids can be placed in or removed from a Basin directly by a player. In a survival game, a basin's most significant function is creating Brass, which is essential for the creation of most advanced components.",
       "recipes": [
         {
@@ -275,7 +275,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "belt-support",
       "name": "Belt Support",
       "category": "Logistics & Fluids",
-      "icon": "/items/belt_support.png",
+      "icon": "/items/belt_support.webp",
       "description": "The Belt Support is a purely decorative block used for hiding the bottom of Mechanical Belts. This block's functionality would later be replaced by Casings.",
       "recipes": [
         {
@@ -313,7 +313,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "blaze-burner",
       "name": "Blaze Burner",
       "category": "Automation Machines",
-      "icon": "/items/empty_blaze_burner.png",
+      "icon": "/items/empty_blaze_burner.webp",
       "description": "File:Empty Blaze Burner.png|Empty",
       "recipes": [
         {
@@ -351,7 +351,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "block-of-andesite-alloy",
       "name": "Block of Andesite Alloy",
       "category": "Materials & Resources",
-      "icon": "/items/block_of_andesite_alloy.png",
+      "icon": "/items/block_of_andesite_alloy.webp",
       "description": "Block of Andesite Alloy is a decorative storage block for Andesite Alloy.",
       "recipes": [
         {
@@ -407,7 +407,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "block-of-brass",
       "name": "Block of Brass",
       "category": "Materials & Resources",
-      "icon": "/items/block_of_brass.png",
+      "icon": "/items/block_of_brass.webp",
       "description": "The Block of Brass is a metal block. It can be crafted with 9 Brass Ingots. It can be used to form the base of a beacon pyramid.",
       "recipes": [
         {
@@ -463,7 +463,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "block-of-copper",
       "name": "Block of Copper",
       "category": "Materials & Resources",
-      "icon": "/items/block_of_copper_1.png",
+      "icon": "/items/block_of_copper_1.webp",
       "description": "This article is about the block. For the ore, see Copper Ore. For other forms of copper, see Copper.",
       "recipes": [
         {
@@ -613,7 +613,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "block-of-experience",
       "name": "Block of Experience",
       "category": "Materials & Resources",
-      "icon": "/items/block_of_experience.png",
+      "icon": "/items/block_of_experience.webp",
       "description": "Block of Experience is a decorative storage block for Nuggets of Experience. It also can be used as a beacon base.",
       "recipes": [
         {
@@ -669,7 +669,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "block-of-industrial-iron",
       "name": "Block of Industrial Iron",
       "category": "Materials & Resources",
-      "icon": "/items/block_of_industrial_iron.png",
+      "icon": "/items/block_of_industrial_iron.webp",
       "description": "Block_of_Weathered_Iron.png|Weathered Iron</gallery>}}",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -678,7 +678,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "block-of-zinc",
       "name": "Block of Zinc",
       "category": "Materials & Resources",
-      "icon": "/items/block_of_zinc.png",
+      "icon": "/items/block_of_zinc.webp",
       "description": "This article is about the block. For the ore, see Zinc Ore. For other forms of zinc, see Zinc.",
       "recipes": [
         {
@@ -711,7 +711,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "bracket",
       "name": "Bracket",
       "category": "Building & Decoration",
-      "icon": "/items/metal_bracket.png",
+      "icon": "/items/metal_bracket.webp",
       "description": "Metal Bracket.png|Metal",
       "recipes": [
         {
@@ -787,7 +787,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "brass-funnel",
       "name": "Brass Funnel",
       "category": "Logistics & Fluids",
-      "icon": "/items/brass_funnel.png",
+      "icon": "/items/brass_funnel.webp",
       "description": "Brass Belt Funnel.png|Belt",
       "recipes": [
         {
@@ -830,7 +830,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "brass-tunnel",
       "name": "Brass Tunnel",
       "category": "Logistics & Fluids",
-      "icon": "/items/brass_tunnel.png",
+      "icon": "/items/brass_tunnel.webp",
       "description": "A Brass Tunnel is a machine that can only be placed on Mechanical Belts. It can be decorative or it can be used to split, sort, or combine streams of items fed by belts.",
       "recipes": [
         {
@@ -873,7 +873,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "calcite",
       "name": "Calcite",
       "category": "Materials & Resources",
-      "icon": "/items/calcite.png",
+      "icon": "/items/calcite.webp",
       "description": "Polished Cut Calcite.png|Polished Cut",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -882,7 +882,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "cardboard",
       "name": "Cardboard",
       "category": "Components & Tools",
-      "icon": "/items/block_of_cardboard_1.png",
+      "icon": "/items/block_of_cardboard_1.webp",
       "description": "Block of Cardboard.png|Unbound",
       "recipes": [
         {
@@ -1055,7 +1055,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "cardboard-package",
       "name": "Cardboard Package",
       "category": "Logistics & Fluids",
-      "icon": "/items/cardboard_package_10x8.png",
+      "icon": "/items/cardboard_package_10x8.webp",
       "description": "Cardboard package 10x8.png|Small",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -1064,7 +1064,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "cart-assembler",
       "name": "Cart Assembler",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/cart_assembler.png",
+      "icon": "/items/cart_assembler.webp",
       "description": "The Cart Assembler can attach a Contraption to  that pass through it when supplied with a  signal.",
       "recipes": [
         {
@@ -1107,7 +1107,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "casing",
       "name": "Casing",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/andesite_casing_1.png",
+      "icon": "/items/andesite_casing_1.webp",
       "description": "Casings are structural blocks used to encase shafts, gears, and automation contraptions. Created by applying material plates or ingots onto stripped logs or wood.",
       "recipes": [
         {
@@ -2568,7 +2568,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "chain-conveyor",
       "name": "Chain Conveyor",
       "category": "Logistics & Fluids",
-      "icon": "/items/chain_conveyor.png",
+      "icon": "/items/chain_conveyor.webp",
       "description": "The Chain Conveyor is used to transport Cardboard Packages. It has a secondary use of transferring rotational force across open spaces that aren't perfectly horizontal, vertical or on a 45° slope (where a Mechanical Belt would normally be used)",
       "recipes": [
         {
@@ -2606,7 +2606,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "chute",
       "name": "Chute",
       "category": "Logistics & Fluids",
-      "icon": "/items/chute.png",
+      "icon": "/items/chute.webp",
       "description": "Smart Chute.png|Smart Chute",
       "recipes": [
         {
@@ -2677,7 +2677,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "clipboard",
       "name": "Clipboard",
       "category": "Components & Tools",
-      "icon": "/items/clipboard_block.png",
+      "icon": "/items/clipboard_block.webp",
       "description": "A Clipboard can be used to copy and paste a block's settings, keep track of a Schematicannon's checklist, or another written checklist.",
       "recipes": [
         {
@@ -2720,7 +2720,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "clockwork-bearing",
       "name": "Clockwork Bearing",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/clockwork_bearing.png",
+      "icon": "/items/clockwork_bearing.webp",
       "description": "The Clockwork Bearing is an advanced version of the Mechanical Bearing for rotating up to two clock hands according to the current in-game time.",
       "recipes": [
         {
@@ -2763,7 +2763,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "clutch",
       "name": "Clutch",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/clutch.png",
+      "icon": "/items/clutch.webp",
       "description": "The Clutch stops outgoing rotation when a redstone signal is applied.",
       "recipes": [
         {
@@ -2806,7 +2806,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "cogwheel",
       "name": "Cogwheel",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/cogwheel__block_.png",
+      "icon": "/items/cogwheel__block_.webp",
       "description": "Cogwheel (block).png|Small",
       "recipes": [
         {
@@ -2900,7 +2900,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "contraption-controls",
       "name": "Contraption Controls",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/contraption_controls.png",
+      "icon": "/items/contraption_controls.webp",
       "description": "Contraption Controls are used to control Contraption Actors.",
       "recipes": [
         {
@@ -2943,7 +2943,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "controller-rail",
       "name": "Controller Rail",
       "category": "Trains & Rail",
-      "icon": "/items/controller_rail.png",
+      "icon": "/items/controller_rail.webp",
       "description": "Controller Rails are used to control the speed of s or Minecart Contraptions.",
       "recipes": [
         {
@@ -2986,7 +2986,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "crafting-blueprint",
       "name": "Crafting Blueprint",
       "category": "Components & Tools",
-      "icon": "/items/crafting_blueprint_entity.png",
+      "icon": "/items/crafting_blueprint_entity.webp",
       "description": "Crafting Blueprint is a block much like a  that can be used to save crafting recipes and auto craft them easily.",
       "recipes": [
         {
@@ -3024,7 +3024,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "creative-crate",
       "name": "Creative Crate",
       "category": "Logistics & Fluids",
-      "icon": "/items/creative_crate.png",
+      "icon": "/items/creative_crate.webp",
       "description": "The Creative Crate is a creative-only block that can output the item in the filter slot (located on the top), infinitely. It will also act as a trash can when items are input to it, accepting and deleting the item. Although unobtainable in survival, it can be mined. Items can be extracted via a funnel, hopper or other item extracting components.",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -3033,7 +3033,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "creative-fluid-tank",
       "name": "Creative Fluid Tank",
       "category": "Logistics & Fluids",
-      "icon": "/items/creative_fluid_tank.png",
+      "icon": "/items/creative_fluid_tank.webp",
       "description": "A Creative-exclusive block that acts as an infinite source of the fluid it contains.",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -3042,7 +3042,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "creative-motor",
       "name": "Creative Motor",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/creative_motor.png",
+      "icon": "/items/creative_motor.webp",
       "description": "The Creative Motor is a block used for power generation.",
       "recipes": [
         {
@@ -3095,7 +3095,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "crimsite",
       "name": "Crimsite",
       "category": "Materials & Resources",
-      "icon": "/items/crimsite.png",
+      "icon": "/items/crimsite.webp",
       "description": "Polished Cut Crimsite.png|Polished Cut",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -3104,7 +3104,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "crushing-wheel",
       "name": "Crushing Wheel",
       "category": "Automation Machines",
-      "icon": "/items/crushing_wheel.png",
+      "icon": "/items/crushing_wheel.webp",
       "description": "Crushing Wheels are the more advanced version of the Millstone. It applies Crushing recipes to any items inserted from the direction they are spinning away from.",
       "recipes": [
         {
@@ -3147,7 +3147,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "cuckoo-clock",
       "name": "Cuckoo Clock",
       "category": "Components & Tools",
-      "icon": "/items/cuckoo_clock.png",
+      "icon": "/items/cuckoo_clock.webp",
       "description": "The Cuckoo Clock is a block that displays in-game time.",
       "recipes": [
         {
@@ -3190,7 +3190,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "deepslate",
       "name": "Deepslate",
       "category": "Materials & Resources",
-      "icon": "/items/deepslate_1.png",
+      "icon": "/items/deepslate_1.webp",
       "description": "Alongside vanilla generation,  generates in layers between Y -30 and 70 in the following patterns:",
       "recipes": [
         {
@@ -3241,7 +3241,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "deployer",
       "name": "Deployer",
       "category": "Automation Machines",
-      "icon": "/items/deployer.png",
+      "icon": "/items/deployer.webp",
       "description": "The Deployer simulates player actions on blocks or entities exactly 2 blocks away from it. It can simulate a left or a right click, holding or without holding an item.",
       "recipes": [
         {
@@ -3284,7 +3284,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "depot",
       "name": "Depot",
       "category": "Logistics & Fluids",
-      "icon": "/items/depot.png",
+      "icon": "/items/depot.webp",
       "description": "The Depot is used as an interaction point for machines such as the Mechanical Arm.",
       "recipes": [
         {
@@ -3322,7 +3322,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "diorite",
       "name": "Diorite",
       "category": "Materials & Resources",
-      "icon": "/items/diorite.png",
+      "icon": "/items/diorite.webp",
       "description": "Polished Diorite.png|Polished",
       "recipes": [
         {
@@ -3364,7 +3364,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "display-board",
       "name": "Display Board",
       "category": "Redstone & Displays",
-      "icon": "/items/display_board.png",
+      "icon": "/items/display_board.webp",
       "description": "Display Boards are a scalable alternative to the .",
       "recipes": [
         {
@@ -3402,7 +3402,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "display-link",
       "name": "Display Link",
       "category": "Redstone & Displays",
-      "icon": "/items/display_link.png",
+      "icon": "/items/display_link.webp",
       "description": "A Display Link is used to get information from a block and send it to blocks that can display it.",
       "recipes": [
         {
@@ -3440,7 +3440,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "elevator-pulley",
       "name": "Elevator Pulley",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/elevator_pulley.png",
+      "icon": "/items/elevator_pulley.webp",
       "description": "An Elevator Pulley is a Contraption useful for creating multi-floor elevators easily.",
       "recipes": [
         {
@@ -3483,7 +3483,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "encased-chain-drive",
       "name": "Encased Chain Drive",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/encased_chain_drive.png",
+      "icon": "/items/encased_chain_drive.webp",
       "description": "The Encased Chain Drive is a block that can transfer rotation much like the Mechanical Belt.",
       "recipes": [
         {
@@ -3549,7 +3549,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "encased-fan",
       "name": "Encased Fan",
       "category": "Automation Machines",
-      "icon": "/items/encased_fan.png",
+      "icon": "/items/encased_fan.webp",
       "description": "The Encased Fan is a mechanical component that can create air streams. Encased Fans are used for moving entities, vertical transport of items and Bulk Item Processing.",
       "recipes": [
         {
@@ -3592,7 +3592,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "factory-gauge",
       "name": "Factory Gauge",
       "category": "Redstone & Displays",
-      "icon": "/items/factory_gauge.png",
+      "icon": "/items/factory_gauge.webp",
       "description": "The Factory Gauge is used to send requests through a Logistics Network to maintain an amount of an item in the linked storage.",
       "recipes": [
         {
@@ -3630,7 +3630,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "fluid-pipe",
       "name": "Fluid Pipe",
       "category": "Logistics & Fluids",
-      "icon": "/items/fluid_pipe.png",
+      "icon": "/items/fluid_pipe.webp",
       "description": "Fluid Pipes are blocks used to  transport and deal with fluids.",
       "recipes": [
         {
@@ -3696,7 +3696,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "fluid-tank",
       "name": "Fluid Tank",
       "category": "Logistics & Fluids",
-      "icon": "/items/fluid_tank.png",
+      "icon": "/items/fluid_tank.webp",
       "description": "The Fluid Tank is a fluid storage mechanism that can store up to 8 buckets (displayed as 8,000 mB in-game) of fluid per block.",
       "recipes": [
         {
@@ -3734,7 +3734,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "fluid-valve",
       "name": "Fluid Valve",
       "category": "Logistics & Fluids",
-      "icon": "/items/fluid_valve.png",
+      "icon": "/items/fluid_valve.webp",
       "description": "Fluid valves can be used to close or open the flow in a pipe. Fluid Valves can be switched between open and closed by providing Rotational Force to the side. This is often done with a Valve Handle or Gearshift. A set of directional arrows on the side of the valve will also rotate to indicate whether the valve is open or closed.",
       "recipes": [
         {
@@ -3772,7 +3772,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "flywheel",
       "name": "Flywheel",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/flywheel.png",
+      "icon": "/items/flywheel.webp",
       "description": "The Flywheel is a legacy block that was repurposed to a decorative block. It is 3x3 in size, but only needs 1 block to be placed, similar to the Water Wheel. {{Block",
       "recipes": [
         {
@@ -3810,7 +3810,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "framed-glass",
       "name": "Framed Glass",
       "category": "Building & Decoration",
-      "icon": "/items/framed_glass.png",
+      "icon": "/items/framed_glass.webp",
       "description": "Framed Glass.png|Framed",
       "recipes": [
         {
@@ -3843,7 +3843,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "framed-glass-trapdoor",
       "name": "Framed Glass Trapdoor",
       "category": "Building & Decoration",
-      "icon": "/items/framed_glass_trapdoor.png",
+      "icon": "/items/framed_glass_trapdoor.webp",
       "description": "The Framed Glass Trapdoor is a transparent trapdoor.",
       "recipes": [
         {
@@ -3881,7 +3881,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "gantry-carriage",
       "name": "Gantry Carriage",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/gantry_carriage.png",
+      "icon": "/items/gantry_carriage.webp",
       "description": "Gantry Carriage.png|Carriage",
       "recipes": [
         {
@@ -3952,7 +3952,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "gearbox",
       "name": "Gearbox",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/gearbox.png",
+      "icon": "/items/gearbox.webp",
       "description": "Vertical Gearbox.png|Vertical</gallery>",
       "recipes": [
         {
@@ -4013,7 +4013,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "gearshift",
       "name": "Gearshift",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/gearshift.png",
+      "icon": "/items/gearshift.webp",
       "description": "The Gearshift reverses outgoing Rotational Force when a  signal is applied.",
       "recipes": [
         {
@@ -4056,7 +4056,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "granite",
       "name": "Granite",
       "category": "Materials & Resources",
-      "icon": "/items/granite.png",
+      "icon": "/items/granite.webp",
       "description": "Polished Granite.png|Polished",
       "recipes": [
         {
@@ -4098,7 +4098,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "hand-crank",
       "name": "Hand Crank",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/hand_crank.png",
+      "icon": "/items/hand_crank.webp",
       "description": "The Hand Crank generates a small amount of Rotational Force through player interaction.",
       "recipes": [
         {
@@ -4136,7 +4136,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "haunted-bell",
       "name": "Haunted Bell",
       "category": "Redstone & Displays",
-      "icon": "/items/haunted_bell.png",
+      "icon": "/items/haunted_bell.webp",
       "description": "The Haunted Bell is a block that highlights mob spawnable spots when held or rang.",
       "recipes": [
         {
@@ -4169,7 +4169,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "hose-pulley",
       "name": "Hose Pulley",
       "category": "Logistics & Fluids",
-      "icon": "/items/hose_pulley.png",
+      "icon": "/items/hose_pulley.webp",
       "description": "The Hose Pulley lets down a hose that can drain bodies of liquids.",
       "recipes": [
         {
@@ -4212,7 +4212,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "item-drain",
       "name": "Item Drain",
       "category": "Logistics & Fluids",
-      "icon": "/items/item_drain.png",
+      "icon": "/items/item_drain.webp",
       "description": "The Item Drain drains fluid from items such as buckets and bottles inserted onto it.",
       "recipes": [
         {
@@ -4250,7 +4250,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "item-hatch",
       "name": "Item Hatch",
       "category": "Logistics & Fluids",
-      "icon": "/items/item_hatch.png",
+      "icon": "/items/item_hatch.webp",
       "description": "The Item Hatch is used to deposit a player’s inventory into storage.",
       "recipes": [
         {
@@ -4288,7 +4288,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "item-vault",
       "name": "Item Vault",
       "category": "Logistics & Fluids",
-      "icon": "/items/item_vault.png",
+      "icon": "/items/item_vault.webp",
       "description": "By default, each Item Vault block has a storage space of 20 stacks, and this can be changed in the Config. Items cannot be added or removed by the player, but by components such as Chutes, Funnels, and Item Hatches.",
       "recipes": [
         {
@@ -4326,7 +4326,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "large-water-wheel",
       "name": "Large Water Wheel",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/large_water_wheel.png",
+      "icon": "/items/large_water_wheel.webp",
       "description": "The Large Water Wheel is a bigger version of the Water Wheel.",
       "recipes": [
         {
@@ -4364,7 +4364,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "limestone",
       "name": "Limestone",
       "category": "Materials & Resources",
-      "icon": "/items/limestone.png",
+      "icon": "/items/limestone.webp",
       "description": "Cut Limestone.png|Cut",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -4373,7 +4373,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "linear-chassis",
       "name": "Linear Chassis",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/linear_chassis_1.png",
+      "icon": "/items/linear_chassis_1.webp",
       "description": "The Linear Chassis is one method of connecting up Contraptions.",
       "recipes": [
         {
@@ -4434,7 +4434,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-arm",
       "name": "Mechanical Arm",
       "category": "Automation Machines",
-      "icon": "/items/mechanical_arm.png",
+      "icon": "/items/mechanical_arm.webp",
       "description": "The Mechanical Arm is a block used to transfer items.",
       "recipes": [
         {
@@ -4482,7 +4482,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-bearing",
       "name": "Mechanical Bearing",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/mechanical_bearing.png",
+      "icon": "/items/mechanical_bearing.webp",
       "description": "The Mechanical Bearing is used to create and rotate Contraptions.",
       "recipes": [
         {
@@ -4525,7 +4525,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-belt",
       "name": "Mechanical Belt",
       "category": "Logistics & Fluids",
-      "icon": "/items/mechanical_belt_block.png",
+      "icon": "/items/mechanical_belt_block.webp",
       "description": "Mechanical Belt Block.png|Belt",
       "recipes": [
         {
@@ -4558,7 +4558,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-crafter",
       "name": "Mechanical Crafter",
       "category": "Automation Machines",
-      "icon": "/items/mechanical_crafter.png",
+      "icon": "/items/mechanical_crafter.webp",
       "description": "Mechanical Crafters are machines that can automatically craft items.",
       "recipes": [
         {
@@ -4753,7 +4753,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-drill",
       "name": "Mechanical Drill",
       "category": "Automation Machines",
-      "icon": "/items/mechanical_drill.png",
+      "icon": "/items/mechanical_drill.webp",
       "description": "The Mechanical Drill is a block used to break blocks.",
       "recipes": [
         {
@@ -4796,7 +4796,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-harvester",
       "name": "Mechanical Harvester",
       "category": "Automation Machines",
-      "icon": "/items/mechanical_harvester.png",
+      "icon": "/items/mechanical_harvester.webp",
       "description": "The Mechanical Harvester is a component used on Contraptions to harvest crops.",
       "recipes": [
         {
@@ -4839,7 +4839,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-mixer",
       "name": "Mechanical Mixer",
       "category": "Automation Machines",
-      "icon": "/items/mechanical_mixer.png",
+      "icon": "/items/mechanical_mixer.webp",
       "description": "The Mechanical Mixer is a mechanical component that applies Mixing recipes and shapeless Crafting recipes to items in Basins.",
       "recipes": [
         {
@@ -4882,7 +4882,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-piston",
       "name": "Mechanical Piston",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/mechanical_piston.png",
+      "icon": "/items/mechanical_piston.webp",
       "description": "The Mechanical Piston is a piston that can push Contraptions when powered with Rotational Power.",
       "recipes": [
         {
@@ -4981,7 +4981,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-plough",
       "name": "Mechanical Plough",
       "category": "Automation Machines",
-      "icon": "/items/mechanical_plough.png",
+      "icon": "/items/mechanical_plough.webp",
       "description": "The Mechanical Plough is a Movement Actor used to break non-collidable blocks and fling entities.",
       "recipes": [
         {
@@ -5024,7 +5024,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-press",
       "name": "Mechanical Press",
       "category": "Automation Machines",
-      "icon": "/items/mechanical_press.png",
+      "icon": "/items/mechanical_press.webp",
       "description": "The Mechanical Press is a mechanical component that applies Pressing, Packing, and Compacting recipes to items below it. It is an important early-game item, as it is used to press Ingots into Sheets, which are important ingredients for higher-level components.",
       "recipes": [
         {
@@ -5067,7 +5067,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-pump",
       "name": "Mechanical Pump",
       "category": "Logistics & Fluids",
-      "icon": "/items/mechanical_pump.png",
+      "icon": "/items/mechanical_pump.webp",
       "description": "Mechanical Pumps (MPs) have a maximum range of 16 blocks (configurable) on either side, though this does not seem to apply to pipes themselves. You may however have up to 30 pipes between pumps. Mechanical Pumps will move fluid in only one direction at a time.",
       "recipes": [
         {
@@ -5105,7 +5105,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-roller",
       "name": "Mechanical Roller",
       "category": "Automation Machines",
-      "icon": "/items/mechanical_roller.png",
+      "icon": "/items/mechanical_roller.webp",
       "description": "The Mechanical Roller can be used on Contraptions to clear and pave a path.",
       "recipes": [
         {
@@ -5148,7 +5148,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "mechanical-saw",
       "name": "Mechanical Saw",
       "category": "Automation Machines",
-      "icon": "/items/mechanical_saw.png",
+      "icon": "/items/mechanical_saw.webp",
       "description": "Mechanical Saws are powered through rotational force, and when placed down facing to the side they will automatically chop down wood blocks in front of them. When chopping down a tree or giant mushroom, it will automatically destroy the entire tree by only destroying the bottom-most block. Blocks tagged as TREE_ATTACHMENTS will also be broken if found on the tree.",
       "recipes": [
         {
@@ -5191,7 +5191,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "metal-girder",
       "name": "Metal Girder",
       "category": "Building & Decoration",
-      "icon": "/items/metal_girder.png",
+      "icon": "/items/metal_girder.webp",
       "description": "Metal Girders are a decorative block.",
       "recipes": [
         {
@@ -5229,7 +5229,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "millstone",
       "name": "Millstone",
       "category": "Automation Machines",
-      "icon": "/items/millstone.png",
+      "icon": "/items/millstone.webp",
       "description": "The Millstone is a more basic equivalent of the Crushing Wheels, and is most likely the first of the two that the Player will construct. It is capable of applying milling recipes to any valid items inserted from above.",
       "recipes": [
         {
@@ -5272,7 +5272,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "nixie-tube",
       "name": "Nixie Tube",
       "category": "Redstone & Displays",
-      "icon": "/items/nixie_tube.png",
+      "icon": "/items/nixie_tube.webp",
       "description": "The Nixie Tube is a block that can display text or numbers.",
       "recipes": [
         {
@@ -5305,7 +5305,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "nozzle",
       "name": "Nozzle",
       "category": "Automation Machines",
-      "icon": "/items/nozzle.png",
+      "icon": "/items/nozzle.webp",
       "description": "A Nozzle distributes the effect of an Encased Fan in all directions.",
       "recipes": [
         {
@@ -5343,7 +5343,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "ochrum",
       "name": "Ochrum",
       "category": "Materials & Resources",
-      "icon": "/items/ochrum.png",
+      "icon": "/items/ochrum.webp",
       "description": "Polished Cut Ochrum.png|Polished Cut",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -5352,7 +5352,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "package-frogport",
       "name": "Package Frogport",
       "category": "Logistics & Fluids",
-      "icon": "/items/package_frogport.png",
+      "icon": "/items/package_frogport.webp",
       "description": "Package Frogports are used to move Cardboard Packages from and to Chain Conveyors.",
       "recipes": [
         {
@@ -5395,7 +5395,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "packager",
       "name": "Packager",
       "category": "Logistics & Fluids",
-      "icon": "/items/packager.png",
+      "icon": "/items/packager.webp",
       "description": "The Packager is used to extract items from an attached storage block and place them in Cardboard Packages allowing the items to be transported, stored, or used as a set. Packagers can also extract items from cardboard packages and insert them into the attached storage.",
       "recipes": [
         {
@@ -5461,7 +5461,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "peculiar-bell",
       "name": "Peculiar Bell",
       "category": "Redstone & Displays",
-      "icon": "/items/peculiar_bell.png",
+      "icon": "/items/peculiar_bell.webp",
       "description": "The Peculiar Bell is a decorative block that is also used to create the Haunted Bell.",
       "recipes": [
         {
@@ -5499,7 +5499,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "piston-extension-pole",
       "name": "Piston Extension Pole",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/piston_extension_pole.png",
+      "icon": "/items/piston_extension_pole.webp",
       "description": "The Piston Extension Pole is an extension for the Mechanical Piston",
       "recipes": [
         {
@@ -5537,7 +5537,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "placard",
       "name": "Placard",
       "category": "Building & Decoration",
-      "icon": "/items/placard.png",
+      "icon": "/items/placard.webp",
       "description": "The Placard is a decorative block used to display items. It can be considered Create's counterpart to the vanilla Item Frame.",
       "recipes": [
         {
@@ -5575,7 +5575,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "planks",
       "name": "Planks",
       "category": "Building & Decoration",
-      "icon": "/items/oak_planks_1.png",
+      "icon": "/items/oak_planks_1.webp",
       "description": "Spruce_Planks.png|Spruce",
       "recipes": [
         {
@@ -5838,7 +5838,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "portable-fluid-interface",
       "name": "Portable Fluid Interface",
       "category": "Logistics & Fluids",
-      "icon": "/items/portable_fluid_interface.png",
+      "icon": "/items/portable_fluid_interface.webp",
       "description": "The Portable Fluid Interface is the fluid version of the Portable Storage Interface. It is used to insert or extract from the fluid inventory of a Contraption.",
       "recipes": [
         {
@@ -5876,7 +5876,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "portable-storage-interface",
       "name": "Portable Storage Interface",
       "category": "Logistics & Fluids",
-      "icon": "/items/portable_storage_interface.png",
+      "icon": "/items/portable_storage_interface.webp",
       "description": "The Portable Storage Interface is a block that allows Item Transporters to directly interact with Contraption inventories.",
       "recipes": [
         {
@@ -5914,7 +5914,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "postbox",
       "name": "Postbox",
       "category": "Logistics & Fluids",
-      "icon": "/items/white_postbox.png",
+      "icon": "/items/white_postbox.webp",
       "description": "White Postbox.png|White",
       "recipes": [
         {
@@ -5957,7 +5957,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "powered-latch",
       "name": "Powered Latch",
       "category": "Redstone & Displays",
-      "icon": "/items/powered_latch.png",
+      "icon": "/items/powered_latch.webp",
       "description": "The Powered Latch emits a redstone signal that can be toggled on or off by other signals.",
       "recipes": [
         {
@@ -6005,7 +6005,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "powered-toggle-latch",
       "name": "Powered Toggle Latch",
       "category": "Redstone & Displays",
-      "icon": "/items/powered_toggle_latch.png",
+      "icon": "/items/powered_toggle_latch.webp",
       "description": "The Powered Latch emits a redstone signal that can be toggled on or off.",
       "recipes": [
         {
@@ -6048,7 +6048,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "pulse-extender",
       "name": "Pulse Extender",
       "category": "Redstone & Displays",
-      "icon": "/items/pulse_extender.png",
+      "icon": "/items/pulse_extender.webp",
       "description": "When powered, extends a redstone pulse for a specified time, much like a . The time can be set in its Value Settings Screen accessed by holding right-click. It can be set to extend a signal for 2 ticks up to 60 minutes. The settings can also be copied and pasted onto other extenders or Pulse Repeaters by using a Clipboard.",
       "recipes": [
         {
@@ -6096,7 +6096,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "pulse-repeater",
       "name": "Pulse Repeater",
       "category": "Redstone & Displays",
-      "icon": "/items/pulse_repeater.png",
+      "icon": "/items/pulse_repeater.webp",
       "description": "Sends a pulse after delaying for a specified time.",
       "recipes": [
         {
@@ -6144,7 +6144,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "pulse-timer",
       "name": "Pulse Timer",
       "category": "Redstone & Displays",
-      "icon": "/items/pulse_timer.png",
+      "icon": "/items/pulse_timer.webp",
       "description": "The Pulse Timer is used to pulse repeatedly at a set interval.",
       "recipes": [
         {
@@ -6192,7 +6192,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "radial-chassis",
       "name": "Radial Chassis",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/radial_chassis.png",
+      "icon": "/items/radial_chassis.webp",
       "description": "The Radial Chassis is a block used to connect Contraptions.",
       "recipes": [
         {
@@ -6230,7 +6230,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "re-packager",
       "name": "Re-Packager",
       "category": "Logistics & Fluids",
-      "icon": "/items/re-packager.png",
+      "icon": "/items/re-packager.webp",
       "description": "The Re-Packager is used to merge multiple Cardboard Packages that contain one recipe for a Mechanical Crafter.",
       "recipes": [
         {
@@ -6263,7 +6263,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "redstone-contact",
       "name": "Redstone Contact",
       "category": "Redstone & Displays",
-      "icon": "/items/redstone_contact.png",
+      "icon": "/items/redstone_contact.webp",
       "description": "Redstone Contacts allow Contraptions to convey redstone signals or activate Redstone Circuits.",
       "recipes": [
         {
@@ -6306,7 +6306,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "redstone-link",
       "name": "Redstone Link",
       "category": "Redstone & Displays",
-      "icon": "/items/redstone_link.png",
+      "icon": "/items/redstone_link.webp",
       "description": "The Redstone Link is used to send and receive redstone signals to other links.",
       "recipes": [
         {
@@ -6344,7 +6344,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "redstone-requester",
       "name": "Redstone Requester",
       "category": "Redstone & Displays",
-      "icon": "/items/redstone_requester.png",
+      "icon": "/items/redstone_requester.webp",
       "description": "The Redstone Requester is used to request Cardboard Packages from linked Packagers.",
       "recipes": [
         {
@@ -6387,7 +6387,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "rope-pulley",
       "name": "Rope Pulley",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/rope_pulley.png",
+      "icon": "/items/rope_pulley.webp",
       "description": "The Rope Pulley creates Contraptions much like a Mechanical Piston, but in only one direction and without the need for Piston Extension Poles.",
       "recipes": [
         {
@@ -6430,7 +6430,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "rose-quartz-block",
       "name": "Rose Quartz Block",
       "category": "Building & Decoration",
-      "icon": "/items/rose_quartz_block.png",
+      "icon": "/items/rose_quartz_block.webp",
       "description": "Rose Quartz Block.png|Block",
       "recipes": [
         {
@@ -6463,7 +6463,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "rose-quartz-lamp",
       "name": "Rose Quartz Lamp",
       "category": "Redstone & Displays",
-      "icon": "/items/rose_quartz_lamp.png",
+      "icon": "/items/rose_quartz_lamp.webp",
       "description": "The lamp can be activated with a redstone pulse. They will continue to emit a redstone signal afterwards. If multiple Rose Quartz Lamps are adjacent, activating one lamp will turn off other lamps up to 16 blocks away. They will emit a  signal depending on how far away the comparator is to the active lamp.",
       "recipes": [
         {
@@ -6506,7 +6506,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "rotation-speed-controller",
       "name": "Rotation Speed Controller",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/rotation_speed_controller.png",
+      "icon": "/items/rotation_speed_controller.webp",
       "description": "The Rotation Speed Controller is a mechanical component that allows the player to precisely control rotational speed.",
       "recipes": [
         {
@@ -6544,7 +6544,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "schematicannon",
       "name": "Schematicannon",
       "category": "Automation Machines",
-      "icon": "/items/schematicannon.png",
+      "icon": "/items/schematicannon.webp",
       "description": "Schematicannon.png|Schematicannon",
       "recipes": [
         {
@@ -6592,7 +6592,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "scorchia",
       "name": "Scorchia",
       "category": "Materials & Resources",
-      "icon": "/items/scorchia.png",
+      "icon": "/items/scorchia.webp",
       "description": "Cut Scorchia Slab.png|Cut Slab",
       "recipes": [
         {
@@ -6630,7 +6630,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "scoria",
       "name": "Scoria",
       "category": "Materials & Resources",
-      "icon": "/items/scoria.png",
+      "icon": "/items/scoria.webp",
       "description": "Cut Scoria Slab.png|Cut Slab",
       "recipes": [
         {
@@ -6668,7 +6668,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "seat",
       "name": "Seat",
       "category": "Building & Decoration",
-      "icon": "/items/white_seat.png",
+      "icon": "/items/white_seat.webp",
       "description": "Orange Seat.png|Orange",
       "recipes": [
         {
@@ -6706,7 +6706,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "sequenced-gearshift",
       "name": "Sequenced Gearshift",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/sequenced_gearshift.png",
+      "icon": "/items/sequenced_gearshift.webp",
       "description": "The Sequenced Gearshift allows finer control over Rotational power, allowing multiple changes to the rotation over a period of time.",
       "recipes": [
         {
@@ -6749,7 +6749,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "shaft",
       "name": "Shaft",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/shaft.png",
+      "icon": "/items/shaft.webp",
       "description": "The shaft is a basic mechanical component in Create. A shaft can be used to connect two mechanical components such that the rotation of one rotates the other, and shafts serve as the only blocks upon which Mechanical Belts can be placed.",
       "recipes": [
         {
@@ -6805,7 +6805,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "sliding-door",
       "name": "Sliding Door",
       "category": "Building & Decoration",
-      "icon": "/items/andesite_door_block.png",
+      "icon": "/items/andesite_door_block.webp",
       "description": "Sliding Doors are s with special functions on Contraptions.",
       "recipes": [
         {
@@ -6955,7 +6955,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "smart-fluid-pipe",
       "name": "Smart Fluid Pipe",
       "category": "Logistics & Fluids",
-      "icon": "/items/smart_fluid_pipe.png",
+      "icon": "/items/smart_fluid_pipe.webp",
       "description": "Smart Fluid Pipes can be used to allow only a certain liquid to pass through them. This can be set by placing a bucket or bottle of the liquid in the Filter slot on the pipe.",
       "recipes": [
         {
@@ -6998,7 +6998,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "smart-observer",
       "name": "Smart Observer",
       "category": "Redstone & Displays",
-      "icon": "/items/smart_observer.png",
+      "icon": "/items/smart_observer.webp",
       "description": "The Smart Observer is a machine that emits a redstone signal dependent on the block or items inside a container in front of it.",
       "recipes": [
         {
@@ -7041,7 +7041,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "speedometer",
       "name": "Speedometer",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/speedometer.png",
+      "icon": "/items/speedometer.webp",
       "description": "The Speedometer measures the speed of Rotational Force.",
       "recipes": [
         {
@@ -7074,7 +7074,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "spout",
       "name": "Spout",
       "category": "Logistics & Fluids",
-      "icon": "/items/spout.png",
+      "icon": "/items/spout.webp",
       "description": "The Spout is a block used for filling liquid containers such as bottles or buckets, or crafting with liquids.",
       "recipes": [
         {
@@ -7112,7 +7112,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "steam-engine",
       "name": "Steam Engine",
       "category": "Trains & Rail",
-      "icon": "/items/steam_engine.png",
+      "icon": "/items/steam_engine.webp",
       "description": "The Steam Engine is a block that provides Rotational Force. It outputs the highest Stress Unit (SU) capacity of all the survival-mode power-generating blocks. It converts the pressure caused by heating  in a Fluid Tank into Rotational Force, allowing for large scale item production and multiple contraptions to be powered.",
       "recipes": [
         {
@@ -7155,7 +7155,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "steam-whistle",
       "name": "Steam Whistle",
       "category": "Trains & Rail",
-      "icon": "/items/steam_whistle.png",
+      "icon": "/items/steam_whistle.webp",
       "description": "The Steam Whistle is a musical block activated by redstone.",
       "recipes": [
         {
@@ -7193,7 +7193,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "sticker",
       "name": "Sticker",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/sticker.png",
+      "icon": "/items/sticker.webp",
       "description": "The Sticker is used to stick and unstick things to moving Contraptions.",
       "recipes": [
         {
@@ -7241,7 +7241,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "stock-link",
       "name": "Stock Link",
       "category": "Logistics & Fluids",
-      "icon": "/items/stock_link.png",
+      "icon": "/items/stock_link.webp",
       "description": "A Stock Link exposes a storage system to a Logistics Network, transmitting an inventory list to each of the other devices on the same network. The stock link also receives requests to extract inventory and passes the list on to an attached Packager to execute.",
       "recipes": [
         {
@@ -7279,7 +7279,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "stock-ticker",
       "name": "Stock Ticker",
       "category": "Logistics & Fluids",
-      "icon": "/items/stock_ticker.png",
+      "icon": "/items/stock_ticker.webp",
       "description": "A Stock Ticker is used to request items from a Logistics Network.",
       "recipes": [
         {
@@ -7322,7 +7322,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "stressometer",
       "name": "Stressometer",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/stressometer.png",
+      "icon": "/items/stressometer.webp",
       "description": "The Stressometer is used to measure the amount of Stress on a Shaft. This stress is the \"load\" of the system.",
       "recipes": [
         {
@@ -7383,7 +7383,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "table-cloth",
       "name": "Table Cloth",
       "category": "Building & Decoration",
-      "icon": "/items/red_table_cloth.png",
+      "icon": "/items/red_table_cloth.webp",
       "description": "Red Table Cloth.png|Red",
       "recipes": [
         {
@@ -7421,7 +7421,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "threshold-switch",
       "name": "Threshold Switch",
       "category": "Redstone & Displays",
-      "icon": "/items/threshold_switch.png",
+      "icon": "/items/threshold_switch.webp",
       "description": "The Threshold Switch measures how full an inventory is and can emit a  signal at adjustable thresholds.",
       "recipes": [
         {
@@ -7464,7 +7464,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "tiled-glass",
       "name": "Tiled Glass",
       "category": "Building & Decoration",
-      "icon": "/items/tiled_glass.png",
+      "icon": "/items/tiled_glass.webp",
       "description": "Tiled Glass is a decorative variant of",
       "recipes": [
         {
@@ -7497,7 +7497,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "toolbox",
       "name": "Toolbox",
       "category": "Logistics & Fluids",
-      "icon": "/items/brown_toolbox_1.png",
+      "icon": "/items/brown_toolbox_1.webp",
       "description": "Brown Toolbox.png|Brown",
       "recipes": [
         {
@@ -7573,7 +7573,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "train-controls",
       "name": "Train Controls",
       "category": "Trains & Rail",
-      "icon": "/items/train_controls.png",
+      "icon": "/items/train_controls.webp",
       "description": "Train Controls are required in the creation of Trains.",
       "recipes": [
         {
@@ -7616,7 +7616,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "train-observer",
       "name": "Train Observer",
       "category": "Trains & Rail",
-      "icon": "/items/train_observer.png",
+      "icon": "/items/train_observer.webp",
       "description": "The Train Observer is used to detect passing Trains.",
       "recipes": [
         {
@@ -7654,7 +7654,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "train-signal",
       "name": "Train Signal",
       "category": "Trains & Rail",
-      "icon": "/items/train_signal.png",
+      "icon": "/items/train_signal.webp",
       "description": "Train Signals are used to control the flow of Trains not driven by players.",
       "recipes": [
         {
@@ -7692,7 +7692,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "train-station",
       "name": "Train Station",
       "category": "Trains & Rail",
-      "icon": "/items/train_station.png",
+      "icon": "/items/train_station.webp",
       "description": "Train Stations are used to create, disassemble, and guide Trains.",
       "recipes": [
         {
@@ -7730,7 +7730,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "train-track",
       "name": "Train Track",
       "category": "Trains & Rail",
-      "icon": "/items/track_block.png",
+      "icon": "/items/track_block.webp",
       "description": "Train Tracks are special blocks used to support Trains.",
       "recipes": [
         {
@@ -7768,7 +7768,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "train-trapdoor",
       "name": "Train Trapdoor",
       "category": "Trains & Rail",
-      "icon": "/items/train_trapdoor.png",
+      "icon": "/items/train_trapdoor.webp",
       "description": "A  resembling Train Casing.",
       "recipes": [
         {
@@ -7806,7 +7806,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "tuff",
       "name": "Tuff",
       "category": "Materials & Resources",
-      "icon": "/items/tuff.png",
+      "icon": "/items/tuff.webp",
       "description": "Tuff Stairs (N).png|Stairs",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -7815,7 +7815,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "turntable",
       "name": "Turntable",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/turntable.png",
+      "icon": "/items/turntable.webp",
       "description": "The Turntable is a block which can rotate .",
       "recipes": [
         {
@@ -7853,7 +7853,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "valve-handle",
       "name": "Valve Handle",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/copper_valve_handle.png",
+      "icon": "/items/copper_valve_handle.webp",
       "description": "Copper Valve Handle.png|Copper",
       "recipes": [
         {
@@ -7891,7 +7891,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "veridium",
       "name": "Veridium",
       "category": "Materials & Resources",
-      "icon": "/items/veridium.png",
+      "icon": "/items/veridium.webp",
       "description": "Cut Veridium Slab.png|Cut Slab",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -7900,7 +7900,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "water-wheel",
       "name": "Water Wheel",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/water_wheel.png",
+      "icon": "/items/water_wheel.webp",
       "description": "Water_Wheel.png|Spruce",
       "recipes": [
         {
@@ -7966,7 +7966,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "weighted-ejector",
       "name": "Weighted Ejector",
       "category": "Logistics & Fluids",
-      "icon": "/items/weighted_ejector.png",
+      "icon": "/items/weighted_ejector.webp",
       "description": "The Weighted Ejector flings items and entities to a targeted block up to 32 blocks away.",
       "recipes": [
         {
@@ -8009,7 +8009,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "windmill-bearing",
       "name": "Windmill Bearing",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/windmill_bearing.png",
+      "icon": "/items/windmill_bearing.webp",
       "description": "The Windmill Bearing is a block used to create Windmills for power generation.",
       "recipes": [
         {
@@ -8052,7 +8052,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "windmill-sail",
       "name": "Windmill Sail",
       "category": "Kinetics & Contraptions",
-      "icon": "/items/white_sail_block.png",
+      "icon": "/items/white_sail_block.webp",
       "description": "White_Sail Block.png|White Sail",
       "recipes": [
         {
@@ -8141,7 +8141,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "window",
       "name": "Window",
       "category": "Building & Decoration",
-      "icon": "/items/oak_window_1.png",
+      "icon": "/items/oak_window_1.webp",
       "description": "Spruce_Window.png|Spruce",
       "recipes": [
         {
@@ -8286,7 +8286,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "zinc-ore",
       "name": "Zinc Ore",
       "category": "Materials & Resources",
-      "icon": "/items/zinc_ore.png",
+      "icon": "/items/zinc_ore.webp",
       "description": "Deepslate Zinc Ore.png|Deepslate",
       "recipes": [],
       "sourceMod": "Create Mod"
@@ -8295,7 +8295,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "brass-hand",
       "name": "Brass Hand",
       "category": "Components & Tools",
-      "icon": "/items/brass_hand.png",
+      "icon": "/items/brass_hand.webp",
       "description": "The Brass Hand is an item that is only used in crafting recipes.",
       "recipes": [
         {
@@ -8404,7 +8404,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "electron-tube",
       "name": "Electron Tube",
       "category": "Components & Tools",
-      "icon": "/items/electron_tube.png",
+      "icon": "/items/electron_tube.webp",
       "description": "The Electron Tube is an item that is only used in crafting recipes.",
       "recipes": [
         {
@@ -8442,7 +8442,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "precision-mechanism",
       "name": "Precision Mechanism",
       "category": "Components & Tools",
-      "icon": "/items/precision_mechanism.png",
+      "icon": "/items/precision_mechanism.webp",
       "description": "The Precision Mechanism is one of many Crafting Components.",
       "recipes": [
         {
@@ -8490,7 +8490,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "sturdy-sheet",
       "name": "Sturdy Sheet",
       "category": "Components & Tools",
-      "icon": "/items/sturdy_sheet_1.png",
+      "icon": "/items/sturdy_sheet_1.webp",
       "description": "Sturdy Sheets are a crafting component.",
       "recipes": [
         {
@@ -8556,7 +8556,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "transmitter",
       "name": "Transmitter",
       "category": "Components & Tools",
-      "icon": "/items/transmitter.png",
+      "icon": "/items/transmitter.webp",
       "description": "The Transmitter is a crafting component used to craft link blocks.",
       "recipes": [
         {
@@ -8599,7 +8599,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "potato-cannon",
       "name": "Potato Cannon",
       "category": "Components & Tools",
-      "icon": "/items/potato_cannon.png",
+      "icon": "/items/potato_cannon.webp",
       "description": "The Potato Cannon is a projectile weapon that uses various food items as ammunition.",
       "recipes": [
         {
@@ -8647,7 +8647,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "magenta-dye",
       "name": "Magenta Dye",
       "category": "Building & Decoration",
-      "icon": "/items/magenta_dye_je3_be3.png",
+      "icon": "/items/magenta_dye_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -8867,7 +8867,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "purple-dye",
       "name": "Purple Dye",
       "category": "Building & Decoration",
-      "icon": "/items/purple_dye_je3_be3.png",
+      "icon": "/items/purple_dye_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -9017,7 +9017,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "pink-dye",
       "name": "Pink Dye",
       "category": "Building & Decoration",
-      "icon": "/items/pink_dye_je3_be3.png",
+      "icon": "/items/pink_dye_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -9225,7 +9225,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "amethyst-shard",
       "name": "Amethyst Shard",
       "category": "Materials & Resources",
-      "icon": "/items/amethyst_shard_je2_be1.png",
+      "icon": "/items/amethyst_shard_je2_be1.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -9293,7 +9293,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "cobblestone",
       "name": "Cobblestone",
       "category": "Materials & Resources",
-      "icon": "/items/cobblestone_je5_be3.png",
+      "icon": "/items/cobblestone_je5_be3.webp",
       "description": "Produced by Create automation machines (Mechanical Drill generator, Crushing, Milling).",
       "recipes": [
         {
@@ -9746,7 +9746,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "crushed-zinc-ore",
       "name": "Crushed Zinc Ore",
       "category": "Materials & Resources",
-      "icon": "/items/crushed_zinc_ore.png",
+      "icon": "/items/crushed_zinc_ore.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -9956,7 +9956,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "zinc-nugget",
       "name": "Zinc Nugget",
       "category": "Materials & Resources",
-      "icon": "/items/zinc_nugget.png",
+      "icon": "/items/zinc_nugget.webp",
       "description": "Produced by Create automation machines (Crushing, Bulk Washing).",
       "recipes": [
         {
@@ -10151,7 +10151,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "light-gray-dye",
       "name": "Light Gray Dye",
       "category": "Building & Decoration",
-      "icon": "/items/light_gray_dye_je3_be3.png",
+      "icon": "/items/light_gray_dye_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -10405,7 +10405,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "white-dye",
       "name": "White Dye",
       "category": "Building & Decoration",
-      "icon": "/items/white_dye_je2_be2.png",
+      "icon": "/items/white_dye_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -10799,7 +10799,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "red-dye",
       "name": "Red Dye",
       "category": "Building & Decoration",
-      "icon": "/items/red_dye_je4_be4.png",
+      "icon": "/items/red_dye_je4_be4.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -11053,7 +11053,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "beetroot-seeds",
       "name": "Beetroot Seeds",
       "category": "Food & Farming",
-      "icon": "/items/beetroot_seeds_je3_be3.png",
+      "icon": "/items/beetroot_seeds_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -11121,7 +11121,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "blaze-powder",
       "name": "Blaze Powder",
       "category": "Materials & Resources",
-      "icon": "/items/blaze_powder_je2_be1.png",
+      "icon": "/items/blaze_powder_je2_be1.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -11160,7 +11160,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "crushed-copper-ore",
       "name": "Crushed Copper Ore",
       "category": "Materials & Resources",
-      "icon": "/items/crushed_copper_ore.png",
+      "icon": "/items/crushed_copper_ore.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -11370,7 +11370,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "nugget-of-experience",
       "name": "Nugget of Experience",
       "category": "Materials & Resources",
-      "icon": "/items/nugget_of_experience.png",
+      "icon": "/items/nugget_of_experience.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -12315,7 +12315,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "crushed-gold-ore",
       "name": "Crushed Gold Ore",
       "category": "Materials & Resources",
-      "icon": "/items/crushed_gold_ore.png",
+      "icon": "/items/crushed_gold_ore.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -12525,7 +12525,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "light-blue-dye",
       "name": "Light Blue Dye",
       "category": "Building & Decoration",
-      "icon": "/items/light_blue_dye_je3_be3.png",
+      "icon": "/items/light_blue_dye_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -12593,7 +12593,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "bone-meal",
       "name": "Bone Meal",
       "category": "Materials & Resources",
-      "icon": "/items/bone_meal_je3_be3.png",
+      "icon": "/items/bone_meal_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -12721,7 +12721,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "green-dye",
       "name": "Green Dye",
       "category": "Building & Decoration",
-      "icon": "/items/green_dye_je4_be4.png",
+      "icon": "/items/green_dye_je4_be4.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -13103,7 +13103,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "black-dye",
       "name": "Black Dye",
       "category": "Building & Decoration",
-      "icon": "/items/black_dye_je2_be2.png",
+      "icon": "/items/black_dye_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -13345,7 +13345,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "gray-dye",
       "name": "Gray Dye",
       "category": "Building & Decoration",
-      "icon": "/items/gray_dye_je3_be3.png",
+      "icon": "/items/gray_dye_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -13529,7 +13529,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "clay-ball",
       "name": "Clay Ball",
       "category": "Materials & Resources",
-      "icon": "/items/clay_ball_je2_be2.png",
+      "icon": "/items/clay_ball_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Milling, Bulk Washing).",
       "recipes": [
         {
@@ -13731,7 +13731,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "crushed-iron-ore",
       "name": "Crushed Iron Ore",
       "category": "Materials & Resources",
-      "icon": "/items/crushed_iron_ore.png",
+      "icon": "/items/crushed_iron_ore.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -13871,7 +13871,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "iron-nugget",
       "name": "Iron Nugget",
       "category": "Materials & Resources",
-      "icon": "/items/iron_nugget_je1_be1.png",
+      "icon": "/items/iron_nugget_je1_be1.webp",
       "description": "Produced by Create automation machines (Crushing, Bulk Washing).",
       "recipes": [
         {
@@ -14096,7 +14096,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "coal",
       "name": "Coal",
       "category": "Materials & Resources",
-      "icon": "/items/coal_je4_be3.png",
+      "icon": "/items/coal_je4_be3.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -14188,7 +14188,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "gravel",
       "name": "Gravel",
       "category": "Materials & Resources",
-      "icon": "/items/gravel_je5_be4.png",
+      "icon": "/items/gravel_je5_be4.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -14244,7 +14244,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "brown-dye",
       "name": "Brown Dye",
       "category": "Building & Decoration",
-      "icon": "/items/brown_dye_je2_be2.png",
+      "icon": "/items/brown_dye_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -14312,7 +14312,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "blue-dye",
       "name": "Blue Dye",
       "category": "Building & Decoration",
-      "icon": "/items/blue_dye_je2_be2.png",
+      "icon": "/items/blue_dye_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -14426,7 +14426,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "yellow-dye",
       "name": "Yellow Dye",
       "category": "Building & Decoration",
-      "icon": "/items/yellow_dye_je3_be3.png",
+      "icon": "/items/yellow_dye_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -14634,7 +14634,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "cobbled-deepslate",
       "name": "Cobbled Deepslate",
       "category": "Materials & Resources",
-      "icon": "/items/cobbled_deepslate.png",
+      "icon": "/items/cobbled_deepslate.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -14931,7 +14931,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "diamond",
       "name": "Diamond",
       "category": "Materials & Resources",
-      "icon": "/items/diamond_je3_be3.png",
+      "icon": "/items/diamond_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -15064,7 +15064,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "emerald",
       "name": "Emerald",
       "category": "Materials & Resources",
-      "icon": "/items/emerald_je3_be3.png",
+      "icon": "/items/emerald_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -15156,7 +15156,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "lapis-lazuli",
       "name": "Lapis Lazuli",
       "category": "Materials & Resources",
-      "icon": "/items/lapis_lazuli_je2_be2.png",
+      "icon": "/items/lapis_lazuli_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -15248,7 +15248,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "redstone-dust",
       "name": "Redstone Dust",
       "category": "Redstone & Displays",
-      "icon": "/items/redstone_dust_je2_be2.png",
+      "icon": "/items/redstone_dust_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Bulk Washing, Spout Filling).",
       "recipes": [
         {
@@ -15396,7 +15396,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "nether-quartz",
       "name": "Nether Quartz",
       "category": "Materials & Resources",
-      "icon": "/items/nether_quartz_je2_be2.png",
+      "icon": "/items/nether_quartz_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Bulk Washing).",
       "recipes": [
         {
@@ -15548,7 +15548,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "gold-nugget",
       "name": "Gold Nugget",
       "category": "Materials & Resources",
-      "icon": "/items/gold_nugget_je3_be2.png",
+      "icon": "/items/gold_nugget_je3_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Bulk Washing).",
       "recipes": [
         {
@@ -15885,7 +15885,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "flint",
       "name": "Flint",
       "category": "Materials & Resources",
-      "icon": "/items/flint_je3_be3.png",
+      "icon": "/items/flint_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling, Bulk Washing).",
       "recipes": [
         {
@@ -16079,7 +16079,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "copper-nugget",
       "name": "Copper Nugget",
       "category": "Materials & Resources",
-      "icon": "/items/copper_nugget_je1_be1.png",
+      "icon": "/items/copper_nugget_je1_be1.webp",
       "description": "Produced by Create automation machines (Crushing, Bulk Washing).",
       "recipes": [
         {
@@ -16274,7 +16274,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "leather",
       "name": "Leather",
       "category": "Materials & Resources",
-      "icon": "/items/leather_je2_be2.png",
+      "icon": "/items/leather_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -16430,7 +16430,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "string",
       "name": "String",
       "category": "Materials & Resources",
-      "icon": "/items/string_je2_be2.png",
+      "icon": "/items/string_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -16574,7 +16574,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "wheat-seeds",
       "name": "Wheat Seeds",
       "category": "Food & Farming",
-      "icon": "/items/wheat_seeds_je1_be1.png",
+      "icon": "/items/wheat_seeds_je1_be1.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -16878,7 +16878,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "glowstone-dust",
       "name": "Glowstone Dust",
       "category": "Materials & Resources",
-      "icon": "/items/glowstone_dust_je2_be2.png",
+      "icon": "/items/glowstone_dust_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Spout Filling).",
       "recipes": [
         {
@@ -16979,7 +16979,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "gold-ingot",
       "name": "Gold Ingot",
       "category": "Materials & Resources",
-      "icon": "/items/gold_ingot_je4_be2.png",
+      "icon": "/items/gold_ingot_je4_be2.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -17036,7 +17036,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "red-sand",
       "name": "Red Sand",
       "category": "Materials & Resources",
-      "icon": "/items/red_sand_je3_be2.png",
+      "icon": "/items/red_sand_je3_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -17138,7 +17138,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "sand",
       "name": "Sand",
       "category": "Materials & Resources",
-      "icon": "/items/sand_je5_be3.png",
+      "icon": "/items/sand_je5_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -17229,7 +17229,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "lime-dye",
       "name": "Lime Dye",
       "category": "Building & Decoration",
-      "icon": "/items/lime_dye_je3_be3.png",
+      "icon": "/items/lime_dye_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -17599,7 +17599,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "cinder-flour",
       "name": "Cinder Flour",
       "category": "Materials & Resources",
-      "icon": "/items/cinder_flour.png",
+      "icon": "/items/cinder_flour.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -17638,7 +17638,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "netherrack",
       "name": "Netherrack",
       "category": "Materials & Resources",
-      "icon": "/items/netherrack_je4_be2.png",
+      "icon": "/items/netherrack_je4_be2.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -17683,7 +17683,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "nether-wart",
       "name": "Nether Wart",
       "category": "Materials & Resources",
-      "icon": "/items/nether_wart__item__je2_be1.png",
+      "icon": "/items/nether_wart__item__je2_be1.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -17717,7 +17717,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "powdered-obsidian",
       "name": "Powdered Obsidian",
       "category": "Materials & Resources",
-      "icon": "/items/powdered_obsidian_1.png",
+      "icon": "/items/powdered_obsidian_1.webp",
       "description": "Produced by Create automation machines (Crushing).",
       "recipes": [
         {
@@ -17750,7 +17750,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "obsidian",
       "name": "Obsidian",
       "category": "Materials & Resources",
-      "icon": "/items/obsidian_je3_be2.png",
+      "icon": "/items/obsidian_je3_be2.webp",
       "description": "Produced by Create automation machines (Bulk Washing).",
       "recipes": [
         {
@@ -17783,7 +17783,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "orange-dye",
       "name": "Orange Dye",
       "category": "Building & Decoration",
-      "icon": "/items/orange_dye_je3_be3.png",
+      "icon": "/items/orange_dye_je3_be3.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -17921,7 +17921,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "sugar",
       "name": "Sugar",
       "category": "Food & Farming",
-      "icon": "/items/sugar_je2_be2.png",
+      "icon": "/items/sugar_je2_be2.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -18012,7 +18012,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "wheat-flour",
       "name": "Wheat Flour",
       "category": "Food & Farming",
-      "icon": "/items/wheat_flour.png",
+      "icon": "/items/wheat_flour.webp",
       "description": "Produced by Create automation machines (Crushing, Milling).",
       "recipes": [
         {
@@ -18092,7 +18092,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "iron-sheet",
       "name": "Iron Sheet",
       "category": "Materials & Resources",
-      "icon": "/items/iron_sheet.png",
+      "icon": "/items/iron_sheet.webp",
       "description": "Produced by Create automation machines (Pressing).",
       "recipes": [
         {
@@ -18125,7 +18125,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "golden-sheet",
       "name": "Golden Sheet",
       "category": "Materials & Resources",
-      "icon": "/items/golden_sheet.png",
+      "icon": "/items/golden_sheet.webp",
       "description": "Produced by Create automation machines (Pressing).",
       "recipes": [
         {
@@ -18158,7 +18158,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "copper-sheet",
       "name": "Copper Sheet",
       "category": "Materials & Resources",
-      "icon": "/items/copper_sheet.png",
+      "icon": "/items/copper_sheet.webp",
       "description": "Produced by Create automation machines (Pressing).",
       "recipes": [
         {
@@ -18191,7 +18191,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "brass-sheet",
       "name": "Brass Sheet",
       "category": "Materials & Resources",
-      "icon": "/items/brass_sheet.png",
+      "icon": "/items/brass_sheet.webp",
       "description": "Produced by Create automation machines (Pressing).",
       "recipes": [
         {
@@ -18224,7 +18224,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "paper",
       "name": "Paper",
       "category": "Materials & Resources",
-      "icon": "/items/paper_je2_be2.png",
+      "icon": "/items/paper_je2_be2.webp",
       "description": "Produced by Create automation machines (Pressing).",
       "recipes": [
         {
@@ -18257,7 +18257,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "grass-path",
       "name": "Grass Path",
       "category": "Materials & Resources",
-      "icon": "/items/dirt_path_je4_be3.png",
+      "icon": "/items/dirt_path_je4_be3.webp",
       "description": "Produced by Create automation machines (Pressing).",
       "recipes": [
         {
@@ -18290,7 +18290,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "white-wool",
       "name": "White Wool",
       "category": "Building & Decoration",
-      "icon": "/items/white_wool_je2_be2.png",
+      "icon": "/items/white_wool_je2_be2.webp",
       "description": "Produced by Create automation machines (Packing, Bulk Washing).",
       "recipes": [
         {
@@ -18346,7 +18346,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "slime-block",
       "name": "Slime Block",
       "category": "Materials & Resources",
-      "icon": "/items/slime_block_je2_be3.png",
+      "icon": "/items/slime_block_je2_be3.webp",
       "description": "Produced by Create automation machines (Packing).",
       "recipes": [
         {
@@ -18379,7 +18379,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "honey-block",
       "name": "Honey Block",
       "category": "Fluids",
-      "icon": "/items/honey_block_je1_be2.png",
+      "icon": "/items/honey_block_je1_be2.webp",
       "description": "Produced by Create automation machines (Compacting).",
       "recipes": [
         {
@@ -18412,7 +18412,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "blaze-cake-base",
       "name": "Blaze Cake Base",
       "category": "Food & Farming",
-      "icon": "/items/blaze_cake_base.png",
+      "icon": "/items/blaze_cake_base.webp",
       "description": "Produced by Create automation machines (Compacting).",
       "recipes": [
         {
@@ -18455,7 +18455,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "bar-of-chocolate",
       "name": "Bar of Chocolate",
       "category": "Food & Farming",
-      "icon": "/items/bar_of_chocolate.png",
+      "icon": "/items/bar_of_chocolate.webp",
       "description": "Produced by Create automation machines (Compacting).",
       "recipes": [
         {
@@ -18488,7 +18488,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "ice",
       "name": "Ice",
       "category": "Materials & Resources",
-      "icon": "/items/ice_je4_be6.png",
+      "icon": "/items/ice_je4_be6.webp",
       "description": "Produced by Create automation machines (Compacting).",
       "recipes": [
         {
@@ -18521,7 +18521,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "netherite-ingot",
       "name": "Netherite Ingot",
       "category": "Materials & Resources",
-      "icon": "/items/netherite_ingot_je1_be2.png",
+      "icon": "/items/netherite_ingot_je1_be2.webp",
       "description": "Produced by Create automation machines (Mixing).",
       "recipes": [
         {
@@ -18559,7 +18559,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "andesite-alloy",
       "name": "Andesite Alloy",
       "category": "Materials & Resources",
-      "icon": "/items/andesite_alloy.png",
+      "icon": "/items/andesite_alloy.webp",
       "description": "Produced by Create automation machines (Mixing).",
       "recipes": [
         {
@@ -18681,7 +18681,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "brass-ingot",
       "name": "Brass Ingot",
       "category": "Materials & Resources",
-      "icon": "/items/brass_ingot.png",
+      "icon": "/items/brass_ingot.webp",
       "description": "Produced by Create automation machines (Mixing (Heated)).",
       "recipes": [
         {
@@ -18719,7 +18719,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "500mb-of-builder-s-tea",
       "name": "500mB of Builder's Tea",
       "category": "Fluids",
-      "icon": "/items/builder_s_tea.png",
+      "icon": "/items/builder_s_tea.webp",
       "description": "Produced by Create automation machines (Mixing (Heated)).",
       "recipes": [
         {
@@ -18762,7 +18762,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "250mb-of-chocolate",
       "name": "250mB of Chocolate",
       "category": "Fluids",
-      "icon": "/items/cocoa_beans_je4_be3.png",
+      "icon": "/items/cocoa_beans_je4_be3.webp",
       "description": "Produced by Create automation machines (Mixing (Heated)).",
       "recipes": [
         {
@@ -18828,7 +18828,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "1000mb-of-honey",
       "name": "1000mB of Honey",
       "category": "Fluids",
-      "icon": "/items/honey.png",
+      "icon": "/items/honey.webp",
       "description": "Produced by Create automation machines (Mixing (Heated)).",
       "recipes": [
         {
@@ -18860,7 +18860,7 @@ export const CREATE_DATA: GameDataset = {
     {
       "id": "lava", "name": "Lava",
       "category": "Fluids",
-      "icon": "/items/lava_je19.gif",
+      "icon": "/items/lava_je19.webp",
       "description": "Produced by Create automation machines (Mixing (Super-Heated)).",
       "recipes": [
         {
@@ -18892,7 +18892,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "any-stripped-wood",
       "name": "Any Stripped Wood",
       "category": "Materials & Resources",
-      "icon": "/items/stripped_oak_wood__ud__je1_be1.png",
+      "icon": "/items/stripped_oak_wood__ud__je1_be1.webp",
       "description": "Produced by Create automation machines (Sawing).",
       "recipes": [
         {
@@ -18925,7 +18925,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "any-planks",
       "name": "Any Planks",
       "category": "Building & Decoration",
-      "icon": "/items/oak_planks_2.png",
+      "icon": "/items/oak_planks_2.webp",
       "description": "Produced by Create automation machines (Sawing).",
       "recipes": [
         {
@@ -18958,7 +18958,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "any-concrete",
       "name": "Any Concrete",
       "category": "Materials & Resources",
-      "icon": "/items/white_concrete.png",
+      "icon": "/items/white_concrete.webp",
       "description": "Produced by Create automation machines (Bulk Washing).",
       "recipes": [
         {
@@ -18991,7 +18991,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "gunpowder",
       "name": "Gunpowder",
       "category": "Materials & Resources",
-      "icon": "/items/gunpowder_je2_be2.png",
+      "icon": "/items/gunpowder_je2_be2.webp",
       "description": "Produced by Create automation machines (Bulk Washing, Spout Filling).",
       "recipes": [
         {
@@ -19057,7 +19057,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "glass",
       "name": "Glass",
       "category": "Building & Decoration",
-      "icon": "/items/glass_je4.png",
+      "icon": "/items/glass_je4.webp",
       "description": "Produced by Create automation machines (Bulk Washing).",
       "recipes": [
         {
@@ -19090,7 +19090,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "glass-pane",
       "name": "Glass Pane",
       "category": "Building & Decoration",
-      "icon": "/items/glass_pane__ew__je12.png",
+      "icon": "/items/glass_pane__ew__je12.webp",
       "description": "Produced by Create automation machines (Bulk Washing).",
       "recipes": [
         {
@@ -19123,7 +19123,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "packed-ice",
       "name": "Packed Ice",
       "category": "Materials & Resources",
-      "icon": "/items/packed_ice_je2_be3.png",
+      "icon": "/items/packed_ice_je2_be3.webp",
       "description": "Produced by Create automation machines (Bulk Washing).",
       "recipes": [
         {
@@ -19156,7 +19156,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "dead-bush",
       "name": "Dead Bush",
       "category": "Materials & Resources",
-      "icon": "/items/dead_bush_je6_be4.png",
+      "icon": "/items/dead_bush_je6_be4.webp",
       "description": "Produced by Create automation machines (Bulk Washing).",
       "recipes": [
         {
@@ -19196,7 +19196,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "dough",
       "name": "Dough",
       "category": "Food & Farming",
-      "icon": "/items/dough.png",
+      "icon": "/items/dough.webp",
       "description": "Produced by Create automation machines (Bulk Washing).",
       "recipes": [
         {
@@ -19229,7 +19229,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "prismarine-shard",
       "name": "Prismarine Shard",
       "category": "Materials & Resources",
-      "icon": "/items/prismarine_shard_je2_be2.png",
+      "icon": "/items/prismarine_shard_je2_be2.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19269,7 +19269,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "prismarine-crystals",
       "name": "Prismarine Crystals",
       "category": "Materials & Resources",
-      "icon": "/items/prismarine_crystals_je2_be2.png",
+      "icon": "/items/prismarine_crystals_je2_be2.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19309,7 +19309,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "crimson-fungus",
       "name": "Crimson Fungus",
       "category": "Materials & Resources",
-      "icon": "/items/crimson_fungus_je1_be1.png",
+      "icon": "/items/crimson_fungus_je1_be1.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19342,7 +19342,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "warped-fungus",
       "name": "Warped Fungus",
       "category": "Materials & Resources",
-      "icon": "/items/warped_fungus_je1_be1.png",
+      "icon": "/items/warped_fungus_je1_be1.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19375,7 +19375,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "poisonous-potato",
       "name": "Poisonous Potato",
       "category": "Food & Farming",
-      "icon": "/items/poisonous_potato_je3_be2.png",
+      "icon": "/items/poisonous_potato_je3_be2.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19408,7 +19408,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "nether-brick",
       "name": "Nether Brick",
       "category": "Building & Decoration",
-      "icon": "/items/nether_brick_je2_be2.png",
+      "icon": "/items/nether_brick_je2_be2.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19441,7 +19441,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "soul-campfire",
       "name": "Soul Campfire",
       "category": "Building & Decoration",
-      "icon": "/items/soul_campfire_je1_be1.gif",
+      "icon": "/items/soul_campfire_je1_be1.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19474,7 +19474,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "soul-soil",
       "name": "Soul Soil",
       "category": "Materials & Resources",
-      "icon": "/items/soul_soil_je1_be1.png",
+      "icon": "/items/soul_soil_je1_be1.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19507,7 +19507,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "soul-lantern",
       "name": "Soul Lantern",
       "category": "Building & Decoration",
-      "icon": "/items/soul_lantern_je2_be1.gif",
+      "icon": "/items/soul_lantern_je2_be1.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19540,7 +19540,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "soul-sand",
       "name": "Soul Sand",
       "category": "Materials & Resources",
-      "icon": "/items/soul_sand_je2_be2.png",
+      "icon": "/items/soul_sand_je2_be2.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19573,7 +19573,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "glow-berries",
       "name": "Glow Berries",
       "category": "Food & Farming",
-      "icon": "/items/glow_berries_je1_be1.png",
+      "icon": "/items/glow_berries_je1_be1.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19606,7 +19606,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "blackstone",
       "name": "Blackstone",
       "category": "Materials & Resources",
-      "icon": "/items/blackstone_je3_be2.png",
+      "icon": "/items/blackstone_je3_be2.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19639,7 +19639,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "glow-ink-sac",
       "name": "Glow Ink Sac",
       "category": "Materials & Resources",
-      "icon": "/items/glow_ink_sac_je1_be1.png",
+      "icon": "/items/glow_ink_sac_je1_be1.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19672,7 +19672,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "soul-torch",
       "name": "Soul Torch",
       "category": "Building & Decoration",
-      "icon": "/items/soul_torch.gif",
+      "icon": "/items/soul_torch.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19705,7 +19705,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "infested-stone-infested-stone-bricks-infested-mossy-stone-bricks-infested-cracked-stone-bricks-infested-chiseled-stone-bricks-infested-deepslate",
       "name": "Infested Stone;Infested Stone Bricks;Infested Mossy Stone Bricks;Infested Cracked Stone Bricks;Infested Chiseled Stone Bricks;Infested Deepslate",
       "category": "Building & Decoration",
-      "icon": "/items/stone_je5_be3.png",
+      "icon": "/items/stone_je5_be3.webp",
       "description": "Produced by Create automation machines (Bulk Haunting).",
       "recipes": [
         {
@@ -19738,7 +19738,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "grass-block",
       "name": "Grass Block",
       "category": "Materials & Resources",
-      "icon": "/items/grass_block_je7_be6.png",
+      "icon": "/items/grass_block_je7_be6.webp",
       "description": "Produced by Create automation machines (Spout Filling).",
       "recipes": [
         {
@@ -19775,7 +19775,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "blaze-cake",
       "name": "Blaze Cake",
       "category": "Food & Farming",
-      "icon": "/items/blaze_cake.png",
+      "icon": "/items/blaze_cake.webp",
       "description": "Produced by Create automation machines (Spout Filling).",
       "recipes": [
         {
@@ -19811,7 +19811,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "sweet-roll",
       "name": "Sweet Roll",
       "category": "Food & Farming",
-      "icon": "/items/sweet_roll.png",
+      "icon": "/items/sweet_roll.webp",
       "description": "Produced by Create automation machines (Spout Filling).",
       "recipes": [
         {
@@ -19848,7 +19848,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "chocolate-glazed-berries",
       "name": "Chocolate Glazed Berries",
       "category": "Food & Farming",
-      "icon": "/items/chocolate_glazed_berries.png",
+      "icon": "/items/chocolate_glazed_berries.webp",
       "description": "Produced by Create automation machines (Spout Filling).",
       "recipes": [
         {
@@ -19885,7 +19885,7 @@ export const CREATE_DATA: GameDataset = {
       "id": "honeyed-apple",
       "name": "Honeyed Apple",
       "category": "Food & Farming",
-      "icon": "/items/honeyed_apple.png",
+      "icon": "/items/honeyed_apple.webp",
       "description": "Produced by Create automation machines (Spout Filling).",
       "recipes": [
         {

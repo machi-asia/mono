@@ -464,7 +464,7 @@ export function PresentationTestingView() {
           </div>
 
           <PresentationPopOutCard
-            imageSrc="/images/popout-camera-sample.png"
+            imageSrc="/images/popout-camera-sample.webp"
             imageAlt="Triple Cameras to capture more details"
             badge="Optical Architecture"
             title="Triple Cameras to Capture More Details"

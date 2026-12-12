@@ -146,6 +146,7 @@ export function RecipeGraphView({
                         referrerPolicy="no-referrer"
                         crossOrigin="anonymous"
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : icon ? (
                       <span className="text-xs leading-none">{icon}</span>
@@ -158,6 +159,7 @@ export function RecipeGraphView({
                         referrerPolicy="no-referrer"
                         crossOrigin="anonymous"
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : null}
                   </div>
@@ -195,6 +197,7 @@ export function RecipeGraphView({
                       referrerPolicy="no-referrer"
                       crossOrigin="anonymous"
                       loading="lazy"
+                      decoding="async"
                     />
                   ) : icon ? (
                     <span className="text-xs leading-none">{icon}</span>

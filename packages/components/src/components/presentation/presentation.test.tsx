@@ -164,7 +164,7 @@ describe("Framer Motion Presentation Suite", () => {
     render(
       <PresentationPopOutCard
         data-testid="popout"
-        imageSrc="/images/popout-camera-sample.png"
+        imageSrc="/images/popout-camera-sample.webp"
         imageAlt="Triple Camera System"
         badge="Camera Innovation"
         title="Triple Camera Array"
@@ -183,7 +183,7 @@ describe("Framer Motion Presentation Suite", () => {
 
     const img = screen.getByAltText("Triple Camera System");
     expect(img).toBeInTheDocument();
-    expect(img).toHaveAttribute("src", "/images/popout-camera-sample.png");
+    expect(img).toHaveAttribute("src", "/images/popout-camera-sample.webp");
     expect(img).toHaveStyle({ objectPosition: "center bottom" });
 
     const portalStage = card.querySelector(".mono-pres-popout-portal-stage");

@@ -22,7 +22,7 @@ SAMS+ (Smart Attendance Monitoring System) replaces manual roll calls with a con
 |---|---|---|
 | **Yolov11n** | Student Detection | 98.4% Accuracy |
 | **Facial Recognition** | Attendance Plotting | Real-time |`,
-        videoUrl: "/videos/WebDev.mp4",
+        videoUrl: "/videos/WebDev.webm",
         tags: ["Yolov11n", "Facial Recognition", "Web Development"],
         link: "https://github.com/kamachi-dev",
     },
@@ -46,7 +46,7 @@ Built as rapid, playable vertical slices exploring responsive character controll
 |---|---|---|
 | **Game Engine** | Unity Engine | PC & Mobile |
 | **Scripting** | C# | Multi-platform |`,
-        videoUrl: "/videos/GameDev.mp4",
+        videoUrl: "/videos/GameDev.webm",
         tags: ["Unity", "C#", "Game Dev"],
         link: "https://github.com/kamachi-dev",
     },
@@ -70,7 +70,7 @@ TerraPrice models spatial and temporal commodity price dynamics across Philippin
 |---|---|---|
 | **Web App** | Next.js / TypeScript | Interactive Map & Forecaster |
 | **GPU Engine** | WebGL2 Fragment Shader | Per-Pixel Spatial Heatmap |`,
-        videoUrl: "/videos/TerraPrice.mp4",
+        videoUrl: "/videos/TerraPrice.webm",
         tags: ["Next.js", "TypeScript", "WebGL2", "Machine Learning"],
         link: "https://terraprice.machi.asia",
     },
@@ -94,7 +94,7 @@ ItemList unifies complex multi-tier crafting calculators under a shared TypeScri
 |---|---|---|
 | **Graph Engine** | React Flow / TypeScript | Recipe Dependency Trees |
 | **Platform** | Next.js Monorepo | Multi-Game Calculators |`,
-        videoUrl: "/videos/ItemList.mp4",
+        videoUrl: "/videos/ItemList.webm",
         tags: ["Next.js", "TypeScript", "React Flow", "Graph Solver"],
         link: "https://itemlist.online",
     },
@@ -118,7 +118,7 @@ Smarter Home connects a responsive Next.js and Capacitor mobile frontend to Supa
 |---|---|---|
 | **Control Hub** | Next.js / Capacitor | Web & Android Dashboard |
 | **Hardware & AI** | MQTT / Gemini AI | GPIO Actuators & Voice Control |`,
-        videoUrl: "/videos/SmarterHome.mp4",
+        videoUrl: "/videos/SmarterHome.webm",
         tags: ["Next.js", "Capacitor", "IoT / MQTT", "Gemini AI"],
         link: "https://github.com/kamachi-dev/smarter-home",
     },
@@ -128,7 +128,7 @@ Smarter Home connects a responsive Next.js and Capacitor mobile frontend to Supa
         description: `Collaborative Minecraft modpack manager that eliminates version drift across multiplayer servers and friend groups.
 
 Create an organization pinned to a specific Minecraft release and modloader, browse Modrinth v2 directly from the pack workspace, match local .jar files from your mods folder, audit required runtime dependencies, and track every update in a git-style changelog timeline.`,
-        videoUrl: "/videos/MMM.mp4",
+        videoUrl: "/videos/MMM.webm",
         tags: ["Next.js", "Supabase", "Modrinth API", "Minecraft"],
         link: "https://mmm.machi.asia",
     },
@@ -138,7 +138,7 @@ Create an organization pinned to a specific Minecraft release and modloader, bro
         description: `Graph-linked markdown workspace built for structured technical documentation and fast networked thought.
 
 Organize nested markdown folders across multi-tab split panes, follow clickable [[wikilinks]] between specs, draft structured outlines with AI assistance, and explore clusters in a force-directed SVG knowledge graph.`,
-        videoUrl: "/videos/Notes.mp4",
+        videoUrl: "/videos/Notes.webm",
         tags: ["Next.js", "Supabase", "Knowledge Graph", "Gemini AI"],
         link: "https://notes.machi.asia",
     },
@@ -148,7 +148,7 @@ Organize nested markdown folders across multi-tab split panes, follow clickable 
         description: `Peer-to-peer IOU ledger and group expense settlement tracker designed to keep shared tabs effortless.
 
 Log receivables and payables with receipt memos and due dates, collapse overlapping group expenses into net per-contact balances, settle full friend tabs in one click, and generate shareable ledger statements.`,
-        videoUrl: "/videos/UOweMe.mp4",
+        videoUrl: "/videos/UOweMe.webm",
         tags: ["Next.js", "Supabase", "Social Ledger", "TypeScript"],
         link: "https://uoweme.machi.asia",
     },
@@ -158,7 +158,7 @@ Log receivables and payables with receipt memos and due dates, collapse overlapp
         description: `Personal AI companion built with streaming reasoning traces, persistent long-term memory, and expressive Voice Mode across web and Android.
 
 Combines Supabase-backed conversation history and memory tools with built-in slash commands for live web search, architecture documentation lookup, usage quota tracking, and hands-free spoken conversations.`,
-        videoUrl: "/videos/Rose.mp4",
+        videoUrl: "/videos/Rose.webm",
         tags: ["Next.js", "Capacitor", "AI Agent", "Voice AI"],
         link: "https://rose.machi.asia",
     },
@@ -182,7 +182,7 @@ A curated body of hard-surface props, stylized assets, and sculpted studies craf
 |---|---|---|
 | **3D Modeling** | Blender | FBX / OBJ |
 | **Texturing** | UV unwrapping & procedural shaders | PBR Textures |`,
-        videoUrl: "/videos/Blender.mp4",
+        videoUrl: "/videos/Blender.webm",
         tags: ["Blender", "3D Modeling", "Texturing"],
         link: "https://github.com/kamachi-dev",
     },
@@ -206,7 +206,7 @@ Original character studies, anatomical sketches, and illustrated visual assets p
 |---|---|---|
 | **Concept Art** | Character & Anatomy Studies | Layered Digital Illustrations |
 | **UI & Game Assets** | Custom Sprites & Silhouettes | Transparent High-Res PNGs |`,
-        videoUrl: "/videos/Drawings.mp4",
+        videoUrl: "/videos/Drawings.webm",
         tags: ["Art", "Media"],
         link: "https://github.com/kamachi-dev",
     },

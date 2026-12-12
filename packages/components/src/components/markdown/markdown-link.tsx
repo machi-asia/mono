@@ -122,6 +122,8 @@ export function MarkdownLink({ href, isExternal, children }: MarkdownLinkProps) 
             className="m-md-link-favicon"
             width={13}
             height={13}
+            loading="lazy"
+            decoding="async"
             aria-hidden="true"
             onError={(e) => {
               (e.currentTarget as HTMLElement).style.display = "none";
@@ -142,6 +144,8 @@ export function MarkdownLink({ href, isExternal, children }: MarkdownLinkProps) 
               src={`https://wsrv.nl/?url=${encodeURIComponent(preview.image)}`}
               alt=""
               className="m-md-link-preview-img"
+              loading="lazy"
+              decoding="async"
               crossOrigin="anonymous"
               referrerPolicy="no-referrer"
               onError={(e) => {

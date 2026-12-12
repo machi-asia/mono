@@ -21,10 +21,12 @@
     "global-env": "node scripts/global-env.js",
     "deploy": "node scripts/deploy.js",
     "deploy:ota": "node scripts/deploy-ota.js",
-    "clean": "turbo clean"
+    "clean": "turbo clean",
+    "optimize:media": "node scripts/optimize-media.mjs"
   },
   "devDependencies": {
     "playwright": "^1.65.0",
+    "sharp": "^0.35.4",
     "turbo": "^2.10.12"
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { User, Trash2, Pencil, Quote } from "lucide-react";
 import StarRating from "./StarRating";
 import Card from "./Card";
@@ -56,6 +57,8 @@ export default function ReviewCard({
         .filter(Boolean)
         .join(" ");
 
+    const avatarSize = variant === "compact" ? 32 : 40;
+
     return (
         <Card
             padding={variant === "compact" ? "sm" : "md"}
@@ -66,12 +69,16 @@ export default function ReviewCard({
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
                         {review.user_avatar ? (
-                            <img
+                            <Image
                                 src={review.user_avatar}
                                 alt={review.user_name}
+                                width={avatarSize}
+                                height={avatarSize}
+                                unoptimized
+                                loading="lazy"
                                 style={{
-                                    width: variant === "compact" ? 32 : 40,
-                                    height: variant === "compact" ? 32 : 40,
+                                    width: avatarSize,
+                                    height: avatarSize,
                                     borderRadius: "50%",
                                     objectFit: "cover",
                                     border: "1px solid var(--card-border)",

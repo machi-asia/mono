@@ -24,7 +24,7 @@ export const MAIN_SHOWREEL: ShowreelVideoAsset = {
   title: "Showreel 2026 — Systems & Motion",
   category: "MASTER REEL",
   duration: "01:24",
-  videoUrl: "/videos/WebDev.mp4",
+  videoUrl: "/videos/WebDev.webm",
   posterUrl: "/images/preview.webp",
   description:
     "Compiled archive of interactive web architectures, real-time shaders, kinetic typography systems, and procedural 3D tooling.",
@@ -39,7 +39,7 @@ export const SHOWREEL_BENTO_VIDEOS: ShowreelVideoAsset[] = [
     title: "Web Systems & Interface Choreography",
     category: "FULL-STACK MOTION",
     duration: "00:38",
-    videoUrl: "/videos/WebDev.mp4",
+    videoUrl: "/videos/WebDev.webm",
     posterUrl: "/images/preview.webp",
     description:
       "Production Next.js platforms engineered with spring-physics micro-interactions, GPU-composited layout transitions, and deterministic state architecture.",
@@ -52,7 +52,7 @@ export const SHOWREEL_BENTO_VIDEOS: ShowreelVideoAsset[] = [
     title: "Real-Time Gameplay & Shader Physics",
     category: "INTERACTIVE ENGINE",
     duration: "00:46",
-    videoUrl: "/videos/GameDev.mp4",
+    videoUrl: "/videos/GameDev.webm",
     posterUrl: "/images/standard-hero.webp",
     description:
       "Custom C# collision solvers, procedural kinematics, and HLSL shader graphs built for responsive multi-platform gameplay loops.",
@@ -65,7 +65,7 @@ export const SHOWREEL_BENTO_VIDEOS: ShowreelVideoAsset[] = [
     title: "Hard-Surface Lookdev & Topology",
     category: "3D PIPELINE",
     duration: "00:52",
-    videoUrl: "/videos/Blender.mp4",
+    videoUrl: "/videos/Blender.webm",
     posterUrl: "/images/tilt-hero.webp",
     description:
       "Subdivision hard-surface assets, procedural PBR shading networks, and non-destructive Boolean study models baked for real-time viewports.",
@@ -78,7 +78,7 @@ export const SHOWREEL_BENTO_VIDEOS: ShowreelVideoAsset[] = [
     title: "Monochrome Silhouette & Form Studies",
     category: "VISUAL DIRECTION",
     duration: "00:29",
-    videoUrl: "/videos/Drawings.mp4",
+    videoUrl: "/videos/Drawings.webm",
     posterUrl: "/images/standard-cut-hero.webp",
     description:
       "Lineweight composition studies, architectural framing sketches, and keyframe blocking translated into digital interface motifs.",

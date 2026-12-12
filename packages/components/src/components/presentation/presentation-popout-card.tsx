@@ -131,6 +131,8 @@ export function PresentationPopOutCard({
                             : imageHeight
                           : undefined,
                     }}
+                    loading="lazy"
+                    decoding="async"
                   />
                 ) : null}
               </motion.div>

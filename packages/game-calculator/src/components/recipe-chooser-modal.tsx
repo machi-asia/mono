@@ -39,7 +39,7 @@ export function RecipeChooserModal({
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-800 p-1 border border-zinc-700/60">
               {item.icon.startsWith("/") || item.icon.startsWith("http") ? (
-                <img src={item.icon} alt={item.name} className="h-8 w-8 object-contain" />
+                <img src={item.icon} alt={item.name} className="h-8 w-8 object-contain" loading="lazy" decoding="async" />
               ) : (
                 <span className="text-xl">{item.icon || "📦"}</span>
               )}
@@ -123,6 +123,7 @@ export function RecipeChooserModal({
                             referrerPolicy="no-referrer"
                             crossOrigin="anonymous"
                             loading="lazy"
+                            decoding="async"
                           />
                         );
                       }

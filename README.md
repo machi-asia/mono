@@ -108,6 +108,15 @@ This runs `test:enforce` (verifying test runners and `.test` files across all wo
 - **Zero Skipped Test Suites**: Packages may never use `echo skip` or bypass testing.
 - **Pre-Flight Deploy & CI Gate**: `npm run deploy` and `.github/workflows/ci.yml` enforce `scripts/verify-tests.js` and all test suites before building or committing.
 
+## Media Optimization (`npm run optimize:media`)
+
+`npm run deploy` runs `node scripts/optimize-media.mjs` (also runnable standalone via `npm run optimize:media` or `node scripts/optimize-media.mjs --dry-run`) before verification and builds:
+
+- Converts `.png`, `.jpg`, `.jpeg`, and `.gif` (including animated GIFs) under `public/` and `apps/*/public/` to `.webp` (lossless for sprites `<= 128px`, max `1920px` longest edge + quality `82` for larger images and oversized animated GIFs, deleting sources after verified output).
+- Re-compresses existing `.webp` files larger than `1 MB` in place when savings exceed `5%`.
+- Converts `.mp4`, `.mov`, `.avi`, and `.mkv` videos to `.webm` (`libvpx-vp9` CRF `32` + `libopus` `96k` audio via `ffmpeg`, deduplicated by SHA-256) and deletes originals after verification.
+- Skips metadata/app icons (`og.png`, `icon.png`, `apple-icon.png`, `favicon.png`, `opengraph-image.png`, `twitter-image.png`) and `models/` directories, and rewrites resolved local references across `apps/`, `packages/`, and `docs/`.
+
 ## Environment Verification
 
 ```bash

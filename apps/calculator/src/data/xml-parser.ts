@@ -124,7 +124,7 @@ export function parseGameDatasetXml(xml: string): GameDataset {
     const lastUpdated = getAttr(itemAttrs, "lastUpdated") || undefined;
 
     const iconTag = getTag(itemInner, "icon");
-    const photoFilename = `${itemName.replaceAll(" ", "_")}.png`;
+    const photoFilename = `${itemName.replaceAll(" ", "_")}.webp`;
     const icon = iconTag || (isLrl ? `/lrl/items/${photoFilename}` : "");
     const description = isLrl
       ? `${itemName} (${category}) in Little Rocket Lab.`

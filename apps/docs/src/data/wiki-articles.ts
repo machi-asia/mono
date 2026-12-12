@@ -3,7 +3,7 @@ import { MIGRATED_MACHI_ARTICLES } from "./migrated-machi-articles";
 
 const WIKI_REPORTING_STANDARD: WikiArticle = {
   slug: "standard-wiki-reporting",
-    image: "/rose/researching.png",
+    image: "/rose/researching.webp",
   title: "Standard: Mandatory Wiki Reporting",
   description: "Every significant change must be documented in the /docs wiki before it ships.",
   category: "Standards & Guidelines",
@@ -122,7 +122,7 @@ All API microservice routes (\`apps/api\`) check daily and monthly limits via \`
   },
   {
     slug: "personal-media-library-integration",
-    image: "/images/popout-camera-sample.png",
+    image: "/images/popout-camera-sample.webp",
     title: "Packages & Auth: Personal Media Library & Account Integration",
     description: "Cloud-connected personal media repository integrated into Account Settings with upload, rename, and delete capabilities.",
     category: "Packages & Libraries",
@@ -522,7 +522,7 @@ All tables in the Postgres database must have Row Level Security enabled. Every 
   },
   {
     slug: "package-rose",
-    image: "/rose/happy.png",
+    image: "/rose/happy.webp",
     title: "@mono/rose: AI Agent & Companion Library",
     description: "Multimodal conversational agent engine, vector memory retrieval, emotion tagging, Groq tool processing, and voice transcription.",
     category: "Packages & Libraries",
@@ -828,7 +828,7 @@ Implement a custom, highly performant \`<MarkdownRenderer />\` in \`@mono/compon
   },
   {
     slug: "adr-008-rose-agent-package",
-    image: "/rose/coding.png",
+    image: "/rose/coding.webp",
     title: "ADR-008: Rose AI Agent Package Architecture",
     description: "Separation of AI orchestration, tool execution, emotion analysis, and chat UI into @mono/rose.",
     category: "Architecture Decisions (ADR)",
@@ -909,7 +909,7 @@ All client applications in the Machi Asia ecosystem (\`calculator\`, \`docs\`, \
   },
   {
     slug: "adr-018-unified-admin-portal-and-redis-rose-chats",
-    image: "/rose/bright.png",
+    image: "/rose/bright.webp",
     title: "ADR-018: Unified Multi-Site Admin Portal, Visitor Origin Telemetry & Redis Rose Chats",
     description: "Consolidation of per-site administration into admin.machi.asia, visitor origin tracking in Supabase, and Redis-backed Rose AI conversation persistence.",
     category: "Architecture Decisions (ADR)",

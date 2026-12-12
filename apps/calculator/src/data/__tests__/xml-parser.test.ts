@@ -16,7 +16,7 @@ describe("xml-parser", () => {
     const plank = dataset.items.find((i) => i.name === "Boardwalk Plank");
     expect(plank).toBeDefined();
     expect(plank?.category).toBe("Repairs");
-    expect(plank?.icon).toBe("/lrl/items/Boardwalk_Plank.png");
+    expect(plank?.icon).toBe("/lrl/items/Boardwalk_Plank.webp");
     expect(plank?.recipe?.buildingRequired).toBe("Assembler (level 2)");
     expect(plank?.recipe?.processingTimeSeconds).toBe(6);
     expect(plank?.lastUpdated).toBe("2026-09-15");

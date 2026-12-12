@@ -61,6 +61,7 @@ export default function FeaturedWorksSection({
                 muted
                 loop
                 playsInline
+                preload="metadata"
               />
             </div>
             <div className="featured-content">
@@ -107,6 +108,7 @@ export default function FeaturedWorksSection({
               autoPlay
               loop
               playsInline
+              preload="metadata"
             />
           )}
         </div>

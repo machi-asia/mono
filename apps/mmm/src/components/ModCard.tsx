@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Download, ExternalLink, Package, Trash2 } from "lucide-react";
 import { Tooltip } from "@mono/components";
 import type { MmmMod } from "@/data/mmm-catalog";
@@ -18,7 +19,15 @@ export function ModCard({ mod, viewMode, onRemove }: ModCardProps) {
       <article className="mmm-mod-card-list" data-testid={`mod-card-${mod.modrinth_slug || mod.id}`}>
         <div className="mmm-mod-list-left">
           {mod.icon_url ? (
-            <img src={mod.icon_url} alt={mod.name} className="mmm-mod-icon-sm" />
+            <Image
+              src={mod.icon_url}
+              alt={mod.name}
+              width={36}
+              height={36}
+              unoptimized
+              loading="lazy"
+              className="mmm-mod-icon-sm"
+            />
           ) : (
             <div className="mmm-mod-icon-placeholder-sm">
               <Package size={20} />
@@ -80,7 +89,15 @@ export function ModCard({ mod, viewMode, onRemove }: ModCardProps) {
     <article className="mmm-mod-card" data-testid={`mod-card-${mod.modrinth_slug || mod.id}`}>
       <div className="mmm-mod-header">
         {mod.icon_url ? (
-          <img src={mod.icon_url} alt={mod.name} className="mmm-mod-icon" />
+          <Image
+            src={mod.icon_url}
+            alt={mod.name}
+            width={44}
+            height={44}
+            unoptimized
+            loading="lazy"
+            className="mmm-mod-icon"
+          />
         ) : (
           <div className="mmm-mod-icon-placeholder">
             <Package size={22} />

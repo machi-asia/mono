@@ -90,7 +90,7 @@ export function RoseVoiceOverlay({
 
   if (!isOpen) return null;
 
-  const avatarSrc = ROSE_EMOTIONS[currentEmotion] || "/rose/happy.png";
+  const avatarSrc = ROSE_EMOTIONS[currentEmotion] || "/rose/happy.webp";
 
   const statusTitle = isSpeaking
     ? "Rose is talking to you…"
@@ -190,8 +190,9 @@ export function RoseVoiceOverlay({
             className="m-rose-voice-hero-img"
             style={!isSpeaking && loudness > 0.02 ? { transform: `scale(${1 + loudness * 0.08})` } : undefined}
             onError={(e) => {
-              (e.target as HTMLImageElement).src = "/rose/happy.png";
+              (e.target as HTMLImageElement).src = "/rose/happy.webp";
             }}
+            decoding="async"
           />
 
           {/* Live Audio Waves under or around avatar */}

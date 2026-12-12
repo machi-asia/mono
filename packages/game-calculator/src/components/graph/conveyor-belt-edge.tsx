@@ -54,6 +54,7 @@ function ConveyorBeltEdgeComponent({
               referrerPolicy="no-referrer"
               crossOrigin="anonymous"
               loading="lazy"
+              decoding="async"
             />
           ) : (
             <span className="text-xs">⚙️</span>
