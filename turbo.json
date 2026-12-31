@@ -20,7 +20,10 @@
     "GROQ_API_KEY",
     "LANGFUSE_SECRET_KEY",
     "AI_GATEWAY_API_KEY",
-    "AI_GATEWAY_MODEL"
+    "AI_GATEWAY_MODEL",
+    "LANGFUSE_PUBLIC_KEY",
+    "GEMINI_MODEL",
+    "GROQ_MODEL"
   ],
   "tasks": {
     "build": {
