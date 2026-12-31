@@ -119,6 +119,17 @@ describe("database media module", () => {
       amount: 1024,
     });
     expect(upload).toHaveBeenCalledTimes(1);
+    const [, uploadBody, uploadOpts] = upload.mock.calls[0] as [
+      string,
+      unknown,
+      { upsert?: boolean; contentType?: string },
+    ];
+    expect(uploadBody).toBeInstanceOf(Uint8Array);
+    expect((uploadBody as Uint8Array).byteLength).toBe(1024);
+    expect(uploadOpts).toEqual({
+      upsert: true,
+      contentType: "image/png",
+    });
     expect(insert).toHaveBeenCalledTimes(1);
   });
 

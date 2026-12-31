@@ -34,4 +34,12 @@ describe("Image Compressor", () => {
     const result = await compressImageFile(tinyImage, "guest");
     expect(result).toBe(tinyImage);
   });
+
+  it("bypasses .ico icon files without JPEG re-encoding", async () => {
+    const icoFile = new File([new Uint8Array(64 * 1024)], "favicon.ico", {
+      type: "image/x-icon",
+    });
+    const result = await compressImageFile(icoFile, "guest");
+    expect(result).toBe(icoFile);
+  });
 });

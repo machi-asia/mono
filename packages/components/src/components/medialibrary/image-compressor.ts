@@ -43,9 +43,15 @@ export async function compressImageFile(
     return file;
   }
 
-  // If not an image or SVG/GIF (preserve vector and animations), return original
+  // If not an image or SVG/GIF/ICO (preserve vector, animation, and icon formats), return original
   const mime = file.type.toLowerCase();
-  if (!mime.startsWith("image/") || mime.includes("svg") || mime.includes("gif")) {
+  if (
+    !mime.startsWith("image/") ||
+    mime.includes("svg") ||
+    mime.includes("gif") ||
+    mime.includes("icon") ||
+    file.name.toLowerCase().endsWith(".ico")
+  ) {
     return file;
   }
 

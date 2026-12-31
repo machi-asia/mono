@@ -224,11 +224,19 @@ export async function uploadUserMedia(
 ): Promise<MediaFileRecord> {
   const { file, userId, bucket = "media", role = "member" } = options;
 
+  // Read file bytes eagerly before async quota checks so browser uploads send a
+  // fixed-length binary POST instead of streaming an OS-backed File via FormData.
+  const uploadBody: Uint8Array | File =
+    typeof file.arrayBuffer === "function"
+      ? new Uint8Array(await file.arrayBuffer())
+      : file;
+  const byteSize = uploadBody instanceof Uint8Array ? uploadBody.byteLength : file.size || 0;
+
   // Enforce storage_bytes quota before uploading (API route in browser, DB helper on server)
   await enforceMediaStorageQuota(supabase, {
     userId,
     role,
-    amount: file.size || 0,
+    amount: byteSize,
   });
 
   const sanitizedName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
@@ -237,9 +245,9 @@ export async function uploadUserMedia(
 
   const { error: uploadError } = await supabase.storage
     .from(bucket)
-    .upload(storagePath, file, {
+    .upload(storagePath, uploadBody, {
       upsert: true,
-      contentType: file.type || undefined,
+      contentType: file.type || "application/octet-stream",
     });
 
   if (uploadError) {
@@ -256,7 +264,7 @@ export async function uploadUserMedia(
     url: publicUrl,
     type: mediaType,
     mime_type: file.type || "application/octet-stream",
-    size: file.size,
+    size: byteSize,
   };
 
   try {
