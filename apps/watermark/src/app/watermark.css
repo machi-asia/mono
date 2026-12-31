@@ -143,6 +143,67 @@
   text-overflow: ellipsis;
 }
 
+.wm-recent-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.wm-recent-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.wm-recent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.wm-recent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
+}
+
+.wm-recent-chip:hover {
+  background: var(--color-surface-2);
+}
+
+.wm-recent-chip.active {
+  border-color: var(--color-primary);
+  background: var(--color-surface-2);
+}
+
+.wm-recent-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+  background: var(--color-surface-2);
+  flex-shrink: 0;
+}
+
+.wm-recent-name {
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .wm-dropzone {
   border: 2px dashed var(--color-border);
   border-radius: var(--radius-lg);

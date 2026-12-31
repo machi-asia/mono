@@ -1,11 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Download, FolderOpen, Stamp } from "lucide-react";
 import { AuthNavbar, useAuth } from "@mono/auth";
 import { Button, MediaLibrary, Tooltip, type MediaItem } from "@mono/components";
 import { resolveSafeRoleFromUser } from "@mono/database";
-import { loadSavedPreferences, savePreferences } from "@/lib/storage";
+import {
+  loadSavedPreferences,
+  recordRecentWatermark,
+  savePreferences,
+  type SavedWatermarkPrefs,
+} from "@/lib/storage";
 import {
   DEFAULT_WATERMARK_SETTINGS,
   renderWatermarkedBlob,
@@ -23,16 +28,22 @@ import { PresetPicker } from "./PresetPicker";
 import { WatermarkPreview } from "./WatermarkPreview";
 
 let photoSeq = 1;
+const noopSubscribe = () => () => {};
 
 export function WatermarkWorkspace() {
   const { user } = useAuth();
   const userRole = useMemo(() => resolveSafeRoleFromUser(user), [user]);
-  const [watermark, setWatermark] = useState<SelectedWatermark | null>(() => {
-    return loadSavedPreferences().watermark;
-  });
-  const [settings, setSettings] = useState<WatermarkSettings>(() => {
-    return loadSavedPreferences().settings;
-  });
+  const isClient = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  );
+  const [prefs, setPrefs] = useState<SavedWatermarkPrefs>(() =>
+    loadSavedPreferences()
+  );
+  const watermark = isClient ? prefs.watermark : null;
+  const recentWatermarks = isClient ? prefs.recentWatermarks : [];
+  const settings = isClient ? prefs.settings : DEFAULT_WATERMARK_SETTINGS;
   const [photos, setPhotos] = useState<QueuedPhoto[]>([]);
   const [selectedPhotoId, setSelectedPhotoId] = useState<string | null>(null);
   const [wmPickerOpen, setWmPickerOpen] = useState(false);
@@ -43,8 +54,9 @@ export function WatermarkWorkspace() {
   const [exportError, setExportError] = useState<string | null>(null);
 
   useEffect(() => {
-    savePreferences({ watermark, settings });
-  }, [watermark, settings]);
+    if (!isClient) return;
+    savePreferences(prefs);
+  }, [isClient, prefs]);
 
   useEffect(() => {
     return () => {
@@ -70,11 +82,23 @@ export function WatermarkWorkspace() {
     key: K,
     value: WatermarkSettings[K]
   ) => {
-    setSettings((prev) => ({ ...prev, [key]: value }));
+    setPrefs((prev) => ({
+      ...prev,
+      settings: { ...prev.settings, [key]: value },
+    }));
   };
 
-  const handleSelectWatermark = useCallback((item: MediaItem) => {
-    setWatermark({ id: item.id, name: item.name, url: item.url });
+  const handleSelectWatermark = useCallback((item: Pick<MediaItem, "id" | "name" | "url">) => {
+    const nextWatermark: SelectedWatermark = {
+      id: item.id,
+      name: item.name,
+      url: item.url,
+    };
+    setPrefs((prev) => ({
+      ...prev,
+      watermark: nextWatermark,
+      recentWatermarks: recordRecentWatermark(prev.recentWatermarks, nextWatermark),
+    }));
     setWmPickerOpen(false);
     setExportError(null);
   }, []);
@@ -283,6 +307,34 @@ export function WatermarkWorkspace() {
                   <FolderOpen size={16} /> Choose from Media Library
                 </Button>
               )}
+
+              {recentWatermarks.length > 0 ? (
+                <div className="wm-recent-wrap" aria-label="Recently used watermarks">
+                  <div className="wm-recent-label">Recently Used</div>
+                  <div className="wm-recent-list">
+                    {recentWatermarks.map((item) => {
+                      const isActive = watermark?.url === item.url;
+                      return (
+                        <button
+                          key={`${item.id}-${item.url}`}
+                          type="button"
+                          className={`wm-recent-chip ${isActive ? "active" : ""}`}
+                          aria-pressed={isActive}
+                          title={item.name}
+                          onClick={() => handleSelectWatermark(item)}
+                        >
+                          <img
+                            src={item.url}
+                            alt=""
+                            className="wm-recent-thumb"
+                          />
+                          <span className="wm-recent-name">{item.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
             </section>
 
             {/* Step 2: Photos */}
@@ -450,7 +502,12 @@ export function WatermarkWorkspace() {
                   type="button"
                   variant="ghost"
                   size="sm"
-                  onClick={() => setSettings(DEFAULT_WATERMARK_SETTINGS)}
+                  onClick={() =>
+                    setPrefs((prev) => ({
+                      ...prev,
+                      settings: { ...DEFAULT_WATERMARK_SETTINGS },
+                    }))
+                  }
                 >
                   Reset sliders to default
                 </Button>

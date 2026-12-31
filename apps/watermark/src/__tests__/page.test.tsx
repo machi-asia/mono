@@ -54,7 +54,7 @@ describe("Watermark HomePage workspace", () => {
     // Pick watermark from Media Library popup
     fireEvent.click(screen.getByRole("button", { name: /Choose from Media Library/i }));
     fireEvent.click(screen.getByRole("button", { name: "Select brand-logo.png" }));
-    expect(screen.getByText("brand-logo.png")).toBeInTheDocument();
+    expect(screen.getAllByText("brand-logo.png")).toHaveLength(2);
 
     // Switch preset to Repeating Pattern -> reveals spacing and tilt sliders
     fireEvent.click(screen.getByRole("radio", { name: "Repeating Pattern" }));
@@ -65,5 +65,41 @@ describe("Watermark HomePage workspace", () => {
     const scaleSlider = screen.getByLabelText("Watermark size") as HTMLInputElement;
     fireEvent.change(scaleSlider, { target: { value: "40" } });
     expect(screen.getByText("40%")).toBeInTheDocument();
+  });
+
+  it("persists all sliders, format, active watermark, and recently used watermarks across remounts", () => {
+    localStorage.clear();
+    const { unmount } = render(<HomePage />);
+
+    // Select a watermark from the Media Library popup
+    fireEvent.click(screen.getByRole("button", { name: /Choose from Media Library/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Select brand-logo.png" }));
+
+    // Configure preset, all sliders, and format
+    fireEvent.click(screen.getByRole("radio", { name: "Repeating Pattern" }));
+    fireEvent.change(screen.getByLabelText("Watermark size"), { target: { value: "42" } });
+    fireEvent.change(screen.getByLabelText("Watermark opacity"), { target: { value: "65" } });
+    fireEvent.change(screen.getByLabelText("Pattern spacing"), { target: { value: "88" } });
+    fireEvent.change(screen.getByLabelText("Tilt angle"), { target: { value: "-25" } });
+    fireEvent.click(screen.getByRole("button", { name: "PNG" }));
+
+    unmount();
+
+    // Re-mount simulates reloading the page; nothing should be wiped on hydration
+    render(<HomePage />);
+
+    expect((screen.getByLabelText("Watermark size") as HTMLInputElement).value).toBe("42");
+    expect((screen.getByLabelText("Watermark opacity") as HTMLInputElement).value).toBe("65");
+    expect((screen.getByLabelText("Pattern spacing") as HTMLInputElement).value).toBe("88");
+    expect((screen.getByLabelText("Tilt angle") as HTMLInputElement).value).toBe("-25");
+    expect(screen.getByRole("radio", { name: "Repeating Pattern" })).toHaveAttribute(
+      "aria-checked",
+      "true"
+    );
+    expect(screen.getByRole("button", { name: "PNG" })).toHaveClass("active");
+    expect(screen.getByLabelText("Recently used watermarks")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "brand-logo.png" })
+    ).toHaveAttribute("aria-pressed", "true");
   });
 });
