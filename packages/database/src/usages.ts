@@ -68,6 +68,17 @@ export const ROLE_STORAGE_LIMIT_BYTES: Record<UserRole, number> = {
 };
 
 /**
+ * Maximum number of media items stored per account (each guest account has its
+ * own isolated personal quota keyed by its unique user ID).
+ */
+export const ROLE_STORAGE_LIMIT_ITEMS: Record<UserRole, number> = {
+  guest: 5,
+  member: 25,
+  pro: 500,
+  admin: Infinity,
+};
+
+/**
  * Standard quota matrix by role and core metric.
  */
 export const ROLE_QUOTAS: Record<UserRole, Record<CoreUsageMetric, RoleQuota> & Record<string, RoleQuota>> = {
@@ -75,7 +86,7 @@ export const ROLE_QUOTAS: Record<UserRole, Record<CoreUsageMetric, RoleQuota> & 
     requests: { daily: 50, monthly: 500 },
     ai_tokens: { daily: 50_000, monthly: 500_000 },
     turns: { daily: 15, monthly: 150 },
-    storage_bytes: { daily: 200 * 1024, monthly: 1 * 1024 * 1024 }, // 1 MB total
+    storage_bytes: { daily: ROLE_STORAGE_LIMIT_BYTES.guest, monthly: ROLE_STORAGE_LIMIT_BYTES.guest }, // 1 MB stored capacity
     blueprint_exports: { daily: 5, monthly: 30 },
     voice_minutes: { daily: 5, monthly: 30 },
   },
@@ -83,7 +94,7 @@ export const ROLE_QUOTAS: Record<UserRole, Record<CoreUsageMetric, RoleQuota> & 
     requests: { daily: 250, monthly: 3_500 },
     ai_tokens: { daily: 250_000, monthly: 3_500_000 },
     turns: { daily: 60, monthly: 1_200 },
-    storage_bytes: { daily: 1 * 1024 * 1024, monthly: 5 * 1024 * 1024 }, // 5 MB total
+    storage_bytes: { daily: ROLE_STORAGE_LIMIT_BYTES.member, monthly: ROLE_STORAGE_LIMIT_BYTES.member }, // 5 MB stored capacity
     blueprint_exports: { daily: 25, monthly: 300 },
     voice_minutes: { daily: 30, monthly: 300 },
   },
@@ -91,7 +102,7 @@ export const ROLE_QUOTAS: Record<UserRole, Record<CoreUsageMetric, RoleQuota> & 
     requests: { daily: 1_500, monthly: 25_000 },
     ai_tokens: { daily: 2_000_000, monthly: 30_000_000 },
     turns: { daily: 300, monthly: 6_000 },
-    storage_bytes: { daily: 100 * 1024 * 1024, monthly: 1 * 1024 * 1024 * 1024 }, // 1 GB total
+    storage_bytes: { daily: ROLE_STORAGE_LIMIT_BYTES.pro, monthly: ROLE_STORAGE_LIMIT_BYTES.pro }, // 1 GB stored capacity
     blueprint_exports: { daily: 200, monthly: 3_000 },
     voice_minutes: { daily: 180, monthly: 3_000 },
   },
@@ -99,7 +110,7 @@ export const ROLE_QUOTAS: Record<UserRole, Record<CoreUsageMetric, RoleQuota> & 
     requests: { daily: 1_000_000, monthly: 10_000_000 },
     ai_tokens: { daily: 100_000_000, monthly: 1_000_000_000 },
     turns: { daily: 100_000, monthly: 1_000_000 },
-    storage_bytes: { daily: 100 * 1024 * 1024 * 1024, monthly: 1024 * 1024 * 1024 * 1024 },
+    storage_bytes: { daily: ROLE_STORAGE_LIMIT_BYTES.admin, monthly: ROLE_STORAGE_LIMIT_BYTES.admin },
     blueprint_exports: { daily: 100_000, monthly: 1_000_000 },
     voice_minutes: { daily: 100_000, monthly: 1_000_000 },
   },
@@ -163,7 +174,7 @@ const INITIAL_METRICS: Record<BuiltInUsageMetric, UsageMetricDefinition> = {
   storage_bytes: {
     metric: "storage_bytes",
     label: "Cloud Storage",
-    description: "Uploaded media files and cloud workspace assets.",
+    description: "Stored media files currently in your personal cloud library.",
     unit: "KB",
     formatDivisor: 1024,
     formatDecimals: 0,

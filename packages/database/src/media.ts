@@ -1,7 +1,19 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { resolveApiBaseUrl } from "@mono/app-config";
 import type { Database, MediaFileRecord, UserRole } from "./types";
-import { recordAndCheckUsage, ROLE_STORAGE_LIMIT_BYTES } from "./usages";
+import { ROLE_STORAGE_LIMIT_BYTES, ROLE_STORAGE_LIMIT_ITEMS } from "./usages";
+
+export interface UserMediaStorageUsage {
+  itemCount: number;
+  totalBytes: number;
+}
+
+function formatCompactBytes(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+}
 
 export interface ListUserMediaOptions {
   userId: string;
@@ -130,92 +142,54 @@ export async function listUserMedia(
   }
 }
 
-async function enforceMediaStorageQuota(
+/**
+ * Returns the user's current stored media item count and total stored bytes
+ * strictly from database records (`media_files`), falling back to listing the
+ * user's isolated storage folder if the table is unavailable.
+ * Each account (including anonymous guest accounts) has its own unique `userId`,
+ * so quotas are strictly personal and unaffected by upload/download traffic.
+ */
+export async function getUserMediaStorageUsage(
   supabase: SupabaseClient<Database>,
-  options: { userId: string; role: UserRole; amount: number }
-): Promise<void> {
-  const { userId, role, amount } = options;
-  const monthlyLimit = ROLE_STORAGE_LIMIT_BYTES[role] ?? ROLE_STORAGE_LIMIT_BYTES.member;
-
-  if (typeof window === "undefined") {
-    const quotaCheck = await recordAndCheckUsage({
-      userId,
-      app: "media",
-      metric: "storage_bytes",
-      amount,
-      role,
-      monthlyLimitOverride: monthlyLimit,
-      clientOverride: supabase,
-    });
-
-    if (!quotaCheck.allowed) {
-      throw new Error(
-        `Storage quota exceeded (${quotaCheck.exceededType || "monthly"} limit reached). Please delete old files or upgrade your tier.`
-      );
-    }
-    return;
-  }
-
-  const fallbackCheck = () => {
-    if (role !== "admin" && amount > monthlyLimit) {
-      throw new Error(
-        "Storage quota exceeded (monthly limit reached). Please delete old files or upgrade your tier."
-      );
-    }
-  };
-
-  let accessToken: string | undefined;
+  userId: string,
+  bucket = "media"
+): Promise<UserMediaStorageUsage> {
   try {
-    const sessionRes = await supabase.auth?.getSession?.();
-    accessToken = sessionRes?.data?.session?.access_token;
+    const { data, error } = await supabase
+      .from("media_files")
+      .select("size")
+      .eq("user_id", userId);
+
+    if (error) {
+      throw error;
+    }
+
+    const rows = Array.isArray(data) ? (data as Array<{ size?: number | null }>) : [];
+    const totalBytes = rows.reduce((sum, row) => sum + Number(row?.size || 0), 0);
+    return {
+      itemCount: rows.length,
+      totalBytes,
+    };
   } catch {
-    // Proceed without bearer token and rely on cookies/fallback
-  }
+    const userFolder = `users/${userId}`;
+    const { data: storageList, error: storageErr } = await supabase.storage
+      .from(bucket)
+      .list(userFolder, { limit: 1000 });
 
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-  };
-  if (accessToken) {
-    headers["Authorization"] = `Bearer ${accessToken}`;
-  }
+    if (storageErr || !storageList) {
+      return { itemCount: 0, totalBytes: 0 };
+    }
 
-  let res: Response;
-  try {
-    const baseUrl = resolveApiBaseUrl().replace(/\/$/, "");
-    res = await fetch(`${baseUrl}/usage/track`, {
-      method: "POST",
-      headers,
-      credentials: "include",
-      body: JSON.stringify({
-        metric: "storage_bytes",
-        app: "media",
-        amount,
-        ...(amount <= 0 ? { checkOnly: true } : {}),
-      }),
-    });
-  } catch {
-    fallbackCheck();
-    return;
-  }
-
-  const data = (await res.json().catch(() => ({}))) as {
-    allowed?: boolean;
-    usage?: { exceededType?: string };
-    quota?: { exceededType?: string };
-  };
-
-  if (res.status === 429 || data?.allowed === false) {
-    const exceededType = data?.usage?.exceededType || data?.quota?.exceededType || "monthly";
-    throw new Error(
-      `Storage quota exceeded (${exceededType} limit reached). Please delete old files or upgrade your tier.`
+    const items = storageList.filter((item) => item.name !== ".emptyFolderPlaceholder");
+    const totalBytes = items.reduce(
+      (sum, item) => sum + Number(item.metadata?.size || 0),
+      0
     );
+    return {
+      itemCount: items.length,
+      totalBytes,
+    };
   }
-
-  if (res.ok) {
-    return;
-  }
-
-  fallbackCheck();
 }
 
 export async function uploadUserMedia(
@@ -224,20 +198,32 @@ export async function uploadUserMedia(
 ): Promise<MediaFileRecord> {
   const { file, userId, bucket = "media", role = "member" } = options;
 
-  // Read file bytes eagerly before async quota checks so browser uploads send a
-  // fixed-length binary POST instead of streaming an OS-backed File via FormData.
+  // Read file bytes eagerly so browser uploads send a fixed-length binary POST
+  // instead of streaming an OS-backed File via FormData.
   const uploadBody: Uint8Array | File =
     typeof file.arrayBuffer === "function"
       ? new Uint8Array(await file.arrayBuffer())
       : file;
   const byteSize = uploadBody instanceof Uint8Array ? uploadBody.byteLength : file.size || 0;
 
-  // Enforce storage_bytes quota before uploading (API route in browser, DB helper on server)
-  await enforceMediaStorageQuota(supabase, {
-    userId,
-    role,
-    amount: byteSize,
-  });
+  // Enforce personal stored-item and stored-capacity quotas from the database
+  // (never tracks incoming/outgoing traffic; deleting files immediately frees quota).
+  if (role !== "admin") {
+    const current = await getUserMediaStorageUsage(supabase, userId, bucket);
+    const maxItems = ROLE_STORAGE_LIMIT_ITEMS[role] ?? ROLE_STORAGE_LIMIT_ITEMS.member;
+    if (Number.isFinite(maxItems) && current.itemCount + 1 > maxItems) {
+      throw new Error(
+        `Storage quota exceeded (${current.itemCount}/${maxItems} stored items). Please delete old files or upgrade your tier.`
+      );
+    }
+
+    const maxBytes = ROLE_STORAGE_LIMIT_BYTES[role] ?? ROLE_STORAGE_LIMIT_BYTES.member;
+    if (Number.isFinite(maxBytes) && current.totalBytes + byteSize > maxBytes) {
+      throw new Error(
+        `Storage quota exceeded (${formatCompactBytes(current.totalBytes + byteSize)} / ${formatCompactBytes(maxBytes)} stored capacity). Please delete old files or upgrade your tier.`
+      );
+    }
+  }
 
   const sanitizedName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
   const storagePath = `users/${userId}/${Date.now()}-${sanitizedName}`;

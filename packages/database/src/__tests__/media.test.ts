@@ -1,14 +1,27 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { detectMediaType, uploadUserMedia } from "../media";
+import { detectMediaType, getUserMediaStorageUsage, uploadUserMedia } from "../media";
 import type { Database } from "../types";
-import { ROLE_STORAGE_LIMIT_BYTES } from "../usages";
+import { ROLE_STORAGE_LIMIT_BYTES, ROLE_STORAGE_LIMIT_ITEMS } from "../usages";
 
-function createMockSupabase(overrides?: { accessToken?: string }) {
-  const upload = vi.fn().mockResolvedValue({ error: null });
+interface MockDbState {
+  rowsByUser: Record<string, Array<{ size: number }>>;
+  selectError?: Error | null;
+  storageListByFolder?: Record<string, Array<{ name: string; metadata?: { size?: number } }>>;
+  uploadError?: Error | null;
+}
+
+function createMockSupabase(state: MockDbState = { rowsByUser: {} }) {
+  const upload = vi.fn().mockImplementation(async () => ({
+    error: state.uploadError ?? null,
+  }));
   const getPublicUrl = vi.fn().mockReturnValue({
     data: { publicUrl: "https://bucket.supabase.co/storage/v1/object/public/media/test.png" },
   });
+  const list = vi.fn().mockImplementation(async (folder: string) => ({
+    data: state.storageListByFolder?.[folder] ?? [],
+    error: null,
+  }));
   const single = vi.fn().mockImplementation(async () => ({
     data: {
       id: "rec-1",
@@ -23,24 +36,25 @@ function createMockSupabase(overrides?: { accessToken?: string }) {
     },
     error: null,
   }));
-  const select = vi.fn().mockReturnValue({ single });
-  const insert = vi.fn().mockReturnValue({ select });
-  const from = vi.fn().mockReturnValue({ insert });
-  const getSession = vi.fn().mockResolvedValue({
-    data: {
-      session: overrides?.accessToken ? { access_token: overrides.accessToken } : null,
-    },
+  const insertSelect = vi.fn().mockReturnValue({ single });
+  const insert = vi.fn().mockReturnValue({ select: insertSelect });
+  const eq = vi.fn().mockImplementation(async (_col: string, userId: string) => {
+    if (state.selectError) {
+      return { data: null, error: state.selectError };
+    }
+    return { data: state.rowsByUser[userId] ?? [], error: null };
   });
+  const select = vi.fn().mockReturnValue({ eq });
+  const from = vi.fn().mockReturnValue({ select, insert });
 
   const supabase = {
-    auth: { getSession },
     storage: {
-      from: vi.fn().mockReturnValue({ upload, getPublicUrl }),
+      from: vi.fn().mockReturnValue({ upload, getPublicUrl, list }),
     },
     from,
   } as unknown as SupabaseClient<Database>;
 
-  return { supabase, upload, getPublicUrl, insert, from, getSession };
+  return { supabase, upload, getPublicUrl, list, insert, from, eq };
 }
 
 describe("database media module", () => {
@@ -85,19 +99,54 @@ describe("database media module", () => {
     expect(detectMediaType({ name: "binary.bin", type: "application/octet-stream" })).toBe("file");
   });
 
-  it("checks storage quota via /usage/track API in browser without triggering server-only Security Violation", async () => {
+  it("counts stored items and total bytes per user_id in getUserMediaStorageUsage", async () => {
+    const { supabase, eq } = createMockSupabase({
+      rowsByUser: {
+        "guest-1": [{ size: 1000 }, { size: 2500 }],
+        "guest-2": [{ size: 999 }],
+      },
+    });
+
+    await expect(getUserMediaStorageUsage(supabase, "guest-1")).resolves.toEqual({
+      itemCount: 2,
+      totalBytes: 3500,
+    });
+    expect(eq).toHaveBeenCalledWith("user_id", "guest-1");
+
+    await expect(getUserMediaStorageUsage(supabase, "guest-2")).resolves.toEqual({
+      itemCount: 1,
+      totalBytes: 999,
+    });
+  });
+
+  it("falls back to storage folder listing when media_files query fails", async () => {
+    const { supabase, list } = createMockSupabase({
+      rowsByUser: {},
+      selectError: new Error("relation does not exist"),
+      storageListByFolder: {
+        "users/guest-1": [
+          { name: ".emptyFolderPlaceholder", metadata: { size: 0 } },
+          { name: "123-logo.png", metadata: { size: 4096 } },
+          { name: "456-sig.png", metadata: { size: 2048 } },
+        ],
+      },
+    });
+
+    await expect(getUserMediaStorageUsage(supabase, "guest-1")).resolves.toEqual({
+      itemCount: 2,
+      totalBytes: 6144,
+    });
+    expect(list).toHaveBeenCalledWith("users/guest-1", { limit: 1000 });
+  });
+
+  it("uploads binary Uint8Array in browser without calling traffic tracking APIs or server-only guards", async () => {
     (globalThis as Record<string, unknown>).window = { location: { hostname: "watermark.machi.asia" } };
     (globalThis as Record<string, unknown>).__FORCE_BROWSER_SECURITY_GUARD = true;
 
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ ok: true, allowed: true }), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      })
-    );
+    const fetchMock = vi.fn();
     globalThis.fetch = fetchMock;
 
-    const { supabase, upload, insert } = createMockSupabase({ accessToken: "tok_browser_123" });
+    const { supabase, upload, insert } = createMockSupabase({ rowsByUser: { "user-123": [] } });
     const file = new File([new Uint8Array(1024)], "watermark.png", { type: "image/png" });
 
     const rec = await uploadUserMedia(supabase, {
@@ -107,17 +156,7 @@ describe("database media module", () => {
     });
 
     expect(rec.id).toBe("rec-1");
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toMatch(/\/usage\/track$/);
-    expect(init.method).toBe("POST");
-    expect(init.credentials).toBe("include");
-    expect((init.headers as Record<string, string>).Authorization).toBe("Bearer tok_browser_123");
-    expect(JSON.parse(init.body as string)).toEqual({
-      metric: "storage_bytes",
-      app: "media",
-      amount: 1024,
-    });
+    expect(fetchMock).not.toHaveBeenCalled();
     expect(upload).toHaveBeenCalledTimes(1);
     const [, uploadBody, uploadOpts] = upload.mock.calls[0] as [
       string,
@@ -133,56 +172,57 @@ describe("database media module", () => {
     expect(insert).toHaveBeenCalledTimes(1);
   });
 
-  it("rejects browser upload when /usage/track returns 429 quota exceeded", async () => {
-    (globalThis as Record<string, unknown>).window = { location: { hostname: "watermark.machi.asia" } };
-    (globalThis as Record<string, unknown>).__FORCE_BROWSER_SECURITY_GUARD = true;
-
-    globalThis.fetch = vi.fn().mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          ok: false,
-          allowed: false,
-          usage: { exceededType: "monthly" },
-        }),
-        { status: 429, headers: { "Content-Type": "application/json" } }
-      )
-    );
-
-    const { supabase, upload } = createMockSupabase({ accessToken: "tok_browser_123" });
-    const file = new File([new Uint8Array(2048)], "large.png", { type: "image/png" });
+  it("enforces separate personal stored-item quotas for each guest account", async () => {
+    const fullGuestRows = Array.from({ length: ROLE_STORAGE_LIMIT_ITEMS.guest }, () => ({
+      size: 1024,
+    }));
+    const { supabase, upload } = createMockSupabase({
+      rowsByUser: {
+        "guest-1": fullGuestRows,
+        "guest-2": [],
+      },
+    });
+    const file = new File([new Uint8Array(1024)], "logo.png", { type: "image/png" });
 
     await expect(
-      uploadUserMedia(supabase, {
-        file,
-        userId: "user-123",
-        role: "member",
-      })
-    ).rejects.toThrow(/Storage quota exceeded/);
+      uploadUserMedia(supabase, { file, userId: "guest-1", role: "guest" })
+    ).rejects.toThrow(/5\/5 stored items/);
+    expect(upload).not.toHaveBeenCalled();
 
+    // Another guest account has its own isolated quota and succeeds cleanly
+    await expect(
+      uploadUserMedia(supabase, { file, userId: "guest-2", role: "guest" })
+    ).resolves.toMatchObject({ id: "rec-1" });
+    expect(upload).toHaveBeenCalledTimes(1);
+  });
+
+  it("blocks upload when stored byte capacity would be exceeded without mentioning daily/monthly traffic", async () => {
+    const { supabase, upload } = createMockSupabase({
+      rowsByUser: {
+        "guest-1": [{ size: ROLE_STORAGE_LIMIT_BYTES.guest - 100 }],
+      },
+    });
+    const file = new File([new Uint8Array(256)], "logo.png", { type: "image/png" });
+
+    await expect(
+      uploadUserMedia(supabase, { file, userId: "guest-1", role: "guest" })
+    ).rejects.toThrow(/stored capacity/i);
+    await expect(
+      uploadUserMedia(supabase, { file, userId: "guest-1", role: "guest" })
+    ).rejects.not.toThrow(/daily|monthly|traffic/i);
     expect(upload).not.toHaveBeenCalled();
   });
 
-  it("falls back to role storage limit check when /usage/track is unreachable in browser", async () => {
-    (globalThis as Record<string, unknown>).window = { location: { hostname: "localhost" } };
-    (globalThis as Record<string, unknown>).__FORCE_BROWSER_SECURITY_GUARD = true;
+  it("does not insert a database record or consume quota when storage upload fails", async () => {
+    const { supabase, insert } = createMockSupabase({
+      rowsByUser: { "guest-1": [] },
+      uploadError: new Error("network failure"),
+    });
+    const file = new File([new Uint8Array(512)], "logo.png", { type: "image/png" });
 
-    globalThis.fetch = vi.fn().mockRejectedValue(new TypeError("Failed to fetch"));
-
-    const { supabase, upload } = createMockSupabase();
-    const okFile = new File([new Uint8Array(512)], "small.png", { type: "image/png" });
     await expect(
-      uploadUserMedia(supabase, { file: okFile, userId: "user-123", role: "member" })
-    ).resolves.toMatchObject({ id: "rec-1" });
-    expect(upload).toHaveBeenCalledTimes(1);
-
-    const oversized = {
-      name: "huge.png",
-      type: "image/png",
-      size: ROLE_STORAGE_LIMIT_BYTES.member + 1,
-    } as File;
-    await expect(
-      uploadUserMedia(supabase, { file: oversized, userId: "user-123", role: "member" })
-    ).rejects.toThrow(/Storage quota exceeded/);
-    expect(upload).toHaveBeenCalledTimes(1);
+      uploadUserMedia(supabase, { file, userId: "guest-1", role: "guest" })
+    ).rejects.toThrow("network failure");
+    expect(insert).not.toHaveBeenCalled();
   });
 });

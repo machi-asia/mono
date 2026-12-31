@@ -24,13 +24,17 @@ import {
   X,
 } from "lucide-react";
 import {
+  ROLE_STORAGE_LIMIT_BYTES,
+  ROLE_STORAGE_LIMIT_ITEMS,
   createClient,
+  getUserMediaStorageUsage,
   listUserMedia,
   uploadUserMedia,
   deleteUserMedia,
   renameUserMedia,
   detectMediaType,
   type MediaFileRecord,
+  type UserMediaStorageUsage,
 } from "@mono/database";
 import { Skeleton } from "../skeleton/skeleton";
 import "./medialibrary.css";
@@ -121,6 +125,8 @@ export function MediaLibrary({
   const [isUploading, setIsUploading] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [connectedStorageUsage, setConnectedStorageUsage] =
+    useState<UserMediaStorageUsage | null>(null);
 
   const activeViewMode = controlledViewMode ?? internalViewMode;
 
@@ -138,12 +144,15 @@ export function MediaLibrary({
     setErrorMessage(null);
     try {
       const supabase = createClient();
-      const res = await listUserMedia(supabase, {
-        userId: effectiveUserId,
-        type: activeFilter,
-        page: 1,
-        pageSize: 100,
-      });
+      const [res, usage] = await Promise.all([
+        listUserMedia(supabase, {
+          userId: effectiveUserId,
+          type: activeFilter,
+          page: 1,
+          pageSize: 100,
+        }),
+        getUserMediaStorageUsage(supabase, effectiveUserId).catch(() => null),
+      ]);
       const mapped: MediaItem[] = res.items.map((r: MediaFileRecord) => ({
         id: r.id,
         url: r.url,
@@ -154,6 +163,9 @@ export function MediaLibrary({
         createdAt: r.created_at,
       }));
       setLocalItems(mapped);
+      if (usage) {
+        setConnectedStorageUsage(usage);
+      }
       setCurrentPage(1);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Failed to load media files";
@@ -267,6 +279,14 @@ export function MediaLibrary({
             createdAt: rec.created_at,
           };
           setLocalItems((prev) => [newItem, ...prev]);
+          setConnectedStorageUsage((prev) =>
+            prev
+              ? {
+                  itemCount: prev.itemCount + 1,
+                  totalBytes: prev.totalBytes + (newItem.size || 0),
+                }
+              : prev
+          );
         }
       } else {
         const syntheticItems: MediaItem[] = processedFiles.map((file, idx) => ({
@@ -302,6 +322,14 @@ export function MediaLibrary({
       }
 
       setLocalItems((prev) => prev.filter((it) => it.id !== item.id));
+      setConnectedStorageUsage((prev) =>
+        prev
+          ? {
+              itemCount: Math.max(0, prev.itemCount - 1),
+              totalBytes: Math.max(0, prev.totalBytes - (item.size || 0)),
+            }
+          : prev
+      );
       setActiveModalItem(null);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Failed to delete item";
@@ -336,28 +364,41 @@ export function MediaLibrary({
     }
   }
 
+  const storageLimitItems = useMemo(
+    () => ROLE_STORAGE_LIMIT_ITEMS[normalizedRole] ?? ROLE_STORAGE_LIMIT_ITEMS.member,
+    [normalizedRole]
+  );
+
   const storageLimitBytes = useMemo(() => {
-    switch (normalizedRole) {
-      case "guest":
-        return 1 * 1024 * 1024; // 1 MB
-      case "pro":
-        return 1 * 1024 * 1024 * 1024; // 1 GB
-      case "admin":
-        return Infinity;
-      case "member":
-      default:
-        return 5 * 1024 * 1024; // 5 MB
-    }
+    if (normalizedRole === "admin") return Infinity;
+    return ROLE_STORAGE_LIMIT_BYTES[normalizedRole] ?? ROLE_STORAGE_LIMIT_BYTES.member;
   }, [normalizedRole]);
 
+  const storedItemCount = useMemo(() => {
+    if (isConnectedMode && connectedStorageUsage) {
+      return connectedStorageUsage.itemCount;
+    }
+    return localItems.length;
+  }, [isConnectedMode, connectedStorageUsage, localItems.length]);
+
   const totalStorageBytes = useMemo(() => {
+    if (isConnectedMode && connectedStorageUsage) {
+      return connectedStorageUsage.totalBytes;
+    }
     return localItems.reduce((acc, it) => acc + (it.size || 0), 0);
-  }, [localItems]);
+  }, [isConnectedMode, connectedStorageUsage, localItems]);
 
   const storagePercentage = useMemo(() => {
-    if (!Number.isFinite(storageLimitBytes) || storageLimitBytes <= 0) return 0;
-    return Math.min(100, (totalStorageBytes / storageLimitBytes) * 100);
-  }, [totalStorageBytes, storageLimitBytes]);
+    const itemPct =
+      Number.isFinite(storageLimitItems) && storageLimitItems > 0
+        ? (storedItemCount / storageLimitItems) * 100
+        : 0;
+    const bytePct =
+      Number.isFinite(storageLimitBytes) && storageLimitBytes > 0
+        ? (totalStorageBytes / storageLimitBytes) * 100
+        : 0;
+    return Math.min(100, Math.max(itemPct, bytePct));
+  }, [storedItemCount, storageLimitItems, totalStorageBytes, storageLimitBytes]);
 
   const showAllTab = !allowedTypes || allowedTypes.length > 1;
   const showImageTab = !allowedTypes || allowedTypes.includes("image");
@@ -515,20 +556,19 @@ export function MediaLibrary({
           <div className="m-media-storage-header">
             <span className="m-media-storage-label">Storage Usage</span>
             <span className="m-media-storage-value">
-              {formatBytes(totalStorageBytes)} / {Number.isFinite(storageLimitBytes) ? formatBytes(storageLimitBytes) : "Unlimited"}
-              {Number.isFinite(storageLimitBytes) && storageLimitBytes > 0
-                ? ` (${storagePercentage.toFixed(1)}%)`
-                : ""}
+              {Number.isFinite(storageLimitBytes) && Number.isFinite(storageLimitItems)
+                ? `${storedItemCount} / ${storageLimitItems} items · ${formatBytes(totalStorageBytes)} / ${formatBytes(storageLimitBytes)} (${storagePercentage.toFixed(1)}%)`
+                : `${storedItemCount} items · Unlimited`}
             </span>
           </div>
           {Number.isFinite(storageLimitBytes) ? (
             <div
               className="m-media-storage-track"
               role="progressbar"
-              aria-valuenow={totalStorageBytes}
+              aria-valuenow={Math.round(storagePercentage)}
               aria-valuemin={0}
-              aria-valuemax={storageLimitBytes}
-              aria-label={`Storage usage: ${formatBytes(totalStorageBytes)} of ${formatBytes(storageLimitBytes)}`}
+              aria-valuemax={100}
+              aria-label={`Storage usage: ${storedItemCount} of ${storageLimitItems} items (${formatBytes(totalStorageBytes)} of ${formatBytes(storageLimitBytes)})`}
             >
               <div
                 className={`m-media-storage-fill ${

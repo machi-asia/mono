@@ -12,7 +12,7 @@ describe("UsageSection", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders role tier and quota gauges for all 4 metrics", async () => {
+  it("renders role tier and quota gauges for all 4 metrics using stored media counts", async () => {
     vi.spyOn(db, "getUserUsageSummary").mockResolvedValue([
       {
         id: "1",
@@ -26,7 +26,39 @@ describe("UsageSection", () => {
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       },
+      {
+        // Stale traffic row should be ignored for stored media quota
+        id: "2",
+        user_id: "user-1",
+        app: "media",
+        metric: "storage_bytes",
+        period_type: "daily",
+        period_key: db.currentDay(),
+        count: 9999999,
+        usage_limit: 5242880,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
     ]);
+    vi.spyOn(db, "listUserMedia").mockResolvedValue({
+      items: [
+        {
+          id: "m1",
+          user_id: "user-1",
+          name: "logo.png",
+          path: "users/user-1/logo.png",
+          url: "https://example.com/logo.png",
+          type: "image",
+          mime_type: "image/png",
+          size: 4096,
+          created_at: new Date().toISOString(),
+        },
+      ],
+      total: 1,
+      page: 1,
+      pageSize: 1000,
+      totalPages: 1,
+    });
 
     const user: any = {
       id: "user-1",
@@ -44,6 +76,10 @@ describe("UsageSection", () => {
     expect(screen.getByText("Rose AI Messages")).toBeInTheDocument();
     expect(screen.queryByText("AI Inference Tokens")).not.toBeInTheDocument();
     expect(screen.getByText("Cloud Media Storage")).toBeInTheDocument();
+    expect(await screen.findByText("Stored Items")).toBeInTheDocument();
+    expect(screen.getByText("Stored Capacity")).toBeInTheDocument();
+    expect(screen.getByText(/25 items/i)).toBeInTheDocument();
+    expect(screen.queryByText(/All API endpoints/i)).toBeInTheDocument();
 
     const refreshBtn = screen.getByRole("button", { name: "Refresh usage" });
     fireEvent.click(refreshBtn);

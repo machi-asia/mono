@@ -240,7 +240,7 @@ describe("MediaLibrary", () => {
     expect(screen.queryByText("Spec.docx")).not.toBeInTheDocument();
   });
 
-  it("renders role badge and storage usage bar with role limits", () => {
+  it("renders role badge and storage usage bar with stored item and capacity limits", () => {
     render(
       <MediaLibrary
         items={mockItems}
@@ -250,7 +250,20 @@ describe("MediaLibrary", () => {
 
     expect(screen.getByText("MEMBER")).toBeInTheDocument();
     expect(screen.getByText("Storage Usage")).toBeInTheDocument();
+    expect(screen.getByText(/4 \/ 25 items/i)).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: /storage usage/i })).toBeInTheDocument();
+  });
+
+  it("displays separate guest stored-item limits", () => {
+    render(
+      <MediaLibrary
+        items={mockItems}
+        role="guest"
+      />
+    );
+
+    expect(screen.getByText("GUEST")).toBeInTheDocument();
+    expect(screen.getByText(/4 \/ 5 items/i)).toBeInTheDocument();
   });
 
   it("renders unlimited storage state for admin role", () => {
@@ -275,6 +288,10 @@ describe("MediaLibrary", () => {
       pageSize: 100,
       totalPages: 1,
     });
+    const usageSpy = vi.spyOn(database, "getUserMediaStorageUsage").mockResolvedValue({
+      itemCount: 2,
+      totalBytes: 2048,
+    });
     const uploadSpy = vi.spyOn(database, "uploadUserMedia").mockResolvedValue({
       id: "uploaded-1",
       user_id: "user-pro-1",
@@ -291,6 +308,7 @@ describe("MediaLibrary", () => {
 
     await waitFor(() => {
       expect(listSpy).toHaveBeenCalledTimes(1);
+      expect(usageSpy).toHaveBeenCalledWith(fakeSupabase, "user-pro-1");
     });
 
     const input = screen.getByLabelText("Upload files input") as HTMLInputElement;
@@ -309,6 +327,7 @@ describe("MediaLibrary", () => {
 
     createClientSpy.mockRestore();
     listSpy.mockRestore();
+    usageSpy.mockRestore();
     uploadSpy.mockRestore();
   });
 });

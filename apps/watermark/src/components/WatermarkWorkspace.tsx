@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Download, FolderOpen, Stamp } from "lucide-react";
 import { AuthNavbar, useAuth } from "@mono/auth";
 import { Button, MediaLibrary, Tooltip, type MediaItem } from "@mono/components";
+import { resolveSafeRoleFromUser } from "@mono/database";
 import { loadSavedPreferences, savePreferences } from "@/lib/storage";
 import {
   DEFAULT_WATERMARK_SETTINGS,
@@ -25,6 +26,7 @@ let photoSeq = 1;
 
 export function WatermarkWorkspace() {
   const { user } = useAuth();
+  const userRole = useMemo(() => resolveSafeRoleFromUser(user), [user]);
   const [watermark, setWatermark] = useState<SelectedWatermark | null>(() => {
     return loadSavedPreferences().watermark;
   });
@@ -476,6 +478,7 @@ export function WatermarkWorkspace() {
         onOpenChange={setWmPickerOpen}
         connected={Boolean(user?.id)}
         userId={user?.id}
+        role={userRole}
         allowedTypes={["image"]}
         modalTitle="Choose Your Watermark"
         onSelect={handleSelectWatermark}
@@ -488,6 +491,7 @@ export function WatermarkWorkspace() {
         onOpenChange={setPhotoPickerOpen}
         connected={Boolean(user?.id)}
         userId={user?.id}
+        role={userRole}
         allowedTypes={["image"]}
         modalTitle="Pick a Photo from Media Library"
         onSelect={handleSelectLibraryPhoto}

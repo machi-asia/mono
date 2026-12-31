@@ -46,6 +46,7 @@ export type {
 } from "./types";
 export {
   listUserMedia,
+  getUserMediaStorageUsage,
   uploadUserMedia,
   deleteUserMedia,
   renameUserMedia,
@@ -54,6 +55,7 @@ export {
 export type {
   ListUserMediaOptions,
   ListUserMediaResult,
+  UserMediaStorageUsage,
   UploadUserMediaOptions,
   RenameUserMediaOptions,
 } from "./media";
@@ -102,6 +104,7 @@ export {
   ROLE_QUOTAS,
   ROLE_IMAGE_MAX_SIZE_KB,
   ROLE_STORAGE_LIMIT_BYTES,
+  ROLE_STORAGE_LIMIT_ITEMS,
   DEFAULT_CUSTOM_METRIC_QUOTAS,
   USAGE_METRICS_REGISTRY,
   registerUsageMetric,
