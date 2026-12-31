@@ -40,7 +40,8 @@ describe("@mono/app-config", () => {
     expect(getAppConfig("create")?.devPort).toBe(3011);
     expect(getAppConfig("rimworld")?.devPort).toBe(3012);
     expect(getAppConfig("admin")?.devPort).toBe(3013);
-    expect(getAppConfig("uoweme")?.devPort).toBe(3015);
+    expect(getAppConfig("budgeter")?.devPort).toBe(3016);
+    expect(getAppConfig("watermark")?.devPort).toBe(3017);
   });
 
   it("resolves canonical Supabase URL and keys", () => {
@@ -56,7 +57,8 @@ describe("@mono/app-config", () => {
     expect(isAllowedOrigin("https://terraprice.machi.asia")).toBe(true);
     expect(isAllowedOrigin("https://mmm.machi.asia")).toBe(true);
     expect(isAllowedOrigin("https://notes.machi.asia")).toBe(true);
-    expect(isAllowedOrigin("https://uoweme.machi.asia")).toBe(true);
+    expect(isAllowedOrigin("https://budgeter.machi.asia")).toBe(true);
+    expect(isAllowedOrigin("https://watermark.machi.asia")).toBe(true);
     expect(isAllowedOrigin("https://admin.machi.asia")).toBe(true);
     expect(isAllowedOrigin("https://create.itemlist.online")).toBe(true);
     expect(isAllowedOrigin("http://localhost:3004")).toBe(true);
@@ -107,8 +109,11 @@ describe("@mono/app-config", () => {
     expect(resolveHref("https://notes.machi.asia", { forceLocal: true })).toBe(
       "http://localhost:3009"
     );
-    expect(resolveHref("https://uoweme.machi.asia", { forceLocal: true })).toBe(
-      "http://localhost:3015"
+    expect(resolveHref("https://budgeter.machi.asia", { forceLocal: true })).toBe(
+      "http://localhost:3016"
+    );
+    expect(resolveHref("https://watermark.machi.asia", { forceLocal: true })).toBe(
+      "http://localhost:3017"
     );
     expect(resolveHref("https://itemlist.online", { forceLocal: true })).toBe(
       "http://localhost:3010"

@@ -15,7 +15,8 @@ describe("site-registry", () => {
     expect(getSiteAdminMeta("terra-price")?.adminPath).toBe("/terra-price");
     expect(getSiteAdminMeta("mmm")?.adminPath).toBe("/mmm");
     expect(getSiteAdminMeta("notes")?.adminPath).toBe("/notes");
-    expect(getSiteAdminMeta("uoweme")?.adminPath).toBe("/uoweme");
+    expect(getSiteAdminMeta("budgeter")?.adminPath).toBe("/budgeter");
+    expect(getSiteAdminMeta("watermark")?.adminPath).toBe("/watermark");
     expect(getSiteAdminMeta("non-existent")).toBeUndefined();
   });
 

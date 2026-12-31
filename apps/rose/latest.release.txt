@@ -1,12 +1,12 @@
-Release Name: v1.0.0 - Genesis Release
-Date: 2026-10-07
+Release Name: v1.1.0 - Multimodal Photo Vision
+Date: 2026-12-31
 App: Rose AI Companion (@mono/rose-app)
 Platforms: Web, Android (Google Play Store)
 Package ID: asia.machi.rose
 OTA Provider: OtaKit
 
 Updates:
-- Conversational AI companion with emotion awareness.
-- Real-time voice mode with low-latency speech synthesis.
-- Long-term contextual memory and personalized settings.
-- Over-the-air (OTA) live updates and mobile optimizations.
+- Added global photo attachments (upload, paste, drag-and-drop) across all sites using Rose AI.
+- Enabled multimodal vision reading for receipts, bills, screenshots, and documents with 4x usage (4 turns) per photo.
+- Added live thumbnail previews, remove controls, and 4x usage cost badges inside the composer.
+- Maintained real-time voice mode, long-term memory, and OTA live updates.

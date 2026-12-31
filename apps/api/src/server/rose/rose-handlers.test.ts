@@ -71,4 +71,29 @@ describe("apps/api Rose Server Handlers & Quota Enforcement", () => {
     const res = await handleRoseChat(req);
     expect(res.status).toBe(400);
   });
+
+  it("rejects more than 4 photos and charges 4x turn usage per photo", async () => {
+    const sampleImg = {
+      dataUrl: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=",
+      mimeType: "image/png",
+      name: "dot.png",
+    };
+
+    const tooManyReq = new Request("http://localhost:3005/rose/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-user-id": "test-photo-limit" },
+      body: JSON.stringify({
+        message: "read these",
+        images: [sampleImg, sampleImg, sampleImg, sampleImg, sampleImg],
+      }),
+    });
+    const tooManyRes = await handleRoseChat(tooManyReq);
+    expect(tooManyRes.status).toBe(400);
+
+    // Charging 1 photo should burn 4 turns via checkAndIncrementRoseUsage
+    const before = await getRoseUsage("test-photo-bill", ["guest"]);
+    expect(before.dailyCount).toBe(0);
+    const after = await checkAndIncrementRoseUsage("test-photo-bill", ["guest"], undefined, 4);
+    expect(after.dailyCount).toBe(4);
+  });
 });

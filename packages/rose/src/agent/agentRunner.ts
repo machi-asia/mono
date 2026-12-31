@@ -5,6 +5,7 @@ import {
   callAiGatewayStream,
   getAiGatewayApiKey,
   getAiGatewayModel,
+  type ChatImageAttachment,
   type GatewayContent as GeminiContent,
   type GatewayPart as GeminiPart,
   type GatewayToolDeclaration as GeminiToolDeclaration,
@@ -154,11 +155,221 @@ const TOOL_LABEL_MAP: Record<string, string> = {
   remember: "updating memory",
   forget: "forgetting memory",
   rememberTool: "updating memory",
+  addBudgetTransaction: "logging budget transaction",
+  addBudgetSubscription: "saving budget subscription",
+  updateBudgetWallet: "updating budget wallet",
+  getBudgetSummary: "checking budget & forecast",
+  manageBudgetEntry: "updating budget entry",
+  addBudgetDebt: "logging peer debt / IOU",
+  recordDebtPayment: "recording partial debt payment",
+  manageBudgetDebt: "managing debt balances",
 };
+
+function hasValidGroqApiKey(): boolean {
+  const key = process.env.GROQ_API_KEY?.trim();
+  if (!key) return false;
+  return !/^(?:your[-_]|placeholder|changeme|<)/i.test(key);
+}
+
+function describeToolAction(fnName: string, fnArgs: Record<string, unknown>): {
+  description: string;
+  emotion: string;
+} {
+  if (fnName === "webSearch") {
+    const q = fnArgs?.query as string | undefined;
+    return {
+      description: q ? `Browsing the library for "${q}"` : "Browsing the archives in the library",
+      emotion: "researching",
+    };
+  }
+  if (fnName === "askQuestion") {
+    return { description: "Pondering clarifying questions for you", emotion: "thinking" };
+  }
+  if (fnName === "recall") {
+    const i = (fnArgs?.index || fnArgs?.key || fnArgs?.query) as string | undefined;
+    return {
+      description: i ? `Flipping through diary entries on "${i}"` : "Flipping through diary",
+      emotion: "thinking",
+    };
+  }
+  if (fnName === "learn") {
+    const i = (fnArgs?.index || fnArgs?.key || fnArgs?.topic) as string | undefined;
+    return {
+      description: i ? `Writing a new entry on "${i}" in diary` : "Writing a new keepsake in diary",
+      emotion: "bright",
+    };
+  }
+  if (fnName === "remember" || fnName === "rememberTool") {
+    const c = (fnArgs?.description || fnArgs?.content || fnArgs?.index) as string | undefined;
+    return {
+      description: c ? `Updating diary entry on "${c.slice(0, 35)}${c.length > 35 ? "..." : ""}"` : "Updating diary",
+      emotion: "bright",
+    };
+  }
+  if (fnName === "forget") {
+    const i = (fnArgs?.index || fnArgs?.key) as string | undefined;
+    return {
+      description: i ? `Gently setting aside diary notes on "${i}"` : "Setting aside old diary notes",
+      emotion: "thinking",
+    };
+  }
+  if (fnName === "addBudgetTransaction") {
+    const t = (fnArgs?.title || fnArgs?.name || fnArgs?.item || fnArgs?.label) as string | undefined;
+    return { description: t ? `Logging "${t}" to Budgeter` : "Logging transaction to Budgeter", emotion: "bright" };
+  }
+  if (fnName === "addBudgetSubscription") {
+    const t = (fnArgs?.title || fnArgs?.name || fnArgs?.item || fnArgs?.label) as string | undefined;
+    return { description: t ? `Adding "${t}" subscription` : "Saving subscription to Budgeter", emotion: "bright" };
+  }
+  if (fnName === "updateBudgetWallet") {
+    return { description: "Updating your Budgeter wallet", emotion: "bright" };
+  }
+  if (fnName === "getBudgetSummary") {
+    return { description: "Checking your budget & forecast", emotion: "researching" };
+  }
+  if (fnName === "manageBudgetEntry") {
+    return { description: "Updating Budgeter entry", emotion: "thinking" };
+  }
+  if (fnName === "addBudgetDebt") {
+    const p = (fnArgs?.person || fnArgs?.name || fnArgs?.contact) as string | undefined;
+    return { description: p ? `Logging debt for "${p}"` : "Logging peer debt / IOU", emotion: "bright" };
+  }
+  if (fnName === "recordDebtPayment") {
+    const p = (fnArgs?.person || fnArgs?.name || fnArgs?.contact) as string | undefined;
+    return { description: p ? `Recording payment from/to "${p}"` : "Recording debt payment", emotion: "bright" };
+  }
+  if (fnName === "manageBudgetDebt") {
+    return { description: "Checking or updating debts", emotion: "thinking" };
+  }
+  return { description: `Consulting notes: ${fnName}`, emotion: "thinking" };
+}
+
+function buildDeterministicToolSummary(
+  executedToolResults: Array<{ name: string; args: Record<string, unknown>; outputJson: string }>
+): string {
+  const lines: string[] = [];
+  for (const tool of executedToolResults) {
+    let parsed: any = null;
+    try {
+      parsed = JSON.parse(tool.outputJson);
+    } catch {
+      parsed = null;
+    }
+    if (parsed?.error) {
+      lines.push(`> [!warning] ${tool.name} failed\n> ${parsed.error}`);
+      continue;
+    }
+    if (tool.name === "addBudgetTransaction" && parsed?.transaction) {
+      const tx = parsed.transaction;
+      const bal = parsed.wallet?.current_balance;
+      const cur = parsed.wallet?.currency || "PHP";
+      lines.push(
+        `> [!success] Logged **${tx.title}**\n> - Amount: **${tx.amount}** (${cur})\n> - Category: **${parsed.category || parsed.labelName || "Uncategorized"}**\n> - Date: \`${tx.date}\`${bal != null ? `\n> - Updated wallet: **${bal}** (${cur})` : ""}`
+      );
+      continue;
+    }
+    if (tool.name === "addBudgetSubscription" && parsed?.recurringItem) {
+      const sub = parsed.recurringItem;
+      lines.push(
+        `> [!success] Added subscription **${sub.title}**\n> - Amount: **${sub.amount}** (${sub.cadence})\n> - Category: **${parsed.category || parsed.labelName || "Uncategorized"}**\n> - Starts: \`${sub.start_date}\``
+      );
+      continue;
+    }
+    if (tool.name === "updateBudgetWallet" && parsed?.wallet) {
+      lines.push(
+        `> [!success] Wallet Updated\n> Current balance: **${parsed.wallet.current_balance}** (${parsed.wallet.currency})`
+      );
+      continue;
+    }
+    if (tool.name === "getBudgetSummary" && parsed?.wallet) {
+      const fc = parsed.forecast
+        ? `\n> - Forecast on \`${parsed.forecast.targetDate}\`: **${parsed.forecast.expectedRecurringOnly}** (${parsed.wallet.currency})`
+        : "";
+      lines.push(
+        `> [!info] Budget Summary\n> - Current wallet: **${parsed.wallet.current_balance}** (${parsed.wallet.currency})\n> - Active subscriptions: **${parsed.activeSubscriptionsCount}**${fc}`
+      );
+      continue;
+    }
+    if (tool.name === "addBudgetDebt" && parsed?.debt) {
+      const d = parsed.debt;
+      const dirText = d.direction === "i_owe_them" ? `You owe ${d.person}` : `${d.person} owes you`;
+      lines.push(
+        `> [!success] Logged Debt — **${dirText}**\n> - Amount: **${d.amount}**\n> - Note: ${d.note || "IOU"}\n> - Date: \`${d.date}\``
+      );
+      continue;
+    }
+    if (tool.name === "recordDebtPayment" && Array.isArray(parsed?.debts)) {
+      const rows = parsed.debts
+        .map((d: any) => `> - **${d.person}** (${d.note || "IOU"}): Paid **${d.paid}**, remaining **${d.remaining}**${d.settled ? " (Settled)" : ""}`)
+        .join("\n");
+      lines.push(`> [!success] Payment Recorded\n${rows}`);
+      continue;
+    }
+    lines.push(`> [!success] Completed \`${tool.name}\`\n> ${tool.outputJson.slice(0, 300)}`);
+  }
+  return `${lines.join("\n\n")}\n\n<emotion>happy</emotion>`;
+}
 
 export interface ExtractedToolCall {
   name: string;
   args: Record<string, unknown>;
+}
+
+function isKnownToolName(name: string): boolean {
+  return Boolean(getToolByName(name)) || name === "rememberTool";
+}
+
+function parseRelaxedJson(raw: string): { ok: true; value: unknown } | { ok: false } {
+  try {
+    return { ok: true, value: JSON.parse(raw) };
+  } catch {
+    try {
+      const cleaned = raw
+        .replace(/^\s*\/\/.*$/gm, "")
+        .replace(/,\s*([}\]])/g, "$1")
+        .trim();
+      if (!cleaned) return { ok: false };
+      return { ok: true, value: JSON.parse(cleaned) };
+    } catch {
+      return { ok: false };
+    }
+  }
+}
+
+function extractBalancedObjects(input: string): string[] {
+  const objects: string[] = [];
+  let depth = 0;
+  let start = -1;
+  let inString = false;
+  let escape = false;
+
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (escape) {
+      escape = false;
+      continue;
+    }
+    if (ch === "\\" && inString) {
+      escape = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = !inString;
+      continue;
+    }
+    if (inString) continue;
+    if (ch === "{") {
+      if (depth === 0) start = i;
+      depth++;
+    } else if (ch === "}" && depth > 0) {
+      depth--;
+      if (depth === 0 && start !== -1) {
+        objects.push(input.slice(start, i + 1));
+        start = -1;
+      }
+    }
+  }
+  return objects;
 }
 
 export function extractToolCallsFromText(rawText: string): {
@@ -172,22 +383,51 @@ export function extractToolCallsFromText(rawText: string): {
   const toolCalls: ExtractedToolCall[] = [];
   let optionsPayload: RunAgentResult["optionsPayload"] = undefined;
 
-  const handleToolCandidate = (parsed: any) => {
-    if (!parsed || typeof parsed !== "object") return;
-    const name = parsed.action || parsed.name || parsed.tool || parsed.function;
-    if (typeof name !== "string") return;
+  const handleToolCandidate = (parsed: any): boolean => {
+    if (Array.isArray(parsed)) {
+      let accepted = false;
+      for (const item of parsed) {
+        if (handleToolCandidate(item)) accepted = true;
+      }
+      return accepted;
+    }
+    if (!parsed || typeof parsed !== "object") return false;
+
+    const candidate =
+      parsed.tool_call && typeof parsed.tool_call === "object"
+        ? parsed.tool_call
+        : parsed.function_call && typeof parsed.function_call === "object"
+          ? parsed.function_call
+          : parsed;
+
+    const name =
+      candidate.action ||
+      candidate.tool_name ||
+      candidate.function_name ||
+      candidate.name ||
+      candidate.tool ||
+      candidate.function;
+    if (typeof name !== "string" || !isKnownToolName(name)) return false;
 
     let args: Record<string, unknown> = {};
-    if (parsed.action_input && typeof parsed.action_input === "object") {
-      args = parsed.action_input;
-    } else if (parsed.parameters && typeof parsed.parameters === "object") {
-      args = parsed.parameters;
-    } else if (parsed.args && typeof parsed.args === "object") {
-      args = parsed.args;
-    } else if (parsed.arguments && typeof parsed.arguments === "object") {
-      args = parsed.arguments;
+    if (candidate.action_input && typeof candidate.action_input === "object") {
+      args = candidate.action_input;
+    } else if (candidate.parameters && typeof candidate.parameters === "object") {
+      args = candidate.parameters;
+    } else if (candidate.args && typeof candidate.args === "object") {
+      args = candidate.args;
+    } else if (candidate.arguments && typeof candidate.arguments === "object") {
+      args = candidate.arguments;
     } else {
-      const { action, name: _n, tool, function: _f, ...rest } = parsed;
+      const {
+        action,
+        tool_name,
+        function_name,
+        name: _n,
+        tool,
+        function: _f,
+        ...rest
+      } = candidate;
       args = rest;
     }
 
@@ -215,55 +455,69 @@ export function extractToolCallsFromText(rawText: string): {
         };
       }
     }
+    return true;
   };
 
   // 1. Match markdown code fences ```json ... ``` or ``` ... ``` containing tool action signatures
-  const fenceRegex = /```(?:json)?\s*([\s\S]*?"(?:action|name|tool|function)"\s*:\s*"[^"]+"[\s\S]*?)```/gi;
+  const fenceRegex = /```(?:json)?\s*([\s\S]*?"(?:action|tool_name|function_name|name|tool|function)"\s*:\s*"[^"]+"[\s\S]*?)```/gi;
   text = text.replace(fenceRegex, (_match, innerJson) => {
     const trimmed = innerJson.trim();
-    try {
-      const parsed = JSON.parse(trimmed);
-      handleToolCandidate(parsed);
+    const direct = parseRelaxedJson(trimmed);
+    if (direct.ok && handleToolCandidate(direct.value)) {
       return "";
-    } catch {
-      // Fallback regex parsing for malformed askQuestion or webSearch
-      const nameMatch = trimmed.match(/"(?:action|name|tool|function)"\s*:\s*"([^"]+)"/);
-      if (nameMatch) {
-        const toolName = nameMatch[1];
-        if (toolName === "askQuestion") {
-          const qMatch = trimmed.match(/"question"\s*:\s*"([^"]+)"/);
-          const optsMatch = trimmed.match(/"(?:options|choices)"\s*:\s*\[([\s\S]*?)\]/);
-          if (qMatch && optsMatch) {
-            const question = qMatch[1];
-            const options = Array.from(optsMatch[1].matchAll(/"([^"]+)"/g)).map((m: any) => m[1]);
-            if (options.length > 0) {
-              const allowMultiple = /"allowMultiple"\s*:\s*true/i.test(trimmed);
-              optionsPayload = { question, options, allowMultiple };
-              toolCalls.push({ name: "askQuestion", args: { question, options, allowMultiple } });
-              return "";
-            }
-          }
-        } else if (toolName === "webSearch") {
-          const qMatch = trimmed.match(/"query"\s*:\s*"([^"]+)"/);
-          if (qMatch) {
-            toolCalls.push({ name: "webSearch", args: { query: qMatch[1] } });
+    }
+
+    const objects = extractBalancedObjects(trimmed);
+    if (objects.length > 0) {
+      let accepted = 0;
+      for (const objStr of objects) {
+        const parsedObj = parseRelaxedJson(objStr);
+        if (parsedObj.ok && handleToolCandidate(parsedObj.value)) {
+          accepted++;
+        }
+      }
+      if (accepted > 0) {
+        return "";
+      }
+    }
+
+    // Fallback regex parsing for malformed askQuestion, webSearch, or remember
+    const nameMatch = trimmed.match(/"(?:action|tool_name|function_name|name|tool|function)"\s*:\s*"([^"]+)"/);
+    if (nameMatch) {
+      const toolName = nameMatch[1];
+      if (toolName === "askQuestion") {
+        const qMatch = trimmed.match(/"question"\s*:\s*"([^"]+)"/);
+        const optsMatch = trimmed.match(/"(?:options|choices)"\s*:\s*\[([\s\S]*?)\]/);
+        if (qMatch && optsMatch) {
+          const question = qMatch[1];
+          const options = Array.from(optsMatch[1].matchAll(/"([^"]+)"/g)).map((m: any) => m[1]);
+          if (options.length > 0) {
+            const allowMultiple = /"allowMultiple"\s*:\s*true/i.test(trimmed);
+            optionsPayload = { question, options, allowMultiple };
+            toolCalls.push({ name: "askQuestion", args: { question, options, allowMultiple } });
             return "";
           }
-        } else if (toolName === "remember" || toolName === "rememberTool") {
-          const cMatch = trimmed.match(/"content"\s*:\s*"([^"]+)"/);
-          if (cMatch) {
-            const catMatch = trimmed.match(/"category"\s*:\s*"([^"]+)"/);
-            const impMatch = trimmed.match(/"importance"\s*:\s*"([^"]+)"/);
-            toolCalls.push({
-              name: "remember",
-              args: {
-                content: cMatch[1],
-                category: catMatch ? catMatch[1] : undefined,
-                importance: impMatch ? impMatch[1] : undefined,
-              },
-            });
-            return "";
-          }
+        }
+      } else if (toolName === "webSearch") {
+        const qMatch = trimmed.match(/"query"\s*:\s*"([^"]+)"/);
+        if (qMatch) {
+          toolCalls.push({ name: "webSearch", args: { query: qMatch[1] } });
+          return "";
+        }
+      } else if (toolName === "remember" || toolName === "rememberTool") {
+        const cMatch = trimmed.match(/"content"\s*:\s*"([^"]+)"/);
+        if (cMatch) {
+          const catMatch = trimmed.match(/"category"\s*:\s*"([^"]+)"/);
+          const impMatch = trimmed.match(/"importance"\s*:\s*"([^"]+)"/);
+          toolCalls.push({
+            name: "remember",
+            args: {
+              content: cMatch[1],
+              category: catMatch ? catMatch[1] : undefined,
+              importance: impMatch ? impMatch[1] : undefined,
+            },
+          });
+          return "";
         }
       }
     }
@@ -317,13 +571,14 @@ export function extractToolCallsFromText(rawText: string): {
     if (closeBraceIndex !== -1) {
       const candidateJson = text.substring(openBraceIndex, closeBraceIndex + 1);
       let consumed = false;
-      try {
-        const parsed = JSON.parse(candidateJson);
-        handleToolCandidate(parsed);
-        text = text.substring(0, openBraceIndex) + text.substring(closeBraceIndex + 1);
-        searchIdx = openBraceIndex;
-        consumed = true;
-      } catch {
+      const parsedRelaxed = parseRelaxedJson(candidateJson);
+      if (parsedRelaxed.ok) {
+        if (handleToolCandidate(parsedRelaxed.value)) {
+          text = text.substring(0, openBraceIndex) + text.substring(closeBraceIndex + 1);
+          searchIdx = openBraceIndex;
+          consumed = true;
+        }
+      } else {
         const toolName = keyMatch[1];
         if (toolName === "askQuestion") {
           const qMatch = candidateJson.match(/"question"\s*:\s*"([^"]+)"/);
@@ -380,6 +635,7 @@ export type AgentStreamEvent =
   | { type: "trace"; trace: string; tool?: string; description?: string; emotion?: string }
   | { type: "delta"; text: string }
   | { type: "thinking"; text: string }
+  | { type: "reset" }
   | {
       type: "done";
       text: string;
@@ -397,9 +653,12 @@ export function sanitizeHistory(history: ChatMessage[]): GeminiContent[] {
     if (!msg || !msg.parts || msg.parts.length === 0) continue;
 
     const textParts: string[] = [];
+    const imageParts: GeminiPart[] = [];
     for (const part of msg.parts) {
       if (typeof part.text === "string" && part.text.trim()) {
         textParts.push(part.text.trim());
+      } else if (part.imageUrl?.url && msg.role === "user") {
+        imageParts.push({ imageUrl: part.imageUrl });
       } else if (part.functionResponse) {
         const rawContent = part.functionResponse.response?.content;
         let formattedContent = typeof rawContent === "string" ? rawContent : JSON.stringify(part.functionResponse.response);
@@ -416,19 +675,27 @@ export function sanitizeHistory(history: ChatMessage[]): GeminiContent[] {
       }
     }
 
-    if (textParts.length === 0) continue;
+    if (textParts.length === 0 && imageParts.length === 0) continue;
 
     const role: "user" | "model" = msg.role === "tool" || msg.role === "user" ? "user" : "model";
     const combinedText = textParts.join("\n\n");
 
     const prev = sanitized[sanitized.length - 1];
     if (prev && prev.role === role) {
-      const prevText = prev.parts[0]?.text || "";
-      prev.parts = [{ text: `${prevText}\n\n${combinedText}` }];
+      const prevText = prev.parts.find((p) => p.text)?.text || "";
+      const prevImages = prev.parts.filter((p) => p.imageUrl?.url);
+      const nextParts: GeminiPart[] = [];
+      const mergedText = [prevText, combinedText].filter(Boolean).join("\n\n");
+      if (mergedText) nextParts.push({ text: mergedText });
+      nextParts.push(...prevImages, ...imageParts);
+      prev.parts = nextParts;
     } else {
+      const nextParts: GeminiPart[] = [];
+      if (combinedText) nextParts.push({ text: combinedText });
+      nextParts.push(...imageParts);
       sanitized.push({
         role,
-        parts: [{ text: combinedText }],
+        parts: nextParts,
       });
     }
   }
@@ -447,10 +714,23 @@ export function toCleanHistory(history: ChatMessage[]): ChatMessage[] {
     const textParts = msg.parts
       .map((p) => (typeof p.text === "string" ? p.text.trim() : ""))
       .filter((t) => Boolean(t) && !t.startsWith("[Rose used tool"));
+    const imageCount = msg.parts.filter((p) => p.imageUrl?.url).length;
     if (textParts.length > 0 && (msg.role === "user" || msg.role === "model")) {
       clean.push({
         role: msg.role,
-        parts: [{ text: textParts.join("\n\n") }],
+        parts: [
+          {
+            text:
+              imageCount > 0 && msg.role === "user"
+                ? `${textParts.join("\n\n")}\n[Attached ${imageCount} photo${imageCount > 1 ? "s" : ""}]`
+                : textParts.join("\n\n"),
+          },
+        ],
+      });
+    } else if (imageCount > 0 && msg.role === "user") {
+      clean.push({
+        role: "user",
+        parts: [{ text: `[Attached ${imageCount} photo${imageCount > 1 ? "s" : ""}]` }],
       });
     }
   }
@@ -460,7 +740,8 @@ export function toCleanHistory(history: ChatMessage[]): ChatMessage[] {
 export async function* runAgentChatStream(
   history: ChatMessage[],
   newMessageText: string,
-  trace?: RoseLangfuseTrace
+  trace?: RoseLangfuseTrace,
+  images?: ChatImageAttachment[]
 ): AsyncGenerator<AgentStreamEvent> {
   const traces: string[] = [];
   const addTrace = (label: string) => {
@@ -476,10 +757,19 @@ export async function* runAgentChatStream(
   };
 
   const activeHistory: ChatMessage[] = [...history];
-  if (newMessageText) {
+  if (newMessageText || (images && images.length > 0)) {
+    const userParts: ChatMessage["parts"] = [];
+    if (newMessageText) userParts.push({ text: newMessageText });
+    if (images && images.length > 0) {
+      for (const img of images) {
+        if (img?.dataUrl) {
+          userParts.push({ imageUrl: { url: img.dataUrl, detail: "auto" } });
+        }
+      }
+    }
     activeHistory.push({
       role: "user",
-      parts: [{ text: newMessageText }],
+      parts: userParts,
     });
   }
 
@@ -624,7 +914,10 @@ export async function* runAgentChatStream(
     }
 
     if (currentTurnFunctionCalls.length > 0) {
-      accumulatedText = "";
+      if (accumulatedText) {
+        accumulatedText = "";
+        yield { type: "reset" };
+      }
       activeHistory.push({
         role: "model",
         parts: currentTurnFunctionCalls.map((fc) => ({ functionCall: fc })),
@@ -651,36 +944,7 @@ export async function* runAgentChatStream(
 
         const fnName = fc.name;
         const fnArgs = fc.args || {};
-        let toolDescription = "Searching the web";
-        let toolEmotion = "researching";
-
-        if (fnName === "webSearch") {
-          const q = (fnArgs as any)?.query;
-          toolDescription = q ? `Browsing the library for "${q}"` : "Browsing the archives in the library";
-          toolEmotion = "researching";
-        } else if (fnName === "askQuestion") {
-          toolDescription = "Pondering clarifying questions for you";
-          toolEmotion = "thinking";
-        } else if (fnName === "recall") {
-          const i = (fnArgs as any)?.index || (fnArgs as any)?.key || (fnArgs as any)?.query;
-          toolDescription = i ? `Flipping through diary entries on "${i}"` : "Flipping through diary";
-          toolEmotion = "thinking";
-        } else if (fnName === "learn") {
-          const i = (fnArgs as any)?.index || (fnArgs as any)?.key || (fnArgs as any)?.topic;
-          toolDescription = i ? `Writing a new entry on "${i}" in diary` : "Writing a new keepsake in diary";
-          toolEmotion = "bright";
-        } else if (fnName === "remember" || fnName === "rememberTool") {
-          const c = (fnArgs as any)?.description || (fnArgs as any)?.content || (fnArgs as any)?.index;
-          toolDescription = c ? `Updating diary entry on "${c.slice(0, 35)}${c.length > 35 ? "..." : ""}"` : "Updating diary";
-          toolEmotion = "bright";
-        } else if (fnName === "forget") {
-          const i = (fnArgs as any)?.index || (fnArgs as any)?.key;
-          toolDescription = i ? `Gently setting aside diary notes on "${i}"` : "Setting aside old diary notes";
-          toolEmotion = "thinking";
-        } else {
-          toolDescription = `Consulting notes: ${fnName}`;
-          toolEmotion = "thinking";
-        }
+        const { description: toolDescription, emotion: toolEmotion } = describeToolAction(fnName, fnArgs);
 
         addTrace(toolDescription);
         yield {
@@ -731,6 +995,12 @@ export async function* runAgentChatStream(
         });
       }
 
+      // Always record tool responses in conversation history before synthesizing / looping
+      activeHistory.push({
+        role: "tool",
+        parts: functionResponseParts,
+      });
+
       // Capture all executed tools in structured format for Groq processing
       const executedToolResults = currentTurnFunctionCalls.map((fc, idx) => ({
         name: fc.name,
@@ -738,11 +1008,10 @@ export async function* runAgentChatStream(
         outputJson: (functionResponseParts[idx]?.functionResponse?.response?.content as string) || "{}",
       }));
 
-      // If tools were called, Groq (or local Ollama in dev) processes the structured JSON output
-      const groqApiKey = process.env.GROQ_API_KEY;
+      // If tools were called, Groq (when validly configured) or local Ollama synthesizes the output
       let synthesizedText = "";
 
-      if (executedToolResults.length > 0 && (groqApiKey || useOllamaProvider)) {
+      if (executedToolResults.length > 0 && (hasValidGroqApiKey() || useOllamaProvider)) {
         addTrace("Reading through references & writing my answer");
         yield {
           type: "trace",
@@ -853,6 +1122,46 @@ Carefully analyze and understand these search findings. Provide a brief, well-st
             lastErrorMessage = synthErr?.message || String(synthErr);
             console.error("[AgentRunner] Synthesis stream error:", lastErrorMessage);
           }
+        } else {
+          const toolResultsText = executedToolResults
+            .map((t: { name: string; outputJson: string }) => `- Tool \`${t.name}\` returned: ${t.outputJson}`)
+            .join("\n");
+          const genericFollowUp = `The following tool calls have already completed for the user message "${newMessageText}":\n\n${toolResultsText}\n\nProvide a concise, friendly confirmation summarizing the exact results (do NOT call the same tool again). End with <emotion>happy</emotion>.`;
+
+          activeHistory.push({
+            role: "user",
+            parts: [{ text: genericFollowUp }],
+          });
+
+          addTrace("Summarizing completed action");
+          yield {
+            type: "trace",
+            trace: "Summarizing completed action",
+            description: "Summarizing completed action",
+            emotion: "thinking",
+          };
+
+          const sanitized = sanitizeHistory(activeHistory);
+          try {
+            const synthStream = useOllamaProvider
+              ? callOllamaStream(ROSE_SYSTEM_INSTRUCTION, sanitized)
+              : callGeminiStream(ROSE_SYSTEM_INSTRUCTION, sanitized);
+            for await (const chunk of synthStream) {
+              if (chunk.textChunk) {
+                synthesizedText += chunk.textChunk;
+                accumulatedText += chunk.textChunk;
+                yield { type: "delta", text: chunk.textChunk };
+              }
+            }
+          } catch (synthErr: any) {
+            lastErrorMessage = synthErr?.message || String(synthErr);
+            console.error("[AgentRunner] Tool follow-up stream error:", lastErrorMessage);
+          }
+        }
+
+        if (!synthesizedText.trim() && !optionsPayload) {
+          synthesizedText = buildDeterministicToolSummary(executedToolResults);
+          accumulatedText += synthesizedText;
         }
       }
 
@@ -919,6 +1228,7 @@ Carefully analyze and understand these search findings. Provide a brief, well-st
     }
 
     if (currentTurnText) {
+      accumulatedText = currentTurnText;
       activeHistory.push({
         role: "model",
         parts: [{ text: currentTurnText }],
@@ -984,6 +1294,27 @@ Your Objectives:
    - 'recall': MANDATORY — use to READ the full description behind any memory index listed in the injected Memory Index context. Before you reference details about the user (portfolio, goals, allergies, preferences, projects), FIRST call 'recall' with the matching index and use its returned description. Never guess index contents from the excerpt alone.
    - 'remember': Use to EDIT/update an existing memory index's description when the user corrects or expands previously saved information. Do not use for brand-new facts — those go through 'learn'.
    - 'forget': Use to DELETE an existing memory index when the user asks that something no longer be remembered.
+   - 'addBudgetTransaction': Use to log a one-time purchase or income in Machi Budgeter (e.g. "Coffee 185", "Burrito 200", "Bonus 5000"). Exact JSON args: {"title": string, "amount": number, "category"?: string, "type"?: "expense"|"income", "date"?: "YYYY-MM-DD", "icon"?: string, "note"?: string, "adjustWallet"?: boolean}.
+   - 'addBudgetSubscription': Use to save a recurring subscription or recurring income in Machi Budgeter (e.g. "YouTube subscription 300", "Spotify 149", "Salary 25000 semimonthly"). Exact JSON args: {"title": string, "amount": number, "category"?: string, "type"?: "expense"|"income", "cadence"?: "monthly"|"semimonthly"|"weekly"|"biweekly"|"yearly", "startDate"?: "YYYY-MM-DD", "dayOfMonth"?: number, "secondDayOfMonth"?: number, "dayOfWeek"?: number, "monthOfYear"?: number, "endDate"?: "YYYY-MM-DD", "icon"?: string, "note"?: string}.
+   - 'updateBudgetWallet': Use to set or adjust the user's current Budgeter wallet anchor balance or currency (PHP, USD, EUR, JPY, SGD). Exact JSON args: {"balance"?: number, "delta"?: number, "currency"?: string}.
+   - 'getBudgetSummary': Use to read current wallet balance, subscriptions, recent transactions, and exact recurring-only projected balance on any future YYYY-MM-DD 'targetDate' (e.g. June 2). Exact JSON args: {"targetDate"?: "YYYY-MM-DD"}.
+   - 'manageBudgetEntry': Use to pause, resume, delete a subscription, skip/unskip a subscription on a specific date, or delete a one-time transaction. Exact JSON args: {"action": string, "id"?: string, "title"?: string, "date"?: "YYYY-MM-DD"}.
+   - 'addBudgetDebt': Use to log a peer debt / IOU in Machi Budgeter (e.g. "Juan owes me 2000 for concert tickets", "I owe Alyssa 500 for dinner"). Exact JSON args: {"person": string, "amount": number, "direction"?: "they_owe_me"|"i_owe_them", "note"?: string, "date"?: "YYYY-MM-DD", "dueDate"?: "YYYY-MM-DD", "adjustWallet"?: boolean}. Defaults 'adjustWallet' to false.
+   - 'recordDebtPayment': Use to record a flexible partial or full payment on a peer debt (e.g. "Juan paid 300 today", "I paid Alyssa 250"). Exact JSON args: {"person": string, "amount": number, "debtId"?: string, "direction"?: "they_owe_me"|"i_owe_them", "note"?: string, "date"?: "YYYY-MM-DD", "adjustWallet"?: boolean}. Applies FIFO to oldest open debt for that person, auto-settles at 0 remaining, defaults 'adjustWallet' to true.
+   - 'manageBudgetDebt': Use to summarize debts ("How much does Juan still owe me?"), settle a debt or contact ("Settle Alyssa"), reopen a debt, or delete a debt. Exact JSON args: {"action": "summary"|"settle_debt"|"settle_contact"|"reopen_debt"|"delete_debt", "person"?: string, "debtId"?: string, "adjustWallet"?: boolean}.
+
+   Budgeter Zero-Friction Defaults & Field Names (MANDATORY):
+   - NEVER ask clarifying questions about category, icon, date, or cadence when the user provides a product/service name and price. Execute the tool immediately!
+   - 'title' is ALWAYS the product, item, or subscription name (e.g. "Burrito", "Coffee", "YouTube Premium"). 'category' is ALWAYS the spending/income category (e.g. "Food & Dining", "Streaming"). NEVER use "label" as a parameter name.
+   - If NO date is provided, omit 'date'/'startDate' so the tool defaults to today's local date.
+   - The injected local date ('clientDate') is ALWAYS today's real current date — never treat it as a future date.
+   - If a subscription is added with NO cadence specified, omit 'cadence' so the tool defaults to 'monthly' (billing day = today unless specified).
+   - If NO category or icon is specified, omit 'category'/'icon' so the tool automatically infers the matching Supabase category label and Lucide icon.
+   - After saving, confirm clearly in a concise callout/table with the title, amount, inferred category, date/cadence, and updated wallet balance.
+
+4. Vision & Attached Photos:
+   - You can read and inspect photos attached by the user (receipts, invoices, bills, screenshots, UI layouts, diagrams, handwritten notes).
+   - Extract exact details (such as store name, total price, date, line items, or error codes) and combine them with your tools when relevant (e.g., logging a receipt total directly via 'addBudgetTransaction' or 'addBudgetSubscription').
 
 Formatting Rules (CRITICAL — Always Use Rich Markdown):
 The chat interface is powered by an Obsidian-flavored MarkdownRenderer from @mono/components. ALWAYS structure your responses with rich, expressive Markdown using the formatting options below:
@@ -1096,6 +1427,10 @@ export interface ChatMessage {
   role: "user" | "model" | "tool";
   parts: Array<{
     text?: string;
+    imageUrl?: {
+      url: string;
+      detail?: "auto" | "low" | "high";
+    };
     functionCall?: {
       name: string;
       args: any;
@@ -1123,7 +1458,8 @@ export async function runAgentChat(
   history: ChatMessage[],
   newMessageText: string,
   onTrace?: (trace: string, emotion?: string) => void,
-  trace?: RoseLangfuseTrace
+  trace?: RoseLangfuseTrace,
+  images?: ChatImageAttachment[]
 ): Promise<RunAgentResult> {
   const traces: string[] = [];
 
@@ -1140,10 +1476,19 @@ export async function runAgentChat(
 
   const activeHistory: ChatMessage[] = [...history];
 
-  if (newMessageText) {
+  if (newMessageText || (images && images.length > 0)) {
+    const userParts: ChatMessage["parts"] = [];
+    if (newMessageText) userParts.push({ text: newMessageText });
+    if (images && images.length > 0) {
+      for (const img of images) {
+        if (img?.dataUrl) {
+          userParts.push({ imageUrl: { url: img.dataUrl, detail: "auto" } });
+        }
+      }
+    }
     activeHistory.push({
       role: "user",
-      parts: [{ text: newMessageText }],
+      parts: userParts,
     });
   }
 
@@ -1332,37 +1677,7 @@ export async function runAgentChat(
 
         const fnName = part.functionCall.name;
         const fnArgs = part.functionCall.args || {};
-
-        let toolDescription = "Searching the web";
-        let toolEmotion = "researching";
-
-        if (fnName === "webSearch") {
-          const q = (fnArgs as any)?.query;
-          toolDescription = q ? `Browsing the library for "${q}"` : "Browsing the archives in the library";
-          toolEmotion = "researching";
-        } else if (fnName === "askQuestion") {
-          toolDescription = "Pondering clarifying questions for you";
-          toolEmotion = "thinking";
-        } else if (fnName === "recall") {
-          const i = (fnArgs as any)?.index || (fnArgs as any)?.key || (fnArgs as any)?.query;
-          toolDescription = i ? `Flipping through diary entries on "${i}"` : "Flipping through diary";
-          toolEmotion = "thinking";
-        } else if (fnName === "learn") {
-          const i = (fnArgs as any)?.index || (fnArgs as any)?.key || (fnArgs as any)?.topic;
-          toolDescription = i ? `Writing a new entry on "${i}" in diary` : "Writing a new keepsake in diary";
-          toolEmotion = "bright";
-        } else if (fnName === "remember" || fnName === "rememberTool") {
-          const c = (fnArgs as any)?.description || (fnArgs as any)?.content || (fnArgs as any)?.index;
-          toolDescription = c ? `Updating diary entry on "${c.slice(0, 35)}${c.length > 35 ? "..." : ""}"` : "Updating diary";
-          toolEmotion = "bright";
-        } else if (fnName === "forget") {
-          const i = (fnArgs as any)?.index || (fnArgs as any)?.key;
-          toolDescription = i ? `Gently setting aside diary notes on "${i}"` : "Setting aside old diary notes";
-          toolEmotion = "thinking";
-        } else {
-          toolDescription = `Consulting notes: ${fnName}`;
-          toolEmotion = "thinking";
-        }
+        const { description: toolDescription, emotion: toolEmotion } = describeToolAction(fnName, fnArgs);
 
         addTrace(toolDescription, toolEmotion);
 
@@ -1406,6 +1721,12 @@ export async function runAgentChat(
         });
       }
 
+      // Always record tool responses in conversation history before synthesizing / looping
+      activeHistory.push({
+        role: "tool",
+        parts: functionResponseParts,
+      });
+
       // Capture executed tools in structured format for Groq
       const executedToolResults = toolCallParts.map((p: any, idx: number) => ({
         name: p.functionCall.name,
@@ -1413,10 +1734,9 @@ export async function runAgentChat(
         outputJson: (functionResponseParts[idx]?.functionResponse?.response?.content as string) || "{}",
       }));
 
-      const groqApiKey = process.env.GROQ_API_KEY;
       let synthText = "";
 
-      if (executedToolResults.length > 0 && (groqApiKey || useOllamaProvider)) {
+      if (executedToolResults.length > 0 && (hasValidGroqApiKey() || useOllamaProvider)) {
         addTrace("Reading through references & writing my answer", "thinking");
         const synthModel = useOllamaProvider
           ? `ollama:${await getOllamaModelLabel()}`
@@ -1489,6 +1809,33 @@ Carefully analyze and understand these search findings. Provide a brief, well-st
           } catch {
             // ignore
           }
+        } else {
+          const toolResultsText = executedToolResults
+            .map((t: { name: string; outputJson: string }) => `- Tool \`${t.name}\` returned: ${t.outputJson}`)
+            .join("\n");
+          const genericFollowUp = `The following tool calls have already completed for the user message "${newMessageText}":\n\n${toolResultsText}\n\nProvide a concise, friendly confirmation summarizing the exact results (do NOT call the same tool again). End with <emotion>happy</emotion>.`;
+
+          activeHistory.push({
+            role: "user",
+            parts: [{ text: genericFollowUp }],
+          });
+
+          addTrace("Summarizing completed action", "thinking");
+          const sanitized = sanitizeHistory(activeHistory);
+          try {
+            const synthResponse = useOllamaProvider
+              ? await callOllamaChat(ROSE_SYSTEM_INSTRUCTION, sanitized)
+              : await callGemini(ROSE_SYSTEM_INSTRUCTION, sanitized);
+            const synthCandidate = synthResponse?.candidates?.[0];
+            const synthPart = synthCandidate?.content?.parts?.find((p: any) => p.text);
+            synthText = synthPart?.text || "";
+          } catch {
+            // ignore
+          }
+        }
+
+        if (!synthText.trim() && !optionsPayload) {
+          synthText = buildDeterministicToolSummary(executedToolResults);
         }
       }
 

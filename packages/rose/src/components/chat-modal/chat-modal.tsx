@@ -30,10 +30,14 @@ import {
   Settings,
   Mic,
   MicOff,
+  ImagePlus,
 } from "lucide-react";
 import { useAuth } from "@mono/auth";
-import { MarkdownRenderer, Button } from "@mono/components";
+import { MarkdownRenderer, Button, Tooltip } from "@mono/components";
 import { runAgentChat, formatErrorCallout, type ChatMessage, type RunAgentResult } from "../../agent/agentRunner";
+import type { ChatImageAttachment } from "../../agent/gatewayClient";
+import { prepareImageAttachment } from "../../utils/image-attachment";
+import { ROSE_MAX_IMAGES_PER_MESSAGE, ROSE_PHOTO_USAGE_MULTIPLIER } from "../../utils/usage";
 import { ROSE_EMOTIONS, extractEmotion } from "../../agent/roseEmotions";
 import { getRoseApiBasePath } from "../../utils/endpoints";
 import { getAgentCommandCategories, type CommandCategory } from "../../agent/commandRegistry";
@@ -243,6 +247,8 @@ export interface RoseChatProps {
   initialMessage?: string;
   defaultSidebarOpen?: boolean;
   className?: string;
+  originApp?: string;
+  onTurnComplete?: (result: { text: string; traces: string[]; emotion: string }) => void;
   onClose?: () => void;
 }
 
@@ -257,6 +263,8 @@ export function RoseChat({
   initialMessage = DEFAULT_WELCOME_TEXT,
   defaultSidebarOpen = false,
   className = "",
+  originApp,
+  onTurnComplete,
   onClose,
 }: RoseChatProps) {
   const { user, session } = useAuth();
@@ -314,9 +322,13 @@ export function RoseChat({
   }, [showSidebar]);
   const [showSettings, setShowSettings] = useState(false);
   const [activeSlashIndex, setActiveSlashIndex] = useState(0);
+  const [pendingImages, setPendingImages] = useState<ChatImageAttachment[]>([]);
+  const [imageError, setImageError] = useState<string | null>(null);
+  const [isDragOver, setIsDragOver] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const refreshUsageRef = useRef<((newUsage?: RoseUsage) => void) | null>(null);
   const handleSendMessageRef = useRef<(text: string) => Promise<void> | void>(() => {});
 
@@ -491,11 +503,46 @@ export function RoseChat({
     }));
   };
 
-  const handleSendMessage = async (textToSend: string) => {
+  const attachFiles = useCallback(async (files: FileList | File[]) => {
+    const incoming = Array.from(files).filter((f) => f.type.startsWith("image/"));
+    if (incoming.length === 0) {
+      setImageError("Only image files (PNG, JPEG, WebP, GIF) can be attached.");
+      return;
+    }
+    setImageError(null);
+    const remainingSlots = ROSE_MAX_IMAGES_PER_MESSAGE - pendingImages.length;
+    if (remainingSlots <= 0) {
+      setImageError(`You can attach up to ${ROSE_MAX_IMAGES_PER_MESSAGE} photos per message.`);
+      return;
+    }
+    const slice = incoming.slice(0, remainingSlots);
+    const prepared: ChatImageAttachment[] = [];
+    for (const file of slice) {
+      try {
+        prepared.push(await prepareImageAttachment(file));
+      } catch (err) {
+        setImageError(err instanceof Error ? err.message : "Could not attach photo.");
+      }
+    }
+    if (prepared.length > 0) {
+      setPendingImages((prev) => [...prev, ...prepared].slice(0, ROSE_MAX_IMAGES_PER_MESSAGE));
+    }
+  }, [pendingImages.length]);
+
+  const handleSendMessage = async (
+    textToSend: string,
+    explicitImages?: ChatImageAttachment[],
+    baseMessagesOverride?: DisplayMessage[]
+  ) => {
     const text = textToSend.trim();
-    if (!text || isLoading) return;
+    const imagesToSend = explicitImages ?? pendingImages;
+    if ((!text && imagesToSend.length === 0) || isLoading) return;
 
     setInput("");
+    if (!explicitImages) {
+      setPendingImages([]);
+    }
+    setImageError(null);
     setShowSlashMenu(false);
     setIsLoading(true);
     setTraces(["thinking"]);
@@ -503,10 +550,18 @@ export function RoseChat({
 
     const userMsgId = `user-${Date.now()}`;
     const modelMsgId = `model-${Date.now()}`;
+    const baseMessages = baseMessagesOverride ?? messages;
 
     const newMessages: DisplayMessage[] = [
-      ...messages,
-      { id: userMsgId, role: "user", text },
+      ...baseMessages,
+      {
+        id: userMsgId,
+        role: "user",
+        text: text || `[Attached ${imagesToSend.length} photo${imagesToSend.length > 1 ? "s" : ""}]`,
+        ...(imagesToSend.length > 0
+          ? { images: imagesToSend.map((img) => ({ dataUrl: img.dataUrl, name: img.name })) }
+          : {}),
+      },
       {
         id: modelMsgId,
         role: "model",
@@ -519,11 +574,12 @@ export function RoseChat({
     setMessages(newMessages);
 
     // Auto-title active conversation on first user prompt if still default
+    const titleSeed = text || (imagesToSend[0]?.name ? `Photo: ${imagesToSend[0].name}` : "Photo Analysis");
     updateActiveConversation((conv) => {
       const isFirstPrompt = conv.title === "New Conversation";
       return {
         ...conv,
-        title: isFirstPrompt ? generateConversationTitle(text) : conv.title,
+        title: isFirstPrompt ? generateConversationTitle(titleSeed) : conv.title,
         messages: newMessages,
         updatedAt: new Date().toISOString(),
       };
@@ -541,17 +597,23 @@ export function RoseChat({
         headers["x-user-id"] = user.id;
       }
 
+      const now = new Date();
+      const clientDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
       const res = await fetch(`${apiBasePath}/chat`, {
         method: "POST",
         headers,
         body: JSON.stringify({
           message: text,
+          ...(imagesToSend.length > 0 ? { images: imagesToSend } : {}),
           history,
           stream: true,
+          ...(originApp ? { originApp } : {}),
+          clientDate,
           conversationId: activeConv.id,
           title:
             activeConv.title === "New Conversation"
-              ? generateConversationTitle(text)
+              ? generateConversationTitle(titleSeed)
               : activeConv.title,
         }),
       });      if (!res.ok) {
@@ -620,6 +682,149 @@ export function RoseChat({
           }
         };
 
+        const processSseLine = (rawLine: string) => {
+          const trimmed = rawLine.trim();
+          if (!trimmed.startsWith("data:")) return;
+          const dataStr = trimmed.replace(/^data:\s*/, "");
+          if (!dataStr) return;
+
+          try {
+            const event = JSON.parse(dataStr);
+
+            if (event.type === "trace" && event.trace) {
+              if (!accumulatedTraces.includes(event.trace)) {
+                accumulatedTraces.push(event.trace);
+                setTraces([...accumulatedTraces]);
+              }
+              const newEmotion =
+                event.emotion ||
+                (event.trace.toLowerCase().includes("search") ? "researching" : "thinking");
+              setCurrentEmotion(newEmotion);
+              setMessages((prev) =>
+                prev.map((msg) =>
+                  msg.id === modelMsgId
+                    ? {
+                        ...msg,
+                        emotion: newEmotion,
+                        traces: [...accumulatedTraces],
+                      }
+                    : msg
+                )
+              );
+            } else if (event.type === "thinking" && typeof event.text === "string") {
+              const thinkingChunk = event.text;
+              setMessages((prev) =>
+                prev.map((msg) =>
+                  msg.id === modelMsgId
+                    ? {
+                        ...msg,
+                        thinkingText: `${(msg as { thinkingText?: string }).thinkingText || ""}${thinkingChunk}`,
+                      }
+                    : msg
+                )
+              );
+            } else if (event.type === "reset") {
+              cancelStreamFlush();
+              accumulatedStreamText = "";
+              setStreamingPreview("Thinking…");
+              setMessages((prev) =>
+                prev.map((msg) =>
+                  msg.id === modelMsgId ? { ...msg, text: "" } : msg
+                )
+              );
+            } else if (event.type === "delta" && typeof event.text === "string") {
+              accumulatedStreamText += event.text;
+              scheduleStreamFlush();
+            } else if (event.type === "done") {
+              streamFinished = true;
+              cancelStreamFlush();
+              const nextHistory = event.history || [];
+              setHistory(nextHistory);
+              const finalEmotion = event.emotion || "happy";
+              setCurrentEmotion(finalEmotion);
+
+              const finalMsgText = event.text || accumulatedStreamText;
+              const isWarn = finalMsgText.includes("[!warning]");
+              const isErr = finalMsgText.includes("[!danger]") || finalMsgText.includes("[!error]");
+              const variant: "normal" | "warning" | "error" = isWarn
+                ? "warning"
+                : isErr
+                ? "error"
+                : "normal";
+
+              setMessages((prev) => {
+                const updated = prev.map((msg) =>
+                  msg.id === modelMsgId
+                    ? {
+                        ...msg,
+                        text: finalMsgText,
+                        emotion: finalEmotion,
+                        traces: event.traces || accumulatedTraces,
+                        optionsPayload: event.optionsPayload,
+                        variant,
+                      }
+                    : msg
+                );
+
+                updateActiveConversation((c) => ({
+                  ...c,
+                  messages: updated,
+                  history: nextHistory,
+                  lastEmotion: finalEmotion,
+                  updatedAt: new Date().toISOString(),
+                }));
+
+                return updated;
+              });
+
+              if (isVoiceMode && autoSpeak) {
+                const toSpeak = cleanTextForSpeech(finalMsgText);
+                if (toSpeak) speak(toSpeak);
+              }
+
+              if (event.usage) {
+                setCurrentUsage(event.usage);
+                refreshUsageRef.current?.(event.usage);
+              } else {
+                refreshUsageRef.current?.();
+              }
+
+              onTurnComplete?.({
+                text: finalMsgText,
+                traces: event.traces || accumulatedTraces,
+                emotion: finalEmotion,
+              });
+            } else if (event.type === "error") {
+              streamFinished = true;
+              cancelStreamFlush();
+              const errorMsg = event.message || event.text || "An unexpected error occurred.";
+              const { cleanText, emotion } = extractEmotion(
+                event.text || formatErrorCallout("System Error", errorMsg)
+              );
+              setCurrentEmotion(emotion || "sad");
+              setMessages((prev) => {
+                const updated: DisplayMessage[] = prev.map((msg) =>
+                  msg.id === modelMsgId
+                    ? { ...msg, text: cleanText, emotion: emotion || "sad", variant: "error" as const }
+                    : msg
+                );
+                updateActiveConversation((c) => ({
+                  ...c,
+                  messages: updated,
+                  lastEmotion: emotion || "sad",
+                  updatedAt: new Date().toISOString(),
+                }));
+                return updated;
+              });
+              if (isVoiceMode && autoSpeak) {
+                speak(cleanText);
+              }
+            }
+          } catch {
+            // ignore malformed SSE line
+          }
+        };
+
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
@@ -629,135 +834,65 @@ export function RoseChat({
           buffer = lines.pop() || "";
 
           for (const line of lines) {
-            const trimmed = line.trim();
-            if (!trimmed.startsWith("data:")) continue;
-            const dataStr = trimmed.replace(/^data:\s*/, "");
-            if (!dataStr) continue;
-
-            try {
-              const event = JSON.parse(dataStr);
-
-              if (event.type === "trace" && event.trace) {
-                if (!accumulatedTraces.includes(event.trace)) {
-                  accumulatedTraces.push(event.trace);
-                  setTraces([...accumulatedTraces]);
-                }
-                const newEmotion =
-                  event.emotion ||
-                  (event.trace.toLowerCase().includes("search") ? "researching" : "thinking");
-                setCurrentEmotion(newEmotion);
-                setMessages((prev) =>
-                  prev.map((msg) =>
-                    msg.id === modelMsgId
-                      ? {
-                          ...msg,
-                          emotion: newEmotion,
-                          traces: [...accumulatedTraces],
-                        }
-                      : msg
-                  )
-                );
-              } else if (event.type === "thinking" && typeof event.text === "string") {
-                const thinkingChunk = event.text;
-                setMessages((prev) =>
-                  prev.map((msg) =>
-                    msg.id === modelMsgId
-                      ? {
-                          ...msg,
-                          thinkingText: `${(msg as { thinkingText?: string }).thinkingText || ""}${thinkingChunk}`,
-                        }
-                      : msg
-                  )
-                );
-              } else if (event.type === "delta" && typeof event.text === "string") {
-                accumulatedStreamText += event.text;
-                scheduleStreamFlush();
-              } else if (event.type === "done") {
-                streamFinished = true;
-                cancelStreamFlush();
-                const nextHistory = event.history || [];
-                setHistory(nextHistory);
-                const finalEmotion = event.emotion || "happy";
-                setCurrentEmotion(finalEmotion);
-
-                const finalMsgText = event.text || accumulatedStreamText;
-                const isWarn = finalMsgText.includes("[!warning]");
-                const isErr = finalMsgText.includes("[!danger]") || finalMsgText.includes("[!error]");
-                const variant: "normal" | "warning" | "error" = isWarn
-                  ? "warning"
-                  : isErr
-                  ? "error"
-                  : "normal";
-
-                setMessages((prev) => {
-                  const updated = prev.map((msg) =>
-                    msg.id === modelMsgId
-                      ? {
-                          ...msg,
-                          text: finalMsgText,
-                          emotion: finalEmotion,
-                          traces: event.traces || accumulatedTraces,
-                          optionsPayload: event.optionsPayload,
-                          variant,
-                        }
-                      : msg
-                  );
-
-                  updateActiveConversation((c) => ({
-                    ...c,
-                    messages: updated,
-                    history: nextHistory,
-                    lastEmotion: finalEmotion,
-                    updatedAt: new Date().toISOString(),
-                  }));
-
-                  return updated;
-                });
-
-                if (isVoiceMode && autoSpeak) {
-                  const toSpeak = cleanTextForSpeech(finalMsgText);
-                  if (toSpeak) speak(toSpeak);
-                }
-
-                if (event.usage) {
-                  setCurrentUsage(event.usage);
-                  refreshUsageRef.current?.(event.usage);
-                } else {
-                  refreshUsageRef.current?.();
-                }
-              } else if (event.type === "error") {
-                streamFinished = true;
-                cancelStreamFlush();
-                const errorMsg = event.message || event.text || "An unexpected error occurred.";
-                const { cleanText, emotion } = extractEmotion(
-                  event.text || formatErrorCallout("System Error", errorMsg)
-                );
-                setCurrentEmotion(emotion || "sad");
-                setMessages((prev) => {
-                  const updated: DisplayMessage[] = prev.map((msg) =>
-                    msg.id === modelMsgId
-                      ? { ...msg, text: cleanText, emotion: emotion || "sad", variant: "error" as const }
-                      : msg
-                  );
-                  updateActiveConversation((c) => ({
-                    ...c,
-                    messages: updated,
-                    lastEmotion: emotion || "sad",
-                    updatedAt: new Date().toISOString(),
-                  }));
-                  return updated;
-                });
-                if (isVoiceMode && autoSpeak) {
-                  speak(cleanText);
-                }
-              }
-            } catch {
-              // ignore malformed SSE line
-            }
+            processSseLine(line);
           }
-          if (!streamFinished) {
-            cancelStreamFlush();
-            flushStreamText();
+        }
+
+        if (buffer.trim()) {
+          for (const tailLine of buffer.split("\n\n")) {
+            processSseLine(tailLine);
+          }
+          buffer = "";
+        }
+
+        if (!streamFinished) {
+          cancelStreamFlush();
+          if (accumulatedStreamText.trim()) {
+            const { cleanText, emotion } = extractEmotion(
+              sanitizeStreamingMarkdown(accumulatedStreamText)
+            );
+            const finalEmotion = emotion || "happy";
+            setCurrentEmotion(finalEmotion);
+            setMessages((prev) => {
+              const updated = prev.map((msg) =>
+                msg.id === modelMsgId
+                  ? { ...msg, text: cleanText, emotion: finalEmotion, traces: [...accumulatedTraces] }
+                  : msg
+              );
+              updateActiveConversation((c) => ({
+                ...c,
+                messages: updated,
+                lastEmotion: finalEmotion,
+                updatedAt: new Date().toISOString(),
+              }));
+              return updated;
+            });
+            onTurnComplete?.({
+              text: cleanText,
+              traces: accumulatedTraces,
+              emotion: finalEmotion,
+            });
+          } else {
+            const interrupted = formatErrorCallout(
+              "Response Interrupted",
+              "Rose's response stream ended unexpectedly before replying. Please check that the API server is running and try again."
+            );
+            const { cleanText, emotion } = extractEmotion(interrupted);
+            setCurrentEmotion(emotion || "sad");
+            setMessages((prev) => {
+              const updated: DisplayMessage[] = prev.map((msg) =>
+                msg.id === modelMsgId
+                  ? { ...msg, text: cleanText, emotion: emotion || "sad", variant: "error" as const }
+                  : msg
+              );
+              updateActiveConversation((c) => ({
+                ...c,
+                messages: updated,
+                lastEmotion: emotion || "sad",
+                updatedAt: new Date().toISOString(),
+              }));
+              return updated;
+            });
           }
         }
       } else {
@@ -811,9 +946,49 @@ export function RoseChat({
         } else {
           refreshUsageRef.current?.();
         }
+
+        onTurnComplete?.({
+          text: result.text,
+          traces: result.traces || [],
+          emotion: finalEmotion,
+        });
       }
-    } catch {
-      // Fallback for mock/test environments
+    } catch (fetchErr: any) {
+      const isTestRuntime =
+        typeof process !== "undefined" &&
+        (process.env?.NODE_ENV === "test" || Boolean(process.env?.VITEST));
+
+      if (!isTestRuntime) {
+        const errorMsg =
+          fetchErr?.message || String(fetchErr) || "Could not reach the Rose AI API server.";
+        const fallbackText = formatErrorCallout(
+          "Connection Error",
+          errorMsg,
+          "Please verify that the API service is running and reachable, then try again."
+        );
+        const { cleanText, emotion } = extractEmotion(fallbackText);
+        setCurrentEmotion(emotion || "sad");
+        setMessages((prev) => {
+          const updated: DisplayMessage[] = prev.map((msg) =>
+            msg.id === modelMsgId
+              ? { ...msg, text: cleanText, emotion: emotion || "sad", variant: "error" as const }
+              : msg
+          );
+          updateActiveConversation((c) => ({
+            ...c,
+            messages: updated,
+            lastEmotion: emotion || "sad",
+            updatedAt: new Date().toISOString(),
+          }));
+          return updated;
+        });
+        if (isVoiceMode && autoSpeak) {
+          speak(cleanText);
+        }
+        return;
+      }
+
+      // Fallback for mock/test environments only
       try {
         const result = await runAgentChat(history, text, (trace: any, emotion: any) => {
           setTraces((prev) => [...prev, trace]);
@@ -888,6 +1063,40 @@ export function RoseChat({
       setIsLoading(false);
       setTraces([]);
     }
+  };
+
+  const handleRetryMessage = (failedMsgIdx: number) => {
+    if (isLoading) return;
+    let userIdx = -1;
+    for (let i = failedMsgIdx - 1; i >= 0; i--) {
+      if (messages[i]?.role === "user") {
+        userIdx = i;
+        break;
+      }
+    }
+    if (userIdx === -1) return;
+
+    const prevUserMsg = messages[userIdx];
+    const trimmedMessages = messages.slice(0, userIdx);
+
+    let retryImages: ChatImageAttachment[] | undefined;
+    if (prevUserMsg.images && prevUserMsg.images.length > 0) {
+      retryImages = prevUserMsg.images.map((img) => {
+        const match = /^data:(image\/[^;]+);base64,/i.exec(img.dataUrl);
+        return {
+          dataUrl: img.dataUrl,
+          mimeType: match ? match[1] : "image/png",
+          ...(img.name ? { name: img.name } : {}),
+        };
+      });
+    }
+
+    const isPhotoPlaceholder =
+      Boolean(retryImages && retryImages.length > 0) &&
+      /^\[Attached \d+ photos?\]$/.test(prevUserMsg.text.trim());
+    const retryText = isPhotoPlaceholder ? "" : prevUserMsg.text;
+
+    void handleSendMessage(retryText, retryImages, trimmedMessages);
   };
 
   useEffect(() => {
@@ -1141,6 +1350,14 @@ export function RoseChat({
               const avatarSrc = isUser ? null : ROSE_EMOTIONS[msg.emotion || "happy"] || currentAvatar;
               const isError = msg.variant === "error" || msg.text?.includes("[!danger]") || msg.text?.includes("[!error]");
               const isWarning = msg.variant === "warning" || msg.text?.includes("[!warning]");
+              const hasVisibleText = Boolean(
+                msg.text && msg.text.trim() && msg.text.trim() !== "''" && msg.text.trim() !== '""'
+              );
+              const canRetry =
+                !isUser &&
+                !isLoading &&
+                (isError || isWarning || !hasVisibleText) &&
+                messages.slice(0, idx).some((m) => m.role === "user");
               const bubbleVariantClass = isError
                 ? "m-rose-msg-bubble--error"
                 : isWarning
@@ -1170,7 +1387,21 @@ export function RoseChat({
 
                   <div className={`m-rose-msg-bubble ${bubbleVariantClass}`.trim()}>
                     {isUser ? (
-                      <p className="m-rose-msg-user-text">{msg.text}</p>
+                      <>
+                        {msg.images && msg.images.length > 0 ? (
+                          <div className="m-rose-msg-images">
+                            {msg.images.map((img, i) => (
+                              <img
+                                key={i}
+                                src={img.dataUrl}
+                                alt={img.name || `Attached photo ${i + 1}`}
+                                className="m-rose-msg-img"
+                              />
+                            ))}
+                          </div>
+                        ) : null}
+                        {msg.text ? <p className="m-rose-msg-user-text">{msg.text}</p> : null}
+                      </>
                     ) : (
                       <>
                         {/* Traces / Thought indicators */}
@@ -1202,9 +1433,9 @@ export function RoseChat({
                           </div>
                         )}
 
-                        {msg.text && msg.text.trim() && msg.text.trim() !== "''" && msg.text.trim() !== '""' ? (
+                        {hasVisibleText ? (
                           <MarkdownRenderer content={msg.text} />
-                        ) : (
+                        ) : isLoading && idx === messages.length - 1 ? (
                           <div className="m-rose-action-indicator">
                             <Sparkles size={14} className="m-rose-action-sparkle" />
                             <span className="m-rose-action-text">
@@ -1220,6 +1451,8 @@ export function RoseChat({
                               <span className="m-rose-wave-dot" style={{ animationDelay: "0.4s" }}>.</span>
                             </span>
                           </div>
+                        ) : (
+                          <MarkdownRenderer content={"> [!warning] No Response Received\n> The assistant turn finished without returning text. Please try again."} />
                         )}
 
                         {/* Option Picker interactive buttons */}
@@ -1253,6 +1486,21 @@ export function RoseChat({
                                 );
                               })}
                             </div>
+                          </div>
+                        )}
+
+                        {canRetry && (
+                          <div className="m-rose-retry-row">
+                            <Button
+                              type="button"
+                              variant="secondary"
+                              size="sm"
+                              className="m-rose-retry-btn"
+                              icon={<RotateCcw size={13} />}
+                              onClick={() => handleRetryMessage(idx)}
+                            >
+                              Try again
+                            </Button>
                           </div>
                         )}
                       </>
@@ -1290,7 +1538,21 @@ export function RoseChat({
           </div>
 
           {/* Input Area */}
-          <div className="m-rose-input-container">
+          <div
+            className={`m-rose-input-container ${isDragOver ? "m-rose-input-container--drag" : ""}`.trim()}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragOver(true);
+            }}
+            onDragLeave={() => setIsDragOver(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setIsDragOver(false);
+              if (e.dataTransfer?.files?.length) {
+                void attachFiles(e.dataTransfer.files);
+              }
+            }}
+          >
             {/* Slash Menu */}
             {showSlashMenu && filteredCommands.length > 0 && (
               <div className="m-rose-slash-menu">
@@ -1326,7 +1588,69 @@ export function RoseChat({
               </div>
             )}
 
+            {pendingImages.length > 0 ? (
+              <div className="m-rose-attachments" aria-label="Attached photos">
+                <div className="m-rose-attach-thumbs">
+                  {pendingImages.map((img, idx) => (
+                    <div key={`${img.name}-${idx}`} className="m-rose-attach-thumb">
+                      <img src={img.dataUrl} alt={img.name || `Photo ${idx + 1}`} />
+                      <button
+                        type="button"
+                        className="m-rose-attach-remove"
+                        aria-label={`Remove photo ${img.name || idx + 1}`}
+                        onClick={() =>
+                          setPendingImages((prev) => prev.filter((_, i) => i !== idx))
+                        }
+                      >
+                        <X size={11} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <span className="m-rose-attach-cost">
+                  {pendingImages.length} photo{pendingImages.length > 1 ? "s" : ""} •{" "}
+                  {pendingImages.length * ROSE_PHOTO_USAGE_MULTIPLIER}x usage (
+                  {pendingImages.length * ROSE_PHOTO_USAGE_MULTIPLIER} turns)
+                  <Tooltip
+                    variant="help"
+                    content={`Each photo attached to Rose consumes ${ROSE_PHOTO_USAGE_MULTIPLIER}x usage (${ROSE_PHOTO_USAGE_MULTIPLIER} turns per photo).`}
+                  />
+                </span>
+              </div>
+            ) : null}
+
+            {imageError ? (
+              <div className="m-rose-attach-error" role="alert">
+                {imageError}
+              </div>
+            ) : null}
+
             <form onSubmit={handleFormSubmit} className="m-rose-input-bar">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                aria-label="Upload photos"
+                style={{ display: "none" }}
+                onChange={(e) => {
+                  if (e.target.files?.length) {
+                    void attachFiles(e.target.files);
+                  }
+                  e.target.value = "";
+                }}
+              />
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="m-rose-attach-btn"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isLoading || pendingImages.length >= ROSE_MAX_IMAGES_PER_MESSAGE}
+                title={`Attach photo (${ROSE_PHOTO_USAGE_MULTIPLIER}x usage per photo)`}
+                aria-label="Attach photo"
+                icon={<ImagePlus size={16} />}
+              />
               <textarea
                 ref={textareaRef}
                 rows={1}
@@ -1341,6 +1665,17 @@ export function RoseChat({
                     setShowSlashMenu(false);
                   }
                 }}
+                onPaste={(e) => {
+                  const items = Array.from(e.clipboardData?.items ?? []);
+                  const imageFiles = items
+                    .filter((item) => item.type.startsWith("image/"))
+                    .map((item) => item.getAsFile())
+                    .filter((f): f is File => Boolean(f));
+                  if (imageFiles.length > 0) {
+                    e.preventDefault();
+                    void attachFiles(imageFiles);
+                  }
+                }}
                 onKeyDown={handleKeyDown}
                 placeholder={placeholder}
                 className="m-rose-input-textarea"
@@ -1350,7 +1685,7 @@ export function RoseChat({
                 type="submit"
                 variant="primary"
                 size="sm"
-                disabled={!input.trim() || isLoading}
+                disabled={(!input.trim() && pendingImages.length === 0) || isLoading}
                 className="m-rose-send-btn"
                 aria-label="Send message"
                 icon={<Send size={16} />}

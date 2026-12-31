@@ -19,7 +19,8 @@ export function AdminNavbar() {
     { label: "TerraPrice", href: "/terra-price", active: pathname.startsWith("/terra-price") },
     { label: "MMM", href: "/mmm", active: pathname.startsWith("/mmm") },
     { label: "Notes", href: "/notes", active: pathname.startsWith("/notes") },
-    { label: "UOweMe", href: "/uoweme", active: pathname.startsWith("/uoweme") },
+    { label: "Budgeter", href: "/budgeter", active: pathname.startsWith("/budgeter") },
+    { label: "Watermark", href: "/watermark", active: pathname.startsWith("/watermark") },
     { label: "Machi Hub", href: "/machi-asia", active: pathname.startsWith("/machi-asia") },
     { label: "Docs", href: "/docs", active: pathname.startsWith("/docs") },
   ];

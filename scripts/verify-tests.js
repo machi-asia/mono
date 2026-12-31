@@ -109,7 +109,22 @@ const gitStatus = spawnSync("git", ["status", "--porcelain"], {
 
 if (gitStatus.stdout) {
   const lines = gitStatus.stdout.split(/\r?\n/).filter(Boolean);
-  const changedFiles = lines.map((line) => line.slice(3).trim());
+  const changedFiles = lines
+    .filter((line) => {
+      const status = line.slice(0, 2);
+      return !status.includes("D");
+    })
+    .map((line) => {
+      let filePath = line.slice(3).trim();
+      if (filePath.includes(" -> ")) {
+        filePath = filePath.split(" -> ").pop().trim();
+      }
+      if (filePath.startsWith('"') && filePath.endsWith('"')) {
+        filePath = filePath.slice(1, -1);
+      }
+      return filePath;
+    })
+    .filter((file) => fs.existsSync(path.join(root, file)));
 
   const sourceFiles = changedFiles.filter((file) => {
     return (

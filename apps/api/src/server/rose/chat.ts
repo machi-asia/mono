@@ -12,12 +12,15 @@ import {
   createLangfuseTrace,
   setMemoryToolContext,
   clearMemoryToolContext,
+  setBudgeterClientDate,
+  clearBudgeterClientDate,
   PERSONALIZATION_CONTEXT_MARKER,
   buildMemoryIndexContext,
   hasMemoryContext,
   type ChatMessage,
+  type ChatImageAttachment,
 } from "@mono/rose/agent";
-import { checkAndIncrementRoseUsage } from "./usage-calc";
+import { checkAndIncrementRoseUsage, calculateRoseTurnCost, ROSE_MAX_IMAGES_PER_MESSAGE } from "./usage-calc";
 import { resolveRequestAuth } from "../security/guard";
 import { getRoseChatStore } from "./chat-store";
 import { recordVisitorPresenceFromRequest } from "../usage/tracker";
@@ -58,9 +61,59 @@ export async function handleRoseChat(req: Request): Promise<Response> {
       (body.stream === true && body.stream !== false) ||
       (body.stream === undefined && !Array.isArray(body.messages));
 
-    if (!message) {
+    const validImages: ChatImageAttachment[] = [];
+    if (body.images !== undefined) {
+      if (!Array.isArray(body.images)) {
+        return NextResponse.json(
+          { error: { code: "bad_request", message: "'images' must be an array." } },
+          { status: 400 }
+        );
+      }
+      if (body.images.length > ROSE_MAX_IMAGES_PER_MESSAGE) {
+        return NextResponse.json(
+          {
+            error: {
+              code: "bad_request",
+              message: `Maximum ${ROSE_MAX_IMAGES_PER_MESSAGE} photos allowed per message.`,
+            },
+          },
+          { status: 400 }
+        );
+      }
+      for (const item of body.images) {
+        const rawUrl = typeof item?.dataUrl === "string" ? item.dataUrl.trim() : "";
+        const isDataImg = /^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(rawUrl);
+        const isHttpsImg = /^https:\/\/[^\s]+$/i.test(rawUrl);
+        if (!rawUrl || (!isDataImg && !isHttpsImg) || rawUrl.length > 4_500_000) {
+          return NextResponse.json(
+            {
+              error: {
+                code: "bad_request",
+                message: "Each photo must be a valid PNG, JPEG, WebP, or GIF under 3.3 MB.",
+              },
+            },
+            { status: 400 }
+          );
+        }
+        validImages.push({
+          dataUrl: rawUrl,
+          mimeType: typeof item?.mimeType === "string" ? item.mimeType : "image/png",
+          name: typeof item?.name === "string" ? item.name.slice(0, 120) : undefined,
+        });
+      }
+    }
+
+    const photoCount = validImages.length;
+    const effectiveMessage =
+      message || (photoCount > 0 ? "Please read and analyze the attached photo(s)." : "");
+    const persistedUserMessage =
+      message && photoCount > 0
+        ? `${message}\n[Attached ${photoCount} photo${photoCount > 1 ? "s" : ""}]`
+        : message || `[Attached ${photoCount} photo${photoCount > 1 ? "s" : ""}]`;
+
+    if (!effectiveMessage) {
       return NextResponse.json(
-        { error: { code: "bad_request", message: "A 'message' string is required." } },
+        { error: { code: "bad_request", message: "A 'message' string or attached photo is required." } },
         { status: 400 }
       );
     }
@@ -79,19 +132,28 @@ export async function handleRoseChat(req: Request): Promise<Response> {
       (auth.user?.user_metadata?.name as string | undefined) ||
       (auth.isAnonymous ? "Guest" : userEmail?.split("@")[0] || "User");
     const originApp = typeof body.originApp === "string" && body.originApp.trim() ? body.originApp.trim() : "rose";
+    const rawClientDate = typeof body.clientDate === "string" ? body.clientDate.trim() : "";
+    const clientDate = /^\d{4}-\d{2}-\d{2}$/.test(rawClientDate)
+      ? rawClientDate
+      : new Date().toISOString().slice(0, 10);
 
     await recordVisitorPresenceFromRequest(req, auth, {
       app: originApp,
       pathname: "/chat",
     });
 
-    // 1. Check & increment Rose conversation turns quota
-    const usage = await checkAndIncrementRoseUsage(userId, userRoles, clientOverride);
+    // 1. Check & increment Rose conversation turns quota (4x per attached photo)
+    const turnCost = calculateRoseTurnCost(photoCount);
+    const usage = await checkAndIncrementRoseUsage(userId, userRoles, clientOverride, turnCost);
     if (!usage.allowed) {
+      const costNote =
+        photoCount > 0
+          ? ` This message costs ${turnCost} turns (${photoCount} photo${photoCount > 1 ? "s" : ""} × 4x usage).`
+          : "";
       const limitReason =
         usage.exceededType === "daily"
-          ? `Daily message quota reached (${usage.dailyCount}/${usage.dailyLimit}).`
-          : `Weekly message quota reached (${usage.count}/${usage.limit}).`;
+          ? `Daily message quota reached (${usage.dailyCount}/${usage.dailyLimit}).${costNote}`
+          : `Weekly message quota reached (${usage.count}/${usage.limit}).${costNote}`;
 
       if (wantsStream) {
         const encoder = new TextEncoder();
@@ -161,8 +223,15 @@ export async function handleRoseChat(req: Request): Promise<Response> {
     }
 
     setMemoryToolContext(userId, dbClient);
+    setBudgeterClientDate(clientDate);
 
     const contextSections: string[] = [];
+
+    if (originApp === "budgeter") {
+      contextSections.push(
+        `[ACTIVE_APP_CONTEXT: Machi Budgeter]\n- Today's actual current local date is ${clientDate} (do NOT describe it as a future date).\n- You are assisting inside the user's live Budgeter workspace (budgeter.machi.asia), which includes cashflow, subscriptions, one-time transactions, AND integrated peer debts / flexible partial payments.\n- For one-time expenses/income or subscriptions, execute addBudgetTransaction / addBudgetSubscription immediately with exact keys: "title" (item/product/subscription name), "amount" (number), and optional "category" (spending category — omit to auto-infer). Never use "label" as a parameter name.\n- For peer IOUs or partial payments, execute addBudgetDebt / recordDebtPayment / manageBudgetDebt immediately with exact keys: "person", "amount" (number), optional "direction" ("they_owe_me" or "i_owe_them"), optional "note", optional "dueDate".`
+      );
+    }
 
     if (userPersonalization) {
       const pItems: string[] = [];
@@ -199,16 +268,16 @@ export async function handleRoseChat(req: Request): Promise<Response> {
 
       if (!hasSystemContext) {
         memoryAugmentedHistory.unshift({
-          role: "user",
-          parts: [{ text: combinedContext }],
-        });
-        memoryAugmentedHistory.unshift({
           role: "model",
           parts: [
             {
               text: "Understood. I have loaded your personalization guidelines and long-term memory indexes into active context. <emotion>happy</emotion>",
             },
           ],
+        });
+        memoryAugmentedHistory.unshift({
+          role: "user",
+          parts: [{ text: combinedContext }],
         });
       }
     }
@@ -217,22 +286,32 @@ export async function handleRoseChat(req: Request): Promise<Response> {
       const stream = new ReadableStream({
         async start(controller) {
           const encoder = new TextEncoder();
+          let controllerClosed = false;
           const send = (data: any) => {
-            controller.enqueue(encoder.encode(`data: ${JSON.stringify(data)}\n\n`));
+            if (controllerClosed) return;
+            try {
+              controller.enqueue(encoder.encode(`data: ${JSON.stringify(data)}\n\n`));
+            } catch {
+              controllerClosed = true;
+            }
           };
 
           try {
             for await (const event of runAgentChatStream(
               memoryAugmentedHistory,
-              message,
-              langfuseTrace
+              effectiveMessage,
+              langfuseTrace,
+              validImages
             )) {
               if (event.type === "done") {
                 clearMemoryToolContext();
-                const estimatedTokens = Math.max(
-                  10,
-                  Math.ceil((message.length + (event.text?.length || 0)) / 4)
-                );
+                clearBudgeterClientDate();
+                const estimatedTokens =
+                  Math.max(
+                    10,
+                    Math.ceil((effectiveMessage.length + (event.text?.length || 0)) / 4)
+                  ) +
+                  photoCount * 1000;
                 await recordAndCheckUsage({
                   userId,
                   app: "rose",
@@ -248,7 +327,7 @@ export async function handleRoseChat(req: Request): Promise<Response> {
                     userId,
                     conversationId,
                     title: typeof body.title === "string" ? body.title : undefined,
-                    userMessage: message,
+                    userMessage: persistedUserMessage,
                     assistantMessage: event.text || "",
                     emotion: event.emotion,
                     traces: event.traces,
@@ -276,6 +355,7 @@ export async function handleRoseChat(req: Request): Promise<Response> {
             }
           } catch (streamErr: any) {
             clearMemoryToolContext();
+            clearBudgeterClientDate();
             const errorMsg =
               streamErr?.message || String(streamErr) || "Stream processing failed";
             console.error("[RoseServer] Stream processing error:", errorMsg);
@@ -288,7 +368,15 @@ export async function handleRoseChat(req: Request): Promise<Response> {
             });
           } finally {
             clearMemoryToolContext();
-            controller.close();
+            clearBudgeterClientDate();
+            if (!controllerClosed) {
+              controllerClosed = true;
+              try {
+                controller.close();
+              } catch {
+                // ignore already-closed controller
+              }
+            }
           }
         },
       });
@@ -304,11 +392,19 @@ export async function handleRoseChat(req: Request): Promise<Response> {
 
     let result: any;
     try {
-      result = await runAgentChat(memoryAugmentedHistory, message, undefined, langfuseTrace);
-      const estimatedTokens = Math.max(
-        10,
-        Math.ceil((message.length + (result.text?.length || 0)) / 4)
+      result = await runAgentChat(
+        memoryAugmentedHistory,
+        effectiveMessage,
+        undefined,
+        langfuseTrace,
+        validImages
       );
+      const estimatedTokens =
+        Math.max(
+          10,
+          Math.ceil((effectiveMessage.length + (result.text?.length || 0)) / 4)
+        ) +
+        photoCount * 1000;
       await recordAndCheckUsage({
         userId,
         app: "rose",
@@ -324,7 +420,7 @@ export async function handleRoseChat(req: Request): Promise<Response> {
           userId,
           conversationId,
           title: typeof body.title === "string" ? body.title : undefined,
-          userMessage: message,
+          userMessage: persistedUserMessage,
           assistantMessage: result.text || "",
           emotion: result.emotion,
           traces: result.traces,
@@ -347,6 +443,7 @@ export async function handleRoseChat(req: Request): Promise<Response> {
       throw chatErr;
     } finally {
       clearMemoryToolContext();
+      clearBudgeterClientDate();
     }
 
     return NextResponse.json({

@@ -40,6 +40,13 @@ let currentExecutionClient: any = null;
 // Stack of execution contexts so nested/scoped runs restore cleanly
 const contextStack: MemoryToolExecutionContext[] = [];
 
+export function getMemoryToolContext(): MemoryToolExecutionContext {
+  return {
+    userId: currentExecutionUserId,
+    client: currentExecutionClient,
+  };
+}
+
 export function setMemoryToolContext(userId: string, client?: any) {
   currentExecutionUserId = userId || DEFAULT_USER_ID;
   currentExecutionClient = client || null;

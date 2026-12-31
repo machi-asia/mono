@@ -4,6 +4,7 @@ export interface DisplayMessage {
   id: string;
   role: "user" | "model";
   text: string;
+  images?: Array<{ dataUrl: string; name?: string }>;
   emotion?: string;
   traces?: string[];
   optionsPayload?: RunAgentResult["optionsPayload"];
@@ -93,7 +94,19 @@ export function saveConversations(
     localStorage.setItem(`rose_conversations_${userId}`, JSON.stringify(conversations));
     localStorage.setItem(`rose_active_conv_${userId}`, activeId);
   } catch {
-    // ignore
+    // Fallback: strip base64 image dataUrls when localStorage quota is full
+    try {
+      const stripped = conversations.map((c) => ({
+        ...c,
+        messages: c.messages.map((m) =>
+          m.images ? { ...m, images: undefined } : m
+        ),
+      }));
+      localStorage.setItem(`rose_conversations_${userId}`, JSON.stringify(stripped));
+      localStorage.setItem(`rose_active_conv_${userId}`, activeId);
+    } catch {
+      // ignore
+    }
   }
 }
 

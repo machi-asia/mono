@@ -111,5 +111,42 @@ describe("apps/api unified catch-all dispatcher", () => {
       makeContext(["api", "does-not-exist"])
     );
     expect(missing.status).toBe(404);
+
+    const budgeterBlocked = await GET(
+      new Request("http://localhost:3005/api/budgeter/bootstrap"),
+      makeContext(["api", "budgeter", "bootstrap"])
+    );
+    expect(budgeterBlocked.status).toBe(401);
+
+    const budgeterCors = await OPTIONS(
+      new Request("http://localhost:3005/api/budgeter/bootstrap", {
+        method: "OPTIONS",
+        headers: { origin: "https://budgeter.machi.asia" },
+      })
+    );
+    expect(budgeterCors.status).toBe(204);
+    expect(budgeterCors.headers.get("Access-Control-Allow-Origin")).toBe(
+      "https://budgeter.machi.asia"
+    );
+
+    const budgeterDebtBlocked = await POST(
+      new Request("http://localhost:3005/api/budgeter/debts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ person: "Juan", amount: 500 }),
+      }),
+      makeContext(["api", "budgeter", "debts"])
+    );
+    expect(budgeterDebtBlocked.status).toBe(401);
+
+    const budgeterPaymentBlocked = await POST(
+      new Request("http://localhost:3005/api/budgeter/debts/d1/payments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: 100 }),
+      }),
+      makeContext(["api", "budgeter", "debts", "d1", "payments"])
+    );
+    expect(budgeterPaymentBlocked.status).toBe(401);
   });
 });

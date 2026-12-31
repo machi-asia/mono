@@ -94,6 +94,36 @@ const INITIAL_DISCLOSURES: AppDataDisclosure[] = [
     requirement: "required",
   },
   {
+    appKey: "budgeter",
+    appName: "Machi Budgeter (Cashflow & Subscriptions Planner)",
+    appPath: "apps/budgeter",
+    description:
+      "Personal monthly subscriptions, one-time purchases, custom icon labels, PnL reporting, and daily wallet balance forecasting.",
+    dataCollected: [
+      "Current wallet balance and preferred display currency (PHP, USD, EUR, JPY, SGD)",
+      "Recurring subscription and income schedules, amounts, notes, and skipped dates",
+      "One-time income and expense transactions with optional wallet balance sync",
+      "Custom transaction labels, Lucide icon selections, and color tags",
+    ],
+    purpose:
+      "Calculating your monthly profit-and-loss reports, projecting future daily wallet balances, and syncing your personal budget across devices via Supabase.",
+    requirement: "required",
+  },
+  {
+    appKey: "watermark",
+    appName: "Watermark Studio (Private Photo Watermarking)",
+    appPath: "apps/watermark",
+    description:
+      "Client-side single and bulk photo watermarking powered by your saved Media Library watermarks.",
+    dataCollected: [
+      "Selected watermark image reference and slider preferences stored locally in your browser (localStorage)",
+      "Access to images you choose from your personal Media Library (target photos stay strictly on your device)",
+    ],
+    purpose:
+      "Remembering your last-used watermark and pattern settings so you can apply watermarks locally on your device without uploading photos.",
+    requirement: "optional",
+  },
+  {
     appKey: "docs",
     appName: "Documentation & Developer Hub",
     appPath: "apps/docs",

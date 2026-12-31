@@ -234,6 +234,18 @@ export interface DebtRecord {
   date: string;
   due_date: string | null;
   settled: boolean;
+  applied_to_wallet?: boolean;
+  created_at: string;
+}
+
+export interface DebtPaymentRecord {
+  id: string;
+  debt_id: string;
+  user_id: string;
+  amount: number;
+  date: string;
+  note: string;
+  applied_to_wallet: boolean;
   created_at: string;
 }
 
@@ -246,6 +258,86 @@ export interface PortfolioReviewRecord {
   comment: string;
   created_at: string;
   updated_at: string;
+}
+
+export type BudgeterCurrency = "PHP" | "USD" | "EUR" | "JPY" | "SGD";
+export type BudgeterLabelColor =
+  | "emerald"
+  | "blue"
+  | "violet"
+  | "orange"
+  | "yellow"
+  | "rose"
+  | "neutral";
+export type BudgeterFlowType = "expense" | "income";
+export type BudgeterLabelKind = BudgeterFlowType | "both";
+export type BudgeterCadence =
+  | "monthly"
+  | "weekly"
+  | "biweekly"
+  | "semimonthly"
+  | "yearly";
+
+export interface BudgeterWalletRecord {
+  user_id: string;
+  current_balance: number;
+  currency: BudgeterCurrency;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BudgeterLabelRecord {
+  id: string;
+  user_id: string;
+  name: string;
+  icon: string;
+  color: BudgeterLabelColor;
+  kind: BudgeterLabelKind;
+  created_at: string;
+}
+
+export interface BudgeterRecurringItemRecord {
+  id: string;
+  user_id: string;
+  title: string;
+  amount: number;
+  type: BudgeterFlowType;
+  cadence: BudgeterCadence;
+  day_of_month: number | null;
+  second_day_of_month: number | null;
+  day_of_week: number | null;
+  month_of_year: number | null;
+  start_date: string;
+  end_date: string | null;
+  active: boolean;
+  label_id: string | null;
+  icon_override: string | null;
+  note: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BudgeterTransactionRecord {
+  id: string;
+  user_id: string;
+  title: string;
+  amount: number;
+  type: BudgeterFlowType;
+  date: string;
+  label_id: string | null;
+  icon_override: string | null;
+  note: string;
+  applied_to_wallet: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BudgeterRecurringSkipRecord {
+  id: string;
+  user_id: string;
+  recurring_item_id: string;
+  skip_date: string;
+  created_at: string;
 }
 
 type DbRow<T> = { [K in keyof T]: T[K] };
@@ -445,14 +537,28 @@ export interface Database {
       debts: {
         Row: DbRow<DebtRecord>;
         Insert: DbRow<
-          Omit<DebtRecord, "id" | "settled" | "created_at" | "due_date"> & {
+          Omit<DebtRecord, "id" | "settled" | "created_at" | "due_date" | "applied_to_wallet"> & {
             id?: string;
             due_date?: string | null;
             settled?: boolean;
+            applied_to_wallet?: boolean;
             created_at?: string;
           }
         >;
         Update: DbRow<Partial<Omit<DebtRecord, "id">>>;
+        Relationships: [];
+      };
+      debt_payments: {
+        Row: DbRow<DebtPaymentRecord>;
+        Insert: DbRow<
+          Omit<DebtPaymentRecord, "id" | "created_at" | "note" | "applied_to_wallet"> & {
+            id?: string;
+            note?: string;
+            applied_to_wallet?: boolean;
+            created_at?: string;
+          }
+        >;
+        Update: DbRow<Partial<Omit<DebtPaymentRecord, "id" | "user_id" | "debt_id">>>;
         Relationships: [];
       };
       portfolio_reviews: {
@@ -466,6 +572,99 @@ export interface Database {
           }
         >;
         Update: DbRow<Partial<Omit<PortfolioReviewRecord, "id" | "user_id">>>;
+        Relationships: [];
+      };
+      budgeter_wallets: {
+        Row: DbRow<BudgeterWalletRecord>;
+        Insert: DbRow<
+          Omit<BudgeterWalletRecord, "created_at" | "updated_at"> & {
+            created_at?: string;
+            updated_at?: string;
+          }
+        >;
+        Update: DbRow<Partial<Omit<BudgeterWalletRecord, "user_id">>>;
+        Relationships: [];
+      };
+      budgeter_labels: {
+        Row: DbRow<BudgeterLabelRecord>;
+        Insert: DbRow<
+          Omit<BudgeterLabelRecord, "id" | "created_at"> & {
+            id?: string;
+            created_at?: string;
+          }
+        >;
+        Update: DbRow<Partial<Omit<BudgeterLabelRecord, "id" | "user_id">>>;
+        Relationships: [];
+      };
+      budgeter_recurring_items: {
+        Row: DbRow<BudgeterRecurringItemRecord>;
+        Insert: DbRow<
+          Omit<
+            BudgeterRecurringItemRecord,
+            | "id"
+            | "created_at"
+            | "updated_at"
+            | "day_of_month"
+            | "second_day_of_month"
+            | "day_of_week"
+            | "month_of_year"
+            | "end_date"
+            | "label_id"
+            | "icon_override"
+            | "note"
+            | "active"
+          > & {
+            id?: string;
+            day_of_month?: number | null;
+            second_day_of_month?: number | null;
+            day_of_week?: number | null;
+            month_of_year?: number | null;
+            end_date?: string | null;
+            active?: boolean;
+            label_id?: string | null;
+            icon_override?: string | null;
+            note?: string;
+            created_at?: string;
+            updated_at?: string;
+          }
+        >;
+        Update: DbRow<Partial<Omit<BudgeterRecurringItemRecord, "id" | "user_id">>>;
+        Relationships: [];
+      };
+      budgeter_transactions: {
+        Row: DbRow<BudgeterTransactionRecord>;
+        Insert: DbRow<
+          Omit<
+            BudgeterTransactionRecord,
+            | "id"
+            | "created_at"
+            | "updated_at"
+            | "label_id"
+            | "icon_override"
+            | "note"
+            | "applied_to_wallet"
+          > & {
+            id?: string;
+            label_id?: string | null;
+            icon_override?: string | null;
+            note?: string;
+            applied_to_wallet?: boolean;
+            created_at?: string;
+            updated_at?: string;
+          }
+        >;
+        Update: DbRow<Partial<Omit<BudgeterTransactionRecord, "id" | "user_id">>>;
+        Relationships: [];
+      };
+      budgeter_recurring_skips: {
+        Row: DbRow<BudgeterRecurringSkipRecord>;
+        Insert: DbRow<
+          Omit<BudgeterRecurringSkipRecord, "id" | "created_at"> & {
+            id?: string;
+            created_at?: string;
+          }
+        >;
+        Update: DbRow<Partial<Omit<BudgeterRecurringSkipRecord, "id" | "user_id">>>;
         Relationships: [];
       };
     };

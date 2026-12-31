@@ -157,4 +157,18 @@ describe("Ollama Message Mapping", () => {
     expect(messages[messages.length - 1].content).toBe("final answer");
     expect(messages.length).toBeLessThan(contents.length);
   });
+
+  it("extracts base64 images into Ollama message images array", () => {
+    const messages = toOllamaMessages("sys", [
+      {
+        role: "user",
+        parts: [
+          { text: "What is on this receipt?" },
+          { imageUrl: { url: "data:image/png;base64,YWJjMTIz" } },
+        ],
+      },
+    ]);
+    expect(messages[1].images).toEqual(["YWJjMTIz"]);
+    expect(messages[1].content).toBe("What is on this receipt?");
+  });
 });

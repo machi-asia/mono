@@ -22,10 +22,19 @@ describe("apps/api Rose Agent Integration (delegated to @mono/rose/agent)", () =
     expect(res.emotion).toBe("bright");
     expect(ROSE_EMOTIONS.bright).toBeDefined();
 
-    expect(TOOLS.length).toBe(7);
+    expect(TOOLS.length).toBe(15);
     expect(getToolByName("webSearch")).toBeDefined();
     expect(getToolByName("searchDocs")).toBeDefined();
+    expect(getToolByName("addBudgetTransaction")).toBeDefined();
+    expect(getToolByName("addBudgetSubscription")).toBeDefined();
+    expect(getToolByName("updateBudgetWallet")).toBeDefined();
+    expect(getToolByName("getBudgetSummary")).toBeDefined();
+    expect(getToolByName("manageBudgetEntry")).toBeDefined();
+    expect(getToolByName("addBudgetDebt")).toBeDefined();
+    expect(getToolByName("recordDebtPayment")).toBeDefined();
+    expect(getToolByName("manageBudgetDebt")).toBeDefined();
     expect(getAgentCommandCategories().some((c) => c.command === "/web")).toBe(true);
+    expect(getAgentCommandCategories().some((c) => c.command === "/budget")).toBe(true);
 
     const trace = createLangfuseTrace({ userId: "u1", input: "hi" }, { publicKey: "", secretKey: "" });
     expect(trace.isEnabled()).toBe(false);

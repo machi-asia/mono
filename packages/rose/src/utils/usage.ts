@@ -1,6 +1,9 @@
 export {
   getRoseUsage,
   checkAndIncrementRoseUsage,
+  calculateRoseTurnCost,
+  ROSE_PHOTO_USAGE_MULTIPLIER,
+  ROSE_MAX_IMAGES_PER_MESSAGE,
   getRoleLimits,
   currentWeek,
   currentDay,

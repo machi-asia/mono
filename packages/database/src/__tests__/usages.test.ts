@@ -16,6 +16,9 @@ import {
   adminManageUserUsage,
   getRoseUsage,
   checkAndIncrementRoseUsage,
+  calculateRoseTurnCost,
+  ROSE_PHOTO_USAGE_MULTIPLIER,
+  ROSE_MAX_IMAGES_PER_MESSAGE,
   resetFallbackUsageLedger,
 } from "../usages";
 
@@ -56,6 +59,34 @@ describe("database usages module", () => {
     expect(typeof getUserUsageSummary).toBe("function");
     expect(typeof getRoseUsage).toBe("function");
     expect(typeof checkAndIncrementRoseUsage).toBe("function");
+  });
+
+  it("calculates 4x Rose turn cost per photo and blocks when remaining turns < cost", async () => {
+    expect(ROSE_PHOTO_USAGE_MULTIPLIER).toBe(4);
+    expect(ROSE_MAX_IMAGES_PER_MESSAGE).toBe(4);
+    expect(calculateRoseTurnCost(0)).toBe(1);
+    expect(calculateRoseTurnCost(1)).toBe(4);
+    expect(calculateRoseTurnCost(2)).toBe(8);
+
+    const mockClient = {
+      rpc: async () => ({ data: null, error: { message: "offline" } }),
+    } as any;
+
+    const r1 = await checkAndIncrementRoseUsage("photo-guest-1", ["guest"], mockClient, 4);
+    expect(r1.allowed).toBe(true);
+    expect(r1.dailyCount).toBe(4);
+
+    // 3 * 4 = 12 <= 15
+    await checkAndIncrementRoseUsage("photo-guest-1", ["guest"], mockClient, 4);
+    const r3 = await checkAndIncrementRoseUsage("photo-guest-1", ["guest"], mockClient, 4);
+    expect(r3.allowed).toBe(true);
+    expect(r3.dailyCount).toBe(12);
+
+    // 12 + 4 = 16 > 15 guest daily limit — must be blocked without incrementing
+    const r4 = await checkAndIncrementRoseUsage("photo-guest-1", ["guest"], mockClient, 4);
+    expect(r4.allowed).toBe(false);
+    expect(r4.dailyCount).toBe(12);
+    expect(r4.exceededType).toBe("daily");
   });
 
   it("enforces strict quota lock when daily limit is exceeded in fallback ledger", async () => {

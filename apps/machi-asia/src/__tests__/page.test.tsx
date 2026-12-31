@@ -40,8 +40,14 @@ describe("Machi Asia Landing Page", () => {
       screen.getByRole("heading", { level: 3, name: "Machi Notes" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 3, name: "U Owe Me" })
+      screen.getByRole("heading", { level: 3, name: "Machi Budgeter" })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Watermark Studio" })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { level: 3, name: "U Owe Me" })
+    ).not.toBeInTheDocument();
   });
 
   it("renders the under-development modal on initial load", () => {

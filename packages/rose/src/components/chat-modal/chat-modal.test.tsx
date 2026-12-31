@@ -196,5 +196,139 @@ describe("Rose Chat Modal & Interface", () => {
     fireEvent.click(closeVoiceBtn);
     expect(screen.queryByRole("dialog", { name: /Rose Voice Mode/i })).not.toBeInTheDocument();
   });
+
+  it("attaches photos, displays 4x usage cost badge, and sends photo-only messages", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
+      ok: true,
+      headers: new Headers({ "content-type": "application/json" }),
+      json: async () => ({
+        text: "I read your receipt total: ₱185.00!",
+        emotion: "happy",
+        traces: [],
+        history: [],
+      }),
+    } as any);
+
+    render(
+      <MockAuthProvider state="signed-in">
+        <RoseChat
+          title="Rose Chat"
+          showUsage={false}
+          defaultSidebarOpen={false}
+        />
+      </MockAuthProvider>
+    );
+
+    const fileInput = screen.getByLabelText("Upload photos") as HTMLInputElement;
+    const file = new File(["img-bytes"], "receipt.png", { type: "image/png" });
+    fireEvent.change(fileInput, { target: { files: [file] } });
+
+    expect(await screen.findByText(/1 photo • 4x usage \(4 turns\)/i)).toBeInTheDocument();
+
+    const sendBtn = screen.getByRole("button", { name: /Send/i });
+    expect(sendBtn).not.toBeDisabled();
+    fireEvent.click(sendBtn);
+
+    await vi.waitFor(() => {
+      expect(fetchSpy).toHaveBeenCalled();
+    });
+
+    const sentBody = JSON.parse(String(fetchSpy.mock.calls[0][1]?.body || "{}"));
+    expect(Array.isArray(sentBody.images)).toBe(true);
+    expect(sentBody.images).toHaveLength(1);
+    expect(sentBody.images[0].dataUrl.startsWith("data:image/png;base64,")).toBe(true);
+    expect(await screen.findByAltText("receipt.png")).toBeInTheDocument();
+
+    fetchSpy.mockRestore();
+  });
+
+  it("shows an error callout instead of staying stuck on thinking when SSE closes without done", async () => {
+    const encoder = new TextEncoder();
+    const emptyStream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(
+          encoder.encode(`data: ${JSON.stringify({ type: "trace", trace: "thinking", emotion: "thinking" })}\n\n`)
+        );
+        controller.close();
+      },
+    });
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
+      ok: true,
+      headers: new Headers({ "content-type": "text/event-stream" }),
+      body: emptyStream,
+    } as any);
+
+    render(
+      <MockAuthProvider state="signed-in">
+        <RoseChat title="Rose Chat" showUsage={false} defaultSidebarOpen={false} />
+      </MockAuthProvider>
+    );
+
+    const textarea = screen.getByPlaceholderText(/Message Rose/i);
+    fireEvent.change(textarea, { target: { value: "I ate a 200 peso burrito today" } });
+    fireEvent.click(screen.getByRole("button", { name: /Send/i }));
+
+    expect(await screen.findByText(/Response Interrupted/i)).toBeInTheDocument();
+    expect(screen.queryByText("Thinking")).not.toBeInTheDocument();
+
+    fetchSpy.mockRestore();
+  });
+
+  it("renders empty-response warning callout without literal \\n> and retries previous user message without duplicating it", async () => {
+    const encoder = new TextEncoder();
+    const emptyDoneStream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(
+          encoder.encode(`data: ${JSON.stringify({ type: "done", text: "", emotion: "thinking", traces: [], history: [] })}\n\n`)
+        );
+        controller.close();
+      },
+    });
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce({
+        ok: true,
+        headers: new Headers({ "content-type": "text/event-stream" }),
+        body: emptyDoneStream,
+      } as any)
+      .mockResolvedValueOnce({
+        ok: true,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => ({
+          text: "Logged ₱200 burrito under Food!",
+          emotion: "happy",
+          traces: [],
+          history: [],
+        }),
+      } as any);
+
+    render(
+      <MockAuthProvider state="signed-in">
+        <RoseChat title="Rose Chat" showUsage={false} defaultSidebarOpen={false} />
+      </MockAuthProvider>
+    );
+
+    const textarea = screen.getByPlaceholderText(/Message Rose/i);
+    fireEvent.change(textarea, { target: { value: "I ate a 200 peso burrito today" } });
+    fireEvent.click(screen.getByRole("button", { name: /Send/i }));
+
+    expect(await screen.findByText(/No Response Received/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/The assistant turn finished without returning text\. Please try again\./i)
+    ).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain("\\n>");
+
+    const retryBtn = screen.getByRole("button", { name: /Try again/i });
+    fireEvent.click(retryBtn);
+
+    expect(await screen.findByText(/Logged ₱200 burrito under Food!/i)).toBeInTheDocument();
+    expect(screen.queryByText(/No Response Received/i)).not.toBeInTheDocument();
+    expect(screen.getAllByText("I ate a 200 peso burrito today")).toHaveLength(1);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    const retryBody = JSON.parse(String(fetchSpy.mock.calls[1][1]?.body || "{}"));
+    expect(retryBody.message).toBe("I ate a 200 peso burrito today");
+
+    fetchSpy.mockRestore();
+  });
 });
 

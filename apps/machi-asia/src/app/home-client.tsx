@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { Row, Col, Card, Button, Tooltip, Accordion, Usage, Link as MonoLink, resolveHref } from "@mono/components";
-import { ArrowRight, Bot, Boxes, Calculator, Check, Landmark, Sparkles, Sprout, StickyNote, Zap, Shield, Code2, Globe } from "lucide-react";
+import { ArrowRight, Bot, Boxes, Calculator, Check, Sparkles, Sprout, Stamp, StickyNote, Wallet, Zap, Shield, Code2, Globe } from "lucide-react";
 import { UnderDevelopmentModal } from "../components/under-development-modal";
 
 const PRODUCTS = [
@@ -109,21 +109,39 @@ const PRODUCTS = [
     tierInfo: "Private workspace synced to Supabase with guest preview mode.",
   },
   {
-    id: "uoweme",
-    name: "U Owe Me",
-    category: "Peer Ledger & Settlements",
-    badge: "PayMongo Ready",
-    url: "https://uoweme.machi.asia",
-    icon: <Landmark size={22} />,
+    id: "budgeter",
+    name: "Machi Budgeter",
+    category: "Cashflow, Subscriptions & Peer Debts",
+    badge: "Daily Forecast",
+    url: "https://budgeter.machi.asia",
+    icon: <Wallet size={22} />,
     description:
-      "Real-time PHP peer debt tracker with per-contact balance accordions, PayMongo settlement checkouts, and shareable balance cards.",
+      "Plan monthly subscriptions, log one-time purchases, track peer IOUs with flexible partial payments, view monthly PnL, and inspect expected daily wallet totals.",
     features: [
-      "Live metrics for receivables, payables, and net balance",
-      "Per-contact accordion drilldowns with settled watermark stamps",
-      "PayMongo checkout links and shareable OpenGraph cards",
-      "Role-scoped views for ledgers and peer transaction history",
+      "Interactive calendar projecting future daily wallet balances (recurring only) with debt due-date markers",
+      "Monthly, semi-monthly, weekly, bi-weekly, and yearly schedules with skip overrides",
+      "Integrated peer debts & flexible partial payments (1/8, 1/4, 1/2, or custom) with shareable statements",
+      "Monthly PnL statement, label breakdowns, 6-month charts, and CSV export",
+      "Reusable Supabase labels with searchable Lucide icons and AuthGate sync",
     ],
-    tierInfo: "Track balances with friends and settle via online checkout.",
+    tierInfo: "Full cloud sync for guests (anonymous auth) and signed-in accounts.",
+  },
+  {
+    id: "watermark",
+    name: "Watermark Studio",
+    category: "Client-Side Photo Watermarking",
+    badge: "100% Private",
+    url: "https://watermark.machi.asia",
+    icon: <Stamp size={22} />,
+    description:
+      "Stamp your saved Media Library watermark on single or bulk photos directly on your device with corner and repeating pattern presets.",
+    features: [
+      "Choose your saved watermark logo right from the Media Library",
+      "6 visual presets: corners, center, and repeating full-picture pattern",
+      "Simple sliders for size, opacity, pattern spacing, and tilt angle",
+      "Instant single download or bulk .zip export — photos never leave your device",
+    ],
+    tierInfo: "Free for all signed-in and guest accounts.",
   },
   {
     id: "portfolio",

@@ -57,8 +57,12 @@
       "root": "apps/notes",
       "framework": "nextjs"
     },
-    "uoweme": {
-      "root": "apps/uoweme",
+    "budgeter": {
+      "root": "apps/budgeter",
+      "framework": "nextjs"
+    },
+    "watermark": {
+      "root": "apps/watermark",
       "framework": "nextjs"
     },
     "itemlist-home": {
@@ -134,7 +138,7 @@
   ],
   "rewrites": [
     {
-      "source": "/api/(mmm|quicknote|uoweme|rose|admin|itemlist|sync|usage|health|reviews)(/.*)?",
+      "source": "/api/(mmm|quicknote|budgeter|rose|admin|itemlist|sync|usage|health|reviews)(/.*)?",
       "destination": {
         "service": "api"
       }
@@ -312,11 +316,11 @@
       "has": [
         {
           "type": "host",
-          "value": "uoweme.machi.asia"
+          "value": "budgeter.machi.asia"
         }
       ],
       "destination": {
-        "service": "uoweme"
+        "service": "budgeter"
       }
     },
     {
@@ -324,11 +328,35 @@
       "has": [
         {
           "type": "host",
-          "value": "uoweme.machi-asia.com"
+          "value": "budgeter.machi-asia.com"
         }
       ],
       "destination": {
-        "service": "uoweme"
+        "service": "budgeter"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "watermark.machi.asia"
+        }
+      ],
+      "destination": {
+        "service": "watermark"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "watermark.machi-asia.com"
+        }
+      ],
+      "destination": {
+        "service": "watermark"
       }
     },
     {
@@ -476,9 +504,15 @@
       }
     },
     {
-      "source": "/uoweme(/.*)?",
+      "source": "/budgeter(/.*)?",
       "destination": {
-        "service": "uoweme"
+        "service": "budgeter"
+      }
+    },
+    {
+      "source": "/watermark(/.*)?",
+      "destination": {
+        "service": "watermark"
       }
     },
     {

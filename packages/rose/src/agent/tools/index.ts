@@ -6,8 +6,27 @@ import { forgetTool } from "./forget";
 import { webSearchTool } from "./webSearch";
 import { searchDocsTool } from "./searchDocs";
 import {
+  addBudgetTransactionTool,
+  addBudgetSubscriptionTool,
+  updateBudgetWalletTool,
+  getBudgetSummaryTool,
+  manageBudgetEntryTool,
+} from "./budgeterTools";
+import {
+  addBudgetDebtTool,
+  recordDebtPaymentTool,
+  manageBudgetDebtTool,
+} from "./budgeterDebtTools";
+import {
+  setBudgeterClientDate,
+  clearBudgeterClientDate,
+  budgeterStoreResetForTests,
+  inferBudgeterLabelAndIcon,
+} from "./budgeter-store";
+import {
   setMemoryToolContext,
   clearMemoryToolContext,
+  getMemoryToolContext,
 } from "./memory-store";
 
 export interface ToolDeclaration {
@@ -33,6 +52,14 @@ export const TOOLS: Tool[] = [
   recallTool,
   rememberTool,
   forgetTool,
+  addBudgetTransactionTool,
+  addBudgetSubscriptionTool,
+  updateBudgetWalletTool,
+  getBudgetSummaryTool,
+  manageBudgetEntryTool,
+  addBudgetDebtTool,
+  recordDebtPaymentTool,
+  manageBudgetDebtTool,
 ];
 
 export function getToolByName(name: string): Tool | undefined {
@@ -50,4 +77,17 @@ export {
   rememberTool,
   forgetTool,
   webSearchTool,
+  addBudgetTransactionTool,
+  addBudgetSubscriptionTool,
+  updateBudgetWalletTool,
+  getBudgetSummaryTool,
+  manageBudgetEntryTool,
+  addBudgetDebtTool,
+  recordDebtPaymentTool,
+  manageBudgetDebtTool,
+  setBudgeterClientDate,
+  clearBudgeterClientDate,
+  budgeterStoreResetForTests,
+  inferBudgeterLabelAndIcon,
+  getMemoryToolContext,
 };

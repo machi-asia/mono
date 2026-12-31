@@ -847,13 +847,33 @@ export async function getRoseUsage(
 }
 
 /**
- * Atomically checks and increments Rose AI usage by 1 turn.
+ * Rose AI multimodal photo usage cost constants.
+ * Each photo attached to a Rose message burns 4x usage (4 turns per photo).
+ */
+export const ROSE_PHOTO_USAGE_MULTIPLIER = 4;
+export const ROSE_MAX_IMAGES_PER_MESSAGE = 4;
+
+/**
+ * Computes the Rose turn cost for a message with `photoCount` attached photos.
+ * - Text-only (0 photos): 1 turn
+ * - With photos: photoCount * 4 turns (e.g. 1 photo = 4 turns, 2 photos = 8 turns)
+ */
+export function calculateRoseTurnCost(photoCount = 0): number {
+  const safeCount = Number.isFinite(photoCount) ? Math.max(0, Math.floor(photoCount)) : 0;
+  if (safeCount === 0) return 1;
+  return safeCount * ROSE_PHOTO_USAGE_MULTIPLIER;
+}
+
+/**
+ * Atomically checks and increments Rose AI usage by `amount` turns (default 1; 4x per photo).
  */
 export async function checkAndIncrementRoseUsage(
   userId: string,
   roles: string[] = [],
-  clientOverride?: SupabaseClient<Database>
+  clientOverride?: SupabaseClient<Database>,
+  amount = 1
 ): Promise<RoseUsage> {
+  const safeAmount = Number.isFinite(amount) && amount > 0 ? Math.floor(amount) : 1;
   const { role, dailyLimit, weeklyLimit } = getRoleLimits(roles);
   const week = currentWeek();
   const day = currentDay();
@@ -876,7 +896,7 @@ export async function checkAndIncrementRoseUsage(
     userId,
     app: "rose",
     metric: "turns",
-    amount: 1,
+    amount: safeAmount,
     role,
     dailyLimitOverride: dailyLimit,
     monthlyLimitOverride: weeklyLimit,

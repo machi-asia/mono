@@ -1,5 +1,15 @@
+export interface ChatImageAttachment {
+  dataUrl: string;
+  mimeType: string;
+  name?: string;
+}
+
 export interface GatewayPart {
   text?: string;
+  imageUrl?: {
+    url: string;
+    detail?: "auto" | "low" | "high";
+  };
   functionCall?: {
     name: string;
     args: Record<string, unknown>;
@@ -84,13 +94,23 @@ export function parseGatewayErrorText(status: number, rawText: string): string {
   return rawText.trim();
 }
 
+export type OpenAiContentPart =
+  | { type: "text"; text: string }
+  | { type: "image_url"; image_url: { url: string; detail?: string } };
+
 export function formatOpenAiMessages(
   systemInstruction: string,
   contents: GatewayContent[]
-): Array<{ role: string; content?: string | null; tool_calls?: any[]; tool_call_id?: string; name?: string }> {
+): Array<{
+  role: string;
+  content?: string | OpenAiContentPart[] | null;
+  tool_calls?: any[];
+  tool_call_id?: string;
+  name?: string;
+}> {
   const messages: Array<{
     role: string;
-    content?: string | null;
+    content?: string | OpenAiContentPart[] | null;
     tool_calls?: any[];
     tool_call_id?: string;
     name?: string;
@@ -103,16 +123,21 @@ export function formatOpenAiMessages(
     });
   }
 
+  const pendingToolCallIds = new Map<string, string[]>();
+
   for (const item of contents) {
     const role = item.role === "model" ? "assistant" : item.role;
 
     if (role === "tool") {
       for (const part of item.parts) {
         if (part.functionResponse) {
+          const fnName = part.functionResponse.name;
+          const queue = pendingToolCallIds.get(fnName);
+          const matchedId = queue && queue.length > 0 ? queue.shift()! : `call_${fnName}_0`;
           messages.push({
             role: "tool",
-            tool_call_id: `call_${part.functionResponse.name}`,
-            name: part.functionResponse.name,
+            tool_call_id: matchedId,
+            name: fnName,
             content: JSON.stringify(part.functionResponse.response),
           });
         } else if (part.text) {
@@ -126,22 +151,48 @@ export function formatOpenAiMessages(
     }
 
     const textParts = item.parts.filter((p) => p.text).map((p) => p.text).join("\n");
+    const imageParts = item.parts.filter((p) => p.imageUrl?.url);
     const funcCalls = item.parts
       .filter((p) => p.functionCall)
-      .map((p, idx) => ({
-        id: `call_${p.functionCall!.name}_${idx}`,
-        type: "function",
-        function: {
-          name: p.functionCall!.name,
-          arguments: JSON.stringify(p.functionCall!.args || {}),
-        },
-      }));
+      .map((p, idx) => {
+        const fnName = p.functionCall!.name;
+        const callId = `call_${fnName}_${idx}`;
+        const existingQueue = pendingToolCallIds.get(fnName) ?? [];
+        existingQueue.push(callId);
+        pendingToolCallIds.set(fnName, existingQueue);
+        return {
+          id: callId,
+          type: "function",
+          function: {
+            name: fnName,
+            arguments: JSON.stringify(p.functionCall!.args || {}),
+          },
+        };
+      });
 
     if (role === "assistant") {
       messages.push({
         role: "assistant",
         content: textParts || (funcCalls.length > 0 ? null : ""),
         tool_calls: funcCalls.length > 0 ? funcCalls : undefined,
+      });
+    } else if (imageParts.length > 0 && role !== "system") {
+      const multimodal: OpenAiContentPart[] = [];
+      if (textParts) {
+        multimodal.push({ type: "text", text: textParts });
+      }
+      for (const imgPart of imageParts) {
+        multimodal.push({
+          type: "image_url",
+          image_url: {
+            url: imgPart.imageUrl!.url,
+            detail: imgPart.imageUrl!.detail || "auto",
+          },
+        });
+      }
+      messages.push({
+        role: "user",
+        content: multimodal,
       });
     } else {
       messages.push({

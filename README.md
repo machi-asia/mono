@@ -6,7 +6,7 @@ Turborepo-based monorepo for all Machi Asia applications and shared packages.
 
 | App | Description |
 |-----|-------------|
-| `api` | Centralized API microservice, unified `[...slug]` API dispatcher (covering Rose AI, admin, itemlist, sync, usage, MMM, QuickNote, and UOweMe endpoints), interactive API Explorer playground (`/`), and scheduled cron routes (`/cron/*`) |
+| `api` | Centralized API microservice, unified `[...slug]` API dispatcher (covering Rose AI, admin, itemlist, sync, usage, MMM, QuickNote, and Budgeter endpoints), interactive API Explorer playground (`/`), and scheduled cron routes (`/cron/*`) |
 | `machi-asia` | Home site — showcase and subscription billing hub for all Machi Asia products |
 | `rose` | Custom AI companion application |
 | `calculator` | Multi-game production calculator with interactive recipe tree graph (styled throughput edge labels) and factory rate planner, a sortable item catalog (name/category carets) in gallery or list view, and per-item last-updated tracking |
@@ -16,7 +16,8 @@ Turborepo-based monorepo for all Machi Asia applications and shared packages.
 | `terra-price` | Philippines agricultural food price predictor powered by a pure TypeScript 4-layer ReLU neural network, interactive Leaflet map, and Supabase datasets (`terraprice.machi.asia`) |
 | `mmm` | Collaborative Minecraft Mod Manager with Modrinth v2 integration, local JAR SHA-1 matching, orphaned dependency cleanup, and version control logs (`mmm.machi.asia`) |
 | `notes` | Tabbed split-pane Markdown workspace with interactive SVG knowledge graph, folder tree, bidirectional relations, and AI note generation (`notes.machi.asia`) |
-| `uoweme` | Real-time PHP peer debt ledger with contact balance accordions, PayMongo settlement checkout links, and shareable balance cards (`uoweme.machi.asia`) |
+| `budgeter` | Personal cashflow planner with monthly/recurring subscriptions, one-time purchases, integrated peer debts & flexible partial payments (replaces deprecated `uoweme.machi.asia`), monthly PnL reports, custom Lucide icon labels, daily wallet balance forecast calendar, shareable settlement statements, and connected Rose AI assistant (`budgeter.machi.asia`) |
+| `watermark` | Private client-side single and bulk photo watermarking studio using saved Media Library watermarks, 6 visual presets (corners, center, repeating pattern), size/opacity sliders, and instant `.zip` export (`watermark.machi.asia`) |
 | `itemlist-home` | Centralized game production calculator directory and launch portal (`itemlist.online`) |
 | `itemlist-create` | Minecraft Create mod recipe tree planner and kinetic automation throughput calculator (`create.itemlist.online`) |
 | `itemlist-rimworld` | RimWorld colony manufacturing and fabrication bench bill throughput planner (`rimworld.itemlist.online`) |
@@ -32,7 +33,7 @@ Turborepo-based monorepo for all Machi Asia applications and shared packages.
 | `database` | Centralized data/store via Supabase — client creation, declarative SQL migrations, RLS policies, dynamic metric registry (`USAGE_METRICS_REGISTRY`, `registerUsageMetric`), atomic API usage & 4-tier quota enforcement (`user_usages`, `increment_user_usage` RPC, `recordAndCheckUsage`), and role queries |
 | `components` | Shared UI components + design system — tokens, theme, layout primitives (`Row`/`Col`/`Card`), scroll sections, Framer Motion presentation scrollytelling suite (`PresentationDeck`, `PresentationPinnedSection`, `PresentationHorizontal`, `PresentationZoom`, `PresentationCardStack`, `PresentationSplit`, `PresentationParallax`), and functional elements |
 | `game-calculator` | Shared recipe graph engine, Dagre dependency layout, issue reporting modals, and calculator views |
-| `rose` | Client UI components, voice mode overlay, settings modals, usage bars, and server-side AI agent engine (`@mono/rose/agent`) for the Rose AI companion |
+| `rose` | Client UI components, multimodal photo vision attachments (4x turn cost per photo), voice mode overlay, settings modals, usage bars, and server-side AI agent engine (`@mono/rose/agent`) for the Rose AI companion |
 | `sync` | Realtime input dressing (`dressSyncFunction`), action registry, and WebRTC/SSE client transports |
 
 ## Unified API Security, Usage & Quota Architecture
@@ -155,7 +156,8 @@ npm run dev -w @mono/hells-forge
 npm run dev -w @mono/terra-price
 npm run dev -w @mono/mmm
 npm run dev -w @mono/notes
-npm run dev -w @mono/uoweme
+npm run dev -w @mono/budgeter
+npm run dev -w @mono/watermark
 npm run dev -w @mono/admin
 
 # Build all apps and packages
@@ -184,6 +186,8 @@ All client-facing applications (`calculator`, `docs`, `hells-forge`, `machi-asia
 - **Hell's Forge**: `asia.machi.hellsforge`
 - **Machi Asia Portal**: `asia.machi.portal`
 - **Rose AI**: `asia.machi.rose`
+- **Budgeter**: `asia.machi.budgeter` (Capacitor ready)
+- **Watermark Studio**: `asia.machi.watermark` (Capacitor ready)
 
 ### Mobile Build & Sync Workflow
 
@@ -216,6 +220,7 @@ mono/
 ├── apps/
 │   ├── admin/          # Unified multi-site admin portal at admin.machi.asia (Next.js)
 │   ├── api/            # Centralized API service & Interactive Explorer (Next.js)
+│   ├── budgeter/       # Subscription planner, PnL, wallet forecast & peer debts (Next.js)
 │   ├── calculator/     # Multi-game production calculator (Next.js)
 │   ├── docs/           # Documentation site (Next.js)
 │   ├── hells-forge/    # Multiplayer 2D sandbox (Next.js)
@@ -225,7 +230,7 @@ mono/
 │   ├── portfolio/      # Personal portfolio landing page (Next.js)
 │   ├── rose/           # Custom AI agent companion (Next.js)
 │   ├── terra-price/    # Agricultural commodity price predictor (Next.js)
-│   └── uoweme/         # Peer debt tracker & settlement ledger (Next.js)
+│   └── watermark/      # Private client-side photo watermarking studio (Next.js)
 ├── packages/
 │   ├── api-client/     # Standardized typed API client
 │   ├── app-config/     # Shared app/route/env/CORS configuration

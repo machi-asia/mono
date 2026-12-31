@@ -36,6 +36,9 @@ export {
 export {
   getRoseUsage,
   checkAndIncrementRoseUsage,
+  calculateRoseTurnCost,
+  ROSE_PHOTO_USAGE_MULTIPLIER,
+  ROSE_MAX_IMAGES_PER_MESSAGE,
   getRoleLimits,
   currentWeek,
   currentDay,
@@ -44,3 +47,10 @@ export {
   roseDailyLimitUser,
   roseWeeklyLimitUser,
 } from "./usage";
+
+export {
+  prepareImageAttachment,
+  MAX_RAW_IMAGE_BYTES,
+  MAX_IMAGE_DIMENSION,
+  IMAGE_QUALITY,
+} from "./image-attachment";

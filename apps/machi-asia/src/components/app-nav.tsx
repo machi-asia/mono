@@ -18,7 +18,8 @@ export function AppNavbar({ currentPath = "/" }: AppNavbarProps) {
     { label: "TerraPrice", href: resolveHref("https://terraprice.machi.asia") },
     { label: "MMM", href: resolveHref("https://mmm.machi.asia") },
     { label: "Notes", href: resolveHref("https://notes.machi.asia") },
-    { label: "UOweMe", href: resolveHref("https://uoweme.machi.asia") },
+    { label: "Budgeter", href: resolveHref("https://budgeter.machi.asia") },
+    { label: "Watermark", href: resolveHref("https://watermark.machi.asia") },
     { label: "Rose AI", href: resolveHref("https://rose.machi-asia.com") },
     { label: "Docs", href: docsHref },
   ];
@@ -59,7 +60,8 @@ export function AppFooter() {
         { label: "TerraPrice", href: resolveHref("https://terraprice.machi.asia") },
         { label: "MMM", href: resolveHref("https://mmm.machi.asia") },
         { label: "Notes", href: resolveHref("https://notes.machi.asia") },
-        { label: "UOweMe", href: resolveHref("https://uoweme.machi.asia") },
+        { label: "Budgeter", href: resolveHref("https://budgeter.machi.asia") },
+        { label: "Watermark", href: resolveHref("https://watermark.machi.asia") },
         { label: "Rose AI", href: resolveHref("https://rose.machi-asia.com") },
       ]}
       copyright="© 2026 Machi Asia. All rights reserved."

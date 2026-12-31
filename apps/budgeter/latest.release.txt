@@ -1,0 +1,12 @@
+Release Name: v1.1.0 - Integrated Debts & Partial Payments
+Date: 2026-12-31
+App: Machi Budgeter (@mono/budgeter)
+Platforms: Web, Android (Capacitor Ready)
+Package ID: asia.machi.budgeter
+OTA Provider: OtaKit
+
+Updates:
+- Integrated all UOweMe peer debt features into a new Debts tab (replacing deprecated uoweme.machi.asia).
+- Added flexible partial payments on every debt via expandable dropdowns with custom input and 1/8, 1/4, 1/2, and Full quick buttons.
+- Added opt-in wallet sync, calendar due-date markers, shareable settlement statements (/share/debt), and Rose AI debt/payment tools.
+- Added public.debt_payments Supabase migration with RLS policies and full API/test coverage.

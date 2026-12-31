@@ -38,8 +38,8 @@ describe("Rose Agent Core", () => {
   });
 
   describe("Tools", () => {
-    it("registers webSearch, askQuestion, and the learn/recall/remember/forget memory tools", () => {
-      expect(TOOLS.length).toBe(7);
+    it("registers webSearch, askQuestion, memory tools, and all 8 budgeter tools", () => {
+      expect(TOOLS.length).toBe(15);
       expect(getToolByName("webSearch")).toBeDefined();
       expect(getToolByName("searchDocs")).toBeDefined();
       expect(getToolByName("askQuestion")).toBeDefined();
@@ -48,6 +48,14 @@ describe("Rose Agent Core", () => {
       expect(getToolByName("remember")).toBeDefined();
       expect(getToolByName("forget")).toBeDefined();
       expect(getToolByName("rememberTool")).toBeDefined();
+      expect(getToolByName("addBudgetTransaction")).toBeDefined();
+      expect(getToolByName("addBudgetSubscription")).toBeDefined();
+      expect(getToolByName("updateBudgetWallet")).toBeDefined();
+      expect(getToolByName("getBudgetSummary")).toBeDefined();
+      expect(getToolByName("manageBudgetEntry")).toBeDefined();
+      expect(getToolByName("addBudgetDebt")).toBeDefined();
+      expect(getToolByName("recordDebtPayment")).toBeDefined();
+      expect(getToolByName("manageBudgetDebt")).toBeDefined();
       expect(getToolByName("nonExistentTool")).toBeUndefined();
     });
 
@@ -319,6 +327,247 @@ describe("Rose Agent Core", () => {
       expect(result.cleanText).toBe("Just normal conversational response.");
       expect(result.toolCalls).toEqual([]);
       expect(result.optionsPayload).toBeUndefined();
+    });
+
+    it("synthesizes a final done response after addBudgetTransaction even with placeholder GROQ_API_KEY", async () => {
+      const prevGroq = process.env.GROQ_API_KEY;
+      const prevGateway = process.env.AI_GATEWAY_API_KEY;
+      const prevOllama = process.env.OLLAMA_ENABLED;
+      process.env.GROQ_API_KEY = "your-groq-api-key";
+      process.env.AI_GATEWAY_API_KEY = "test-gateway-key";
+      process.env.OLLAMA_ENABLED = "false";
+
+      const { budgeterStoreResetForTests } = await import("./tools/budgeter-store");
+      budgeterStoreResetForTests();
+
+      const encoder = new TextEncoder();
+      let callCount = 0;
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async () => {
+        callCount += 1;
+        if (callCount === 1) {
+          const stream = new ReadableStream({
+            start(controller) {
+              controller.enqueue(
+                encoder.encode(
+                  `data: ${JSON.stringify({
+                    choices: [
+                      {
+                        delta: {
+                          tool_calls: [
+                            {
+                              index: 0,
+                              function: {
+                                name: "addBudgetTransaction",
+                                arguments: JSON.stringify({ title: "Burrito", amount: 200 }),
+                              },
+                            },
+                          ],
+                        },
+                        finish_reason: "tool_calls",
+                      },
+                    ],
+                  })}\n\n`
+                )
+              );
+              controller.close();
+            },
+          });
+          return new Response(stream, { status: 200 });
+        }
+        const synthStream = new ReadableStream({
+          start(controller) {
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({
+                  choices: [
+                    {
+                      delta: { content: "Logged Burrito (₱200) under Food & Dining! <emotion>happy</emotion>" },
+                      finish_reason: "stop",
+                    },
+                  ],
+                })}\n\n`
+              )
+            );
+            controller.close();
+          },
+        });
+        return new Response(synthStream, { status: 200 });
+      });
+
+      try {
+        const { runAgentChatStream } = await import("./agentRunner");
+        const events = [];
+        for await (const ev of runAgentChatStream([], "I ate a 200 peso burrito today")) {
+          events.push(ev);
+        }
+        const doneEv = events.find((e) => e.type === "done") as { type: "done"; text: string } | undefined;
+        expect(doneEv).toBeDefined();
+        expect(doneEv?.text).toContain("Burrito");
+        expect(callCount).toBe(2);
+      } finally {
+        fetchSpy.mockRestore();
+        process.env.GROQ_API_KEY = prevGroq;
+        process.env.AI_GATEWAY_API_KEY = prevGateway;
+        process.env.OLLAMA_ENABLED = prevOllama;
+      }
+    });
+
+    it("extracts multiple tool calls from one fence or JSON array, handles trailing commas, and preserves non-tool JSON", async () => {
+      const { extractToolCallsFromText } = await import("./agentRunner");
+
+      const multiFence = `Adding both subscriptions:
+
+\`\`\`json
+{"action": "addBudgetSubscription", "action_input": {"title": "Proton Pass", "amount": 200,}}
+{"action": "addBudgetSubscription", "action_input": {"title": "iCloud+", "amount": 49}}
+\`\`\``;
+      const multiRes = extractToolCallsFromText(multiFence);
+      expect(multiRes.toolCalls).toHaveLength(2);
+      expect(multiRes.toolCalls[0].name).toBe("addBudgetSubscription");
+      expect(multiRes.toolCalls[0].args.title).toBe("Proton Pass");
+      expect(multiRes.toolCalls[1].args.title).toBe("iCloud+");
+      expect(multiRes.cleanText).toBe("Adding both subscriptions:");
+
+      const arrayFence = `\`\`\`json
+[
+  {"action": "addBudgetSubscription", "action_input": {"title": "Netflix", "amount": 549}},
+  {"action": "addBudgetSubscription", "action_input": {"title": "Spotify", "amount": 149}}
+]
+\`\`\``;
+      const arrayRes = extractToolCallsFromText(arrayFence);
+      expect(arrayRes.toolCalls).toHaveLength(2);
+      expect(arrayRes.toolCalls[0].args.title).toBe("Netflix");
+      expect(arrayRes.toolCalls[1].args.title).toBe("Spotify");
+
+      const nonTool = `Here is the summary:\n\n\`\`\`json\n{"name": "Proton Pass", "price": 200}\n\`\`\``;
+      const nonToolRes = extractToolCallsFromText(nonTool);
+      expect(nonToolRes.toolCalls).toEqual([]);
+      expect(nonToolRes.cleanText).toContain('"Proton Pass"');
+    });
+
+    it("does not truncate final done text when a non-tool ```json block is streamed", async () => {
+      const prevGroq = process.env.GROQ_API_KEY;
+      const prevGateway = process.env.AI_GATEWAY_API_KEY;
+      const prevOllama = process.env.OLLAMA_ENABLED;
+      process.env.GROQ_API_KEY = "your-groq-api-key";
+      process.env.AI_GATEWAY_API_KEY = "test-gateway-key";
+      process.env.OLLAMA_ENABLED = "false";
+
+      const encoder = new TextEncoder();
+      const chunks = [
+        "### Proton Pass (Monthly)\n\n```",
+        'json\n{"name": "Proton Pass", "price": 200}\n```',
+        "\n\nAll set! <emotion>happy</emotion>",
+      ];
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementationOnce(async () => {
+        const stream = new ReadableStream({
+          start(controller) {
+            for (const c of chunks) {
+              controller.enqueue(
+                encoder.encode(
+                  `data: ${JSON.stringify({ choices: [{ delta: { content: c } }] })}\n\n`
+                )
+              );
+            }
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({ choices: [{ delta: {}, finish_reason: "stop" }] })}\n\n`
+              )
+            );
+            controller.close();
+          },
+        });
+        return new Response(stream, { status: 200 });
+      });
+
+      try {
+        const { runAgentChatStream } = await import("./agentRunner");
+        const events = [];
+        for await (const ev of runAgentChatStream([], "Show my Proton Pass entry")) {
+          events.push(ev);
+        }
+        const doneEv = events.find((e) => e.type === "done") as { type: "done"; text: string } | undefined;
+        expect(doneEv).toBeDefined();
+        expect(doneEv?.text).toContain('"Proton Pass"');
+        expect(doneEv?.text).toContain("All set!");
+      } finally {
+        fetchSpy.mockRestore();
+        process.env.GROQ_API_KEY = prevGroq;
+        process.env.AI_GATEWAY_API_KEY = prevGateway;
+        process.env.OLLAMA_ENABLED = prevOllama;
+      }
+    });
+
+    it("emits reset when pre-tool prose precedes an extracted tool call and returns synthesized reply", async () => {
+      const prevGroq = process.env.GROQ_API_KEY;
+      const prevGateway = process.env.AI_GATEWAY_API_KEY;
+      const prevOllama = process.env.OLLAMA_ENABLED;
+      process.env.GROQ_API_KEY = "your-groq-api-key";
+      process.env.AI_GATEWAY_API_KEY = "test-gateway-key";
+      process.env.OLLAMA_ENABLED = "false";
+
+      const { budgeterStoreResetForTests } = await import("./tools/budgeter-store");
+      budgeterStoreResetForTests();
+
+      const encoder = new TextEncoder();
+      let callCount = 0;
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async () => {
+        callCount += 1;
+        if (callCount === 1) {
+          const stream = new ReadableStream({
+            start(controller) {
+              const parts = [
+                "Converting to recurring!\n\n```",
+                'json\n{"action": "addBudgetSubscription", "action_input": {"title": "Proton Pass", "amount": 200}}\n```',
+              ];
+              for (const p of parts) {
+                controller.enqueue(
+                  encoder.encode(
+                    `data: ${JSON.stringify({ choices: [{ delta: { content: p } }] })}\n\n`
+                  )
+                );
+              }
+              controller.close();
+            },
+          });
+          return new Response(stream, { status: 200 });
+        }
+        const synthStream = new ReadableStream({
+          start(controller) {
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({
+                  choices: [
+                    {
+                      delta: { content: "Added Proton Pass monthly subscription (₱200)! <emotion>happy</emotion>" },
+                      finish_reason: "stop",
+                    },
+                  ],
+                })}\n\n`
+              )
+            );
+            controller.close();
+          },
+        });
+        return new Response(synthStream, { status: 200 });
+      });
+
+      try {
+        const { runAgentChatStream } = await import("./agentRunner");
+        const events = [];
+        for await (const ev of runAgentChatStream([], "Add Proton Pass 200 monthly")) {
+          events.push(ev);
+        }
+        expect(events.some((e) => e.type === "reset")).toBe(true);
+        const doneEv = events.find((e) => e.type === "done") as { type: "done"; text: string } | undefined;
+        expect(doneEv?.text).toContain("Added Proton Pass");
+        expect(callCount).toBe(2);
+      } finally {
+        fetchSpy.mockRestore();
+        process.env.GROQ_API_KEY = prevGroq;
+        process.env.AI_GATEWAY_API_KEY = prevGateway;
+        process.env.OLLAMA_ENABLED = prevOllama;
+      }
     });
   });
 });

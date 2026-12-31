@@ -52,6 +52,10 @@ export {
   generateConversationTitle,
   getRoseUsage,
   checkAndIncrementRoseUsage,
+  calculateRoseTurnCost,
+  ROSE_PHOTO_USAGE_MULTIPLIER,
+  ROSE_MAX_IMAGES_PER_MESSAGE,
+  prepareImageAttachment,
   getRoleLimits,
   currentWeek,
   currentDay,
@@ -92,6 +96,7 @@ export {
   runWithMemoryToolContext,
   type AgentStreamEvent,
   type ChatMessage,
+  type ChatImageAttachment,
   type RunAgentResult,
   type MemoryToolExecutionContext,
 } from "./agent";

@@ -55,17 +55,17 @@ Updates:
 - Fast live updates powered by OtaKit with R8 optimization.
 
 ================================================================================
-Release Name: v1.0.0 - Genesis Release
+Release Name: v1.1.0 - Multimodal Photo Vision
 App: Rose AI Companion (@mono/rose-app)
 Platforms: Web, Android (Google Play Store)
 Package ID: asia.machi.rose
 OTA Provider: OtaKit
 --------------------------------------------------------------------------------
 Updates:
-- Conversational AI companion with emotion awareness.
-- Real-time voice mode with low-latency speech synthesis.
-- Long-term contextual memory and personalized settings.
-- Over-the-air (OTA) live updates and mobile optimizations.
+- Added global photo attachments (upload, paste, drag-and-drop) across all sites using Rose AI.
+- Enabled multimodal vision reading for receipts, bills, screenshots, and documents with 4x usage (4 turns) per photo.
+- Added live thumbnail previews, remove controls, and 4x usage cost badges inside the composer.
+- Maintained real-time voice mode, long-term memory, and OTA live updates.
 
 ================================================================================
 Release Name: v1.0.0 - Genesis Release
@@ -181,6 +181,35 @@ Updates:
 - Migrated UOweMe to uoweme.machi.asia with PHP balance dashboards and per-contact transaction accordions.
 - Integrated PayMongo checkout settlement flows and shareable OpenGraph debt summary cards.
 - Unified Supabase ledger storage, admin entry modal, and peer statement views under @mono/auth.
+
+================================================================================
+Release Name: v1.1.0 - Integrated Debts & Partial Payments
+Date: 2026-12-31
+App: Machi Budgeter (@mono/budgeter)
+Platforms: Web, Android (Capacitor Ready)
+Package ID: asia.machi.budgeter
+OTA Provider: OtaKit
+--------------------------------------------------------------------------------
+Updates:
+- Integrated all UOweMe peer debt features into a new Debts tab (replacing deprecated uoweme.machi.asia).
+- Added flexible partial payments on every debt via expandable dropdowns with custom input and 1/8, 1/4, 1/2, and Full quick buttons.
+- Added opt-in wallet sync, calendar due-date markers, shareable settlement statements (/share/debt), and Rose AI debt/payment tools.
+- Added public.debt_payments Supabase migration with RLS policies and full API/test coverage.
+
+================================================================================
+Release Name: v1.0.0 - Genesis Release
+Date: 2026-12-31
+App: Watermark Studio (@mono/watermark)
+Platforms: Web, Android (Capacitor Ready)
+Package ID: asia.machi.watermark
+OTA Provider: OtaKit
+--------------------------------------------------------------------------------
+Updates:
+- Launched Watermark Studio (watermark.machi.asia) for private, 100% on-device photo watermarking.
+- Integrated personal Media Library popup to pick and save your watermark logo across sessions.
+- Added 6 visual placement presets (4 corners, center, repeating pattern) plus size, opacity, spacing, and tilt sliders.
+- Added single-photo direct download and bulk .zip export with live progress bar and JPG/PNG format toggle.
+
 
 
 

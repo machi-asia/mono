@@ -234,4 +234,49 @@ describe("Vercel AI Gateway Client", () => {
       expect(totalTokens).toBe(15);
     });
   });
+
+  describe("multimodal image formatting", () => {
+    it("formats user imageUrl parts into OpenAI-compatible image_url content arrays", () => {
+      const msgs = formatOpenAiMessages("sys", [
+        {
+          role: "user",
+          parts: [
+            { text: "Log this receipt" },
+            { imageUrl: { url: "data:image/png;base64,AAA=", detail: "auto" } },
+          ],
+        },
+      ]);
+      expect(Array.isArray(msgs[1].content)).toBe(true);
+      expect(msgs[1].content).toEqual([
+        { type: "text", text: "Log this receipt" },
+        { type: "image_url", image_url: { url: "data:image/png;base64,AAA=", detail: "auto" } },
+      ]);
+    });
+
+    it("matches tool_call_id 1-to-1 between assistant tool_calls and tool responses", () => {
+      const msgs = formatOpenAiMessages("sys", [
+        { role: "user", parts: [{ text: "I ate a 200 peso burrito today" }] },
+        {
+          role: "model",
+          parts: [
+            { functionCall: { name: "addBudgetTransaction", args: { title: "Burrito", amount: 200 } } },
+          ],
+        },
+        {
+          role: "tool",
+          parts: [
+            {
+              functionResponse: {
+                name: "addBudgetTransaction",
+                response: { content: JSON.stringify({ success: true }) },
+              },
+            },
+          ],
+        },
+      ]);
+      const assistantCallId = msgs[2].tool_calls?.[0]?.id;
+      expect(assistantCallId).toBe("call_addBudgetTransaction_0");
+      expect(msgs[3].tool_call_id).toBe(assistantCallId);
+    });
+  });
 });

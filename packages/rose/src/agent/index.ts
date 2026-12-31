@@ -24,6 +24,7 @@ export {
   getAiGatewayModel,
   DEFAULT_GATEWAY_URL,
   DEFAULT_GATEWAY_MODEL,
+  type ChatImageAttachment,
   type GatewayPart,
   type GatewayContent,
   type GatewayToolDeclaration,
@@ -73,6 +74,15 @@ export {
 export {
   TOOLS,
   getToolByName,
+  setBudgeterClientDate,
+  clearBudgeterClientDate,
+  budgeterStoreResetForTests,
+  inferBudgeterLabelAndIcon,
+  addBudgetTransactionTool,
+  addBudgetSubscriptionTool,
+  updateBudgetWalletTool,
+  getBudgetSummaryTool,
+  manageBudgetEntryTool,
 } from "./tools";
 
 export {

@@ -20,7 +20,8 @@ export type AppId =
   | "terra-price"
   | "mmm"
   | "notes"
-  | "uoweme"
+  | "budgeter"
+  | "watermark"
   | "api";
 
 export const APPS_CONFIG: Record<AppId, AppConfig> = {
@@ -122,12 +123,19 @@ export const APPS_CONFIG: Record<AppId, AppConfig> = {
     appUrl: "https://notes.machi.asia",
     devPort: 3009,
   },
-  uoweme: {
-    id: "uoweme",
-    name: "U Owe Me",
+  budgeter: {
+    id: "budgeter",
+    name: "Budgeter",
     underDevelopment: false,
-    appUrl: "https://uoweme.machi.asia",
-    devPort: 3015,
+    appUrl: "https://budgeter.machi.asia",
+    devPort: 3016,
+  },
+  watermark: {
+    id: "watermark",
+    name: "Watermark Studio",
+    underDevelopment: false,
+    appUrl: "https://watermark.machi.asia",
+    devPort: 3017,
   },
 };
 
@@ -156,8 +164,10 @@ export const DOMAIN_HOST_TO_APP_ID: Record<string, AppId> = {
   "mmm.machi-asia.com": "mmm",
   "notes.machi.asia": "notes",
   "notes.machi-asia.com": "notes",
-  "uoweme.machi.asia": "uoweme",
-  "uoweme.machi-asia.com": "uoweme",
+  "budgeter.machi.asia": "budgeter",
+  "budgeter.machi-asia.com": "budgeter",
+  "watermark.machi.asia": "watermark",
+  "watermark.machi-asia.com": "watermark",
   "admin.machi.asia": "admin",
   "admin.machi-asia.com": "admin",
   "itemlist.online": "home",
@@ -189,8 +199,10 @@ export const ALLOWED_CORS_ORIGINS = [
   "https://mmm.machi-asia.com",
   "https://notes.machi.asia",
   "https://notes.machi-asia.com",
-  "https://uoweme.machi.asia",
-  "https://uoweme.machi-asia.com",
+  "https://budgeter.machi.asia",
+  "https://budgeter.machi-asia.com",
+  "https://watermark.machi.asia",
+  "https://watermark.machi-asia.com",
   "https://api.machi.asia",
   "https://api.machi-asia.com",
   "https://admin.machi.asia",

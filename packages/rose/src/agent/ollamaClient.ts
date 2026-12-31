@@ -4,6 +4,7 @@ import type { GroqMessage, GroqStreamChunk } from "./groqClient";
 export interface OllamaChatMessage {
   role: "system" | "user" | "assistant";
   content: string;
+  images?: string[];
 }
 
 const OLLAMA_DEFAULT_BASE_URL = "http://localhost:11434";
@@ -14,20 +15,29 @@ const OLLAMA_STREAM_IDLE_TIMEOUT_MS = 120_000;
 
 const TOOL_EMIT_HINT = `
 Tool Calling Format (CRITICAL):
-When you need to use one of the tools listed above (webSearch, searchDocs, askQuestion, learn, recall, remember, forget), do NOT describe it in prose. Instead, output the tool call as a standalone JSON block using the "action"/"action_input" pair, without surrounding explanation:
+When you need to use one of the tools listed above (webSearch, searchDocs, askQuestion, learn, recall, remember, forget, addBudgetTransaction, addBudgetSubscription, updateBudgetWallet, getBudgetSummary, manageBudgetEntry, addBudgetDebt, recordDebtPayment, manageBudgetDebt), do NOT describe it in prose. Instead, output the tool call as a standalone JSON block using the "action"/"action_input" pair, without surrounding explanation:
 
 \`\`\`json
 {"action": "webSearch", "action_input": {"query": "latest Next.js release"}}
 \`\`\`
 
+For Budgeter tools, always use "title" for the product/item/subscription name, "amount" as a number for the price, and optional "category" for the spending category (never use "label"):
+\`\`\`json
+{"action": "addBudgetTransaction", "action_input": {"title": "Burrito", "amount": 200}}
+\`\`\`
+
 Then wait for the tool result before continuing your final response.
-Each tool may be called at most once per user turn. After you receive a tool_response for a tool, immediately produce your final answer using that result — never request the same tool twice, never echo a tool call you already made, and never propose additional tools unless the user explicitly asks.`;
+Each tool call with identical arguments may be executed at most once per user turn. You may call the same tool multiple times in one turn for DIFFERENT items (for example, adding 2 subscriptions by emitting 2 JSON blocks), but NEVER call a tool twice with identical arguments. Output ONLY the JSON tool call block(s) with no prose before them when calling tools. After you receive a tool_response for a tool, immediately produce your final answer using that result — never request the same tool call again, never echo a tool call you already made, and never propose additional tools unless the user explicitly asks.`;
 const MAX_OLLAMA_HISTORY_CHARS = 24_000;
 
 let cachedModelPromise: Promise<string> | null = null;
 let cachedBaseUrl = "";
 
 export function shouldUseOllamaProvider(): boolean {
+  const isTestEnv =
+    typeof process !== "undefined" &&
+    (process.env?.NODE_ENV === "test" || Boolean(process.env?.VITEST));
+  if (typeof window !== "undefined" && !isTestEnv) return false;
   const flag = (process.env.OLLAMA_ENABLED || "auto").trim().toLowerCase();
   if (flag === "true") return true;
   if (flag === "false") return false;
@@ -116,10 +126,16 @@ export function toOllamaMessages(
   for (const content of contents) {
     let role: "user" | "assistant" = content.role === "model" ? "assistant" : "user";
     const lines: string[] = [];
+    const images: string[] = [];
 
     for (const part of content.parts) {
       if (typeof part.text === "string" && part.text.trim()) {
         lines.push(part.text.trim());
+      } else if (part.imageUrl?.url) {
+        const match = part.imageUrl.url.match(/^data:image\/[a-zA-Z0-9+.-]+;base64,(.+)$/);
+        if (match?.[1]) {
+          images.push(match[1]);
+        }
       } else if (part.functionCall) {
         lines.push(`tool_call ${part.functionCall.name}(${safeStringify(part.functionCall.args)})`);
       } else if (part.functionResponse) {
@@ -133,11 +149,20 @@ export function toOllamaMessages(
       role = "user";
     }
 
-    if (lines.length > 0) {
-      const merged = { role, content: lines.join("\n\n") };
+    if (lines.length > 0 || images.length > 0) {
+      const merged: OllamaChatMessage = {
+        role,
+        content: lines.join("\n\n"),
+        ...(images.length > 0 ? { images } : {}),
+      };
       const prev = messages[messages.length - 1];
       if (prev && prev.role === merged.role) {
-        prev.content = `${prev.content}\n\n${merged.content}`;
+        if (merged.content) {
+          prev.content = prev.content ? `${prev.content}\n\n${merged.content}` : merged.content;
+        }
+        if (merged.images && merged.images.length > 0) {
+          prev.images = [...(prev.images ?? []), ...merged.images];
+        }
       } else {
         messages.push(merged);
       }
@@ -256,15 +281,60 @@ export async function* callOllamaStream(
   let evalTokens: number | undefined;
   let isThinking = false;
 
+  const processLine = function* (line: string): Generator<GeminiStreamChunk> {
+    const trimmed = line.trim();
+    if (!trimmed) return;
+
+    let parsed: any;
+    try {
+      parsed = JSON.parse(trimmed);
+    } catch {
+      return;
+    }
+
+    if (parsed.error) {
+      throw new Error(typeof parsed.error === "string" ? parsed.error : "Ollama stream error.");
+    }
+
+    if (parsed.prompt_eval_count != null) promptTokens = parsed.prompt_eval_count;
+    if (parsed.eval_count != null) evalTokens = parsed.eval_count;
+
+    const thinkingDelta = parsed.message?.thinking;
+    if (thinkingDelta) {
+      isThinking = true;
+      yield { thinkingChunk: thinkingDelta };
+    }
+
+    const deltaText = parsed.message?.content;
+    if (deltaText) {
+      isThinking = false;
+      yield { textChunk: deltaText, rawCandidate: parsed };
+    }
+
+    if (parsed.done) {
+      if (parsed.prompt_eval_count != null) promptTokens = parsed.prompt_eval_count;
+      if (parsed.eval_count != null) evalTokens = parsed.eval_count;
+      if (promptTokens != null) {
+        yield {
+          usageMetadata: {
+            promptTokenCount: promptTokens,
+            candidatesTokenCount: evalTokens || 0,
+            totalTokenCount: promptTokens + (evalTokens || 0),
+          },
+          rawCandidate: parsed,
+        };
+      }
+      yield { finishReason: "stop", rawCandidate: parsed };
+    }
+  };
+
   try {
     while (true) {
-      const { done, value } = isThinking
-        ? await reader.read()
-        : await withTimeout(
-            reader.read(),
-            OLLAMA_STREAM_IDLE_TIMEOUT_MS,
-            "Ollama stream"
-          );
+      const { done, value } = await withTimeout(
+        reader.read(),
+        OLLAMA_STREAM_IDLE_TIMEOUT_MS,
+        "Ollama stream"
+      );
       if (done) break;
 
       buffer += decoder.decode(value, { stream: true });
@@ -272,51 +342,12 @@ export async function* callOllamaStream(
       buffer = lines.pop() || "";
 
       for (const line of lines) {
-        const trimmed = line.trim();
-        if (!trimmed) continue;
-
-        let parsed: any;
-        try {
-          parsed = JSON.parse(trimmed);
-        } catch {
-          continue;
-        }
-
-        if (parsed.error) {
-          throw new Error(typeof parsed.error === "string" ? parsed.error : "Ollama stream error.");
-        }
-
-        if (parsed.prompt_eval_count != null) promptTokens = parsed.prompt_eval_count;
-        if (parsed.eval_count != null) evalTokens = parsed.eval_count;
-
-        const thinkingDelta = parsed.message?.thinking;
-        if (thinkingDelta) {
-          isThinking = true;
-          yield { thinkingChunk: thinkingDelta };
-        }
-
-        const deltaText = parsed.message?.content;
-        if (deltaText) {
-          isThinking = false;
-          yield { textChunk: deltaText, rawCandidate: parsed };
-        }
-
-        if (parsed.done) {
-          if (parsed.prompt_eval_count != null) promptTokens = parsed.prompt_eval_count;
-          if (parsed.eval_count != null) evalTokens = parsed.eval_count;
-          if (promptTokens != null) {
-            yield {
-              usageMetadata: {
-                promptTokenCount: promptTokens,
-                candidatesTokenCount: evalTokens || 0,
-                totalTokenCount: promptTokens + (evalTokens || 0),
-              },
-              rawCandidate: parsed,
-            };
-          }
-          yield { finishReason: "stop", rawCandidate: parsed };
-        }
+        yield* processLine(line);
       }
+    }
+    if (buffer.trim()) {
+      yield* processLine(buffer);
+      buffer = "";
     }
   } finally {
     reader.releaseLock();
@@ -389,15 +420,58 @@ export async function* callOllamaMessagesStream(
   let evalTokens: number | undefined;
   let isThinking = false;
 
+  const processLine = function* (line: string): Generator<GroqStreamChunk> {
+    const trimmed = line.trim();
+    if (!trimmed) return;
+
+    let parsed: any;
+    try {
+      parsed = JSON.parse(trimmed);
+    } catch {
+      return;
+    }
+
+    if (parsed.error) {
+      throw new Error(typeof parsed.error === "string" ? parsed.error : "Ollama stream error.");
+    }
+
+    if (parsed.prompt_eval_count != null) promptTokens = parsed.prompt_eval_count;
+    if (parsed.eval_count != null) evalTokens = parsed.eval_count;
+
+    const thinkingDelta = parsed.message?.thinking;
+    if (thinkingDelta) {
+      isThinking = true;
+      yield { thinkingChunk: thinkingDelta };
+    }
+
+    const deltaText = parsed.message?.content;
+    if (deltaText) {
+      isThinking = false;
+      yield { textChunk: deltaText };
+    }
+
+    if (parsed.done) {
+      const usage = toUsage(promptTokens, evalTokens);
+      if (usage) {
+        yield {
+          usage: {
+            prompt_tokens: usage.input,
+            completion_tokens: usage.output,
+            total_tokens: usage.total,
+          },
+        };
+      }
+      yield { finishReason: "stop" };
+    }
+  };
+
   try {
     while (true) {
-      const { done, value } = isThinking
-        ? await reader.read()
-        : await withTimeout(
-            reader.read(),
-            OLLAMA_STREAM_IDLE_TIMEOUT_MS,
-            "Ollama stream"
-          );
+      const { done, value } = await withTimeout(
+        reader.read(),
+        OLLAMA_STREAM_IDLE_TIMEOUT_MS,
+        "Ollama stream"
+      );
       if (done) break;
 
       buffer += decoder.decode(value, { stream: true });
@@ -405,49 +479,12 @@ export async function* callOllamaMessagesStream(
       buffer = lines.pop() || "";
 
       for (const line of lines) {
-        const trimmed = line.trim();
-        if (!trimmed) continue;
-
-        let parsed: any;
-        try {
-          parsed = JSON.parse(trimmed);
-        } catch {
-          continue;
-        }
-
-        if (parsed.error) {
-          throw new Error(typeof parsed.error === "string" ? parsed.error : "Ollama stream error.");
-        }
-
-        if (parsed.prompt_eval_count != null) promptTokens = parsed.prompt_eval_count;
-        if (parsed.eval_count != null) evalTokens = parsed.eval_count;
-
-        const thinkingDelta = parsed.message?.thinking;
-        if (thinkingDelta) {
-          isThinking = true;
-          yield { thinkingChunk: thinkingDelta };
-        }
-
-        const deltaText = parsed.message?.content;
-        if (deltaText) {
-          isThinking = false;
-          yield { textChunk: deltaText };
-        }
-
-        if (parsed.done) {
-          const usage = toUsage(promptTokens, evalTokens);
-          if (usage) {
-            yield {
-              usage: {
-                prompt_tokens: usage.input,
-                completion_tokens: usage.output,
-                total_tokens: usage.total,
-              },
-            };
-          }
-          yield { finishReason: "stop" };
-        }
+        yield* processLine(line);
       }
+    }
+    if (buffer.trim()) {
+      yield* processLine(buffer);
+      buffer = "";
     }
   } finally {
     reader.releaseLock();

@@ -1912,3 +1912,102 @@
 }
 
 
+
+/* Photo Attachments & 4x Usage Cost Badge */
+.m-rose-input-container--drag {
+  outline: 2px dashed var(--color-primary-border);
+  outline-offset: -4px;
+}
+
+.m-rose-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+}
+
+.m-rose-attach-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.m-rose-attach-thumb {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.m-rose-attach-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.m-rose-attach-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--color-overlay);
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.m-rose-attach-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-warning);
+}
+
+.m-rose-attach-error {
+  font-size: 0.76rem;
+  color: var(--color-error);
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+.m-rose-attach-btn {
+  flex-shrink: 0;
+}
+
+.m-rose-msg-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.m-rose-msg-img {
+  max-width: 180px;
+  max-height: 180px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  display: block;
+}
+
+.m-rose-retry-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}

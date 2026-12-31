@@ -964,6 +964,56 @@ Machi Asia operates multiple applications across \`*.machi.asia\` and \`*.itemli
 ## Media Assets
 - Migrated Rose emotion avatars (\`/rose/*.png\`), certificates, experience screenshots, and showcase videos into \`apps/portfolio/public/\`.`,
   },
+  {
+    slug: "app-budgeter",
+    image: "/images/standard-hero.webp",
+    title: "App: Machi Budgeter (budgeter.machi.asia)",
+    description:
+      "Subscription planner, one-time expense tracker, custom Lucide icon labels, monthly PnL reports, and daily wallet balance forecast calendar.",
+    category: "Applications & Services",
+    updatedAt: "2026-12-31",
+    author: "Machi Asia Architecture Guild",
+    readTime: "3 min read",
+    tags: ["budgeter", "finance", "subscriptions", "supabase", "pnl", "calendar"],
+    content: `# Machi Budgeter (\`budgeter.machi.asia\`)
+
+## Overview
+\`apps/budgeter\` (\`@mono/budgeter\`, dev port \`3016\`, Capacitor ID \`asia.machi.budgeter\`) is a personal cashflow planner gated behind \`AuthGate\` inside \`<MonoAppShell requireAuth={true}>\`, supporting both signed-in accounts and Supabase Anonymous Auth guests.
+
+## Core Capabilities
+- **Daily Wallet Forecast Calendar**: Anchors on an editable \`current_balance\` today and projects forward day-by-day using active, non-skipped recurring items only (with an optional toggle to compare logged future one-time entries).
+- **Recurring Schedules**: Supports \`monthly\` (with 29–31 clamping on short months), \`semimonthly\`, \`weekly\`, \`biweekly\`, and \`yearly\` items, active/pause toggles, and per-date skip overrides.
+- **Monthly PnL & Reports**: Income vs. subscriptions vs. one-time spend statement, label breakdowns, 6-month trend and wallet trajectory SVG charts, and CSV export.
+- **Custom Labels & Lucide Icons**: Reusable Supabase labels paired with a searchable catalog of \`lucide-react\` icons and semantic design-token colors.
+- **Rose AI Assistant Integration**: Connected \`@mono/rose\` with 8 smart tools (\`addBudgetTransaction\`, \`addBudgetSubscription\`, \`updateBudgetWallet\`, \`getBudgetSummary\`, \`manageBudgetEntry\`, \`addBudgetDebt\`, \`recordDebtPayment\`, \`manageBudgetDebt\`) that auto-infer categories/icons, default missing dates to today (\`clientDate\`), default missing subscription cadences to \`monthly\`, record FIFO partial debt payments, and live-refresh the dashboard on turn completion.
+- **Integrated Peer Debts & Flexible Partial Payments**: Replaces deprecated \`uoweme.machi.asia\` with a dedicated **Debts** tab featuring contact accordions, expandable per-debt dropdowns with numeric input and \`1/8\`, \`1/4\`, \`1/2\`, and \`Full\` quick-fill buttons for both directions (\`they_owe_me\` / \`i_owe_them\`), opt-in wallet sync, Calendar due-date markers, and shareable \`/share/debt\` Settlement Statements.
+- **Global Rose Photo Vision (4x Usage)**: Across every app hosting \`@mono/rose\`, users can upload, paste, or drag-and-drop up to 4 photos per message (auto-compressed client-side). Each photo burns \`4x\` turn usage (\`ROSE_PHOTO_USAGE_MULTIPLIER = 4\`), validated server-side in \`apps/api/src/server/rose/chat.ts\` and passed through multimodal gateway/Ollama message formatters.
+
+## Data & API
+- **Migrations**: \`20261231000000_budgeter_tables.sql\` (\`budgeter_wallets\`, \`budgeter_labels\`, \`budgeter_recurring_items\`, \`budgeter_transactions\`, \`budgeter_recurring_skips\`) and \`20261231010000_budgeter_debt_payments.sql\` (\`public.debts.applied_to_wallet\`, \`public.debt_payments\`).
+- **API**: \`/api/budgeter/bootstrap\`, \`/wallet\`, \`/labels\`, \`/recurring\`, \`/recurring/:id/skip\`, \`/transactions\`, \`/debts\`, \`/debts/settle-contact\`, \`/debts/:id/payments\`.
+- **ADR**: \`docs/adr/019-budgeter-cashflow-planner-and-projection-engine.md\`.`,
+  },
+  {
+    slug: "app-watermark",
+    title: "App: Watermark Studio (watermark.machi.asia)",
+    description:
+      "Private client-side single and bulk photo watermarking powered by Media Library assets, visual placement presets, and zero-dependency ZIP export.",
+    category: "Applications & Services",
+    updatedAt: "2026-12-31",
+    author: "Machi Asia Architecture Guild",
+    readTime: "2 min read",
+    tags: ["watermark", "media-library", "canvas", "client-side", "bulk-export"],
+    content: `# Watermark Studio (\`watermark.machi.asia\`)
+
+## Overview
+\`apps/watermark\` (\`@mono/watermark\`, dev port \`3017\`, Capacitor ID \`asia.machi.watermark\`) is a beginner-friendly 3-step studio for watermarking single or bulk photos 100% locally on the client device.
+
+## Core Capabilities
+- **Media Library Integration**: Reuses \`<MediaLibrary variant="popup" connected />\` from \`@mono/components\` to choose saved watermark logos (or pick target photos).
+- **6 Visual Presets**: Bottom Right, Bottom Left, Top Right, Top Left, Center, and Repeating Full-Picture Pattern with contextual Spacing and Tilt Angle sliders.
+- **On-Device Processing & Bulk ZIP**: Renders full-resolution watermarked PNG/JPG outputs via HTML5 Canvas with CORS-safe image loading and bundles multi-photo batches into a standard Store ZIP archive with zero external dependencies.`,
+  },
   ...MIGRATED_MACHI_ARTICLES,
 ];
 

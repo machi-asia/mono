@@ -1,0 +1,12 @@
+Release Name: v1.0.0 - Genesis Release
+Date: 2026-12-31
+App: Watermark Studio (@mono/watermark)
+Platforms: Web, Android (Capacitor Ready)
+Package ID: asia.machi.watermark
+OTA Provider: OtaKit
+
+Updates:
+- Launched Watermark Studio (watermark.machi.asia) for private, 100% on-device photo watermarking.
+- Integrated personal Media Library popup to pick and save your watermark logo across sessions.
+- Added 6 visual placement presets (4 corners, center, repeating pattern) plus size, opacity, spacing, and tilt sliders.
+- Added single-photo direct download and bulk .zip export with live progress bar and JPG/PNG format toggle.

@@ -1,5 +1,27 @@
 import { NextResponse } from "next/server";
 import {
+  handleBudgeterAddDebtPayment,
+  handleBudgeterCreateDebt,
+  handleBudgeterDeleteDebt,
+  handleBudgeterDeleteDebtPayment,
+  handleBudgeterSettleContact,
+  handleBudgeterUpdateDebt,
+} from "@/server/budgeter/debts";
+import {
+  handleBudgeterBootstrap,
+  handleBudgeterCreateLabel,
+  handleBudgeterCreateRecurring,
+  handleBudgeterCreateTransaction,
+  handleBudgeterDeleteLabel,
+  handleBudgeterDeleteRecurring,
+  handleBudgeterDeleteTransaction,
+  handleBudgeterToggleSkip,
+  handleBudgeterUpdateLabel,
+  handleBudgeterUpdateRecurring,
+  handleBudgeterUpdateTransaction,
+  handleBudgeterUpdateWallet,
+} from "@/server/budgeter/handlers";
+import {
   handleAdminOverviewRoute,
   handleAdminRoseChatsRoute,
   handleAdminTicketsRoute,
@@ -431,6 +453,162 @@ function resolveRoute(
     return dispatchMethods({
       PATCH: { options: { endpoint: `/uoweme/${id}`, app: "uoweme" }, run: () => handleUowemeUpdateDebt(req, id) },
       DELETE: { options: { endpoint: `/uoweme/${id}`, app: "uoweme" }, run: () => handleUowemeDeleteDebt(req, id) },
+    });
+  }
+
+  // Budgeter endpoints
+  if (routePath === "/budgeter/bootstrap") {
+    return dispatchMethods({
+      GET: {
+        options: { endpoint: "/budgeter/bootstrap", app: "budgeter", requireAuth: true },
+        run: (auth) => handleBudgeterBootstrap(req, auth),
+      },
+    });
+  }
+
+  if (routePath === "/budgeter/wallet") {
+    return dispatchMethods({
+      PATCH: {
+        options: { endpoint: "/budgeter/wallet", app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterUpdateWallet(req, auth),
+      },
+    });
+  }
+
+  if (routePath === "/budgeter/labels") {
+    return dispatchMethods({
+      POST: {
+        options: { endpoint: "/budgeter/labels", app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterCreateLabel(req, auth),
+      },
+    });
+  }
+
+  if (segments.length === 3 && segments[0] === "budgeter" && segments[1] === "labels") {
+    const id = segments[2];
+    return dispatchMethods({
+      PATCH: {
+        options: { endpoint: `/budgeter/labels/${id}`, app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterUpdateLabel(req, id, auth),
+      },
+      DELETE: {
+        options: { endpoint: `/budgeter/labels/${id}`, app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterDeleteLabel(req, id, auth),
+      },
+    });
+  }
+
+  if (routePath === "/budgeter/recurring") {
+    return dispatchMethods({
+      POST: {
+        options: { endpoint: "/budgeter/recurring", app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterCreateRecurring(req, auth),
+      },
+    });
+  }
+
+  if (segments.length === 4 && segments[0] === "budgeter" && segments[1] === "recurring" && segments[3] === "skip") {
+    const id = segments[2];
+    return dispatchMethods({
+      POST: {
+        options: { endpoint: `/budgeter/recurring/${id}/skip`, app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterToggleSkip(req, id, auth),
+      },
+    });
+  }
+
+  if (segments.length === 3 && segments[0] === "budgeter" && segments[1] === "recurring") {
+    const id = segments[2];
+    return dispatchMethods({
+      PATCH: {
+        options: { endpoint: `/budgeter/recurring/${id}`, app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterUpdateRecurring(req, id, auth),
+      },
+      DELETE: {
+        options: { endpoint: `/budgeter/recurring/${id}`, app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterDeleteRecurring(req, id, auth),
+      },
+    });
+  }
+
+  if (routePath === "/budgeter/transactions") {
+    return dispatchMethods({
+      POST: {
+        options: { endpoint: "/budgeter/transactions", app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterCreateTransaction(req, auth),
+      },
+    });
+  }
+
+  if (segments.length === 3 && segments[0] === "budgeter" && segments[1] === "transactions") {
+    const id = segments[2];
+    return dispatchMethods({
+      PATCH: {
+        options: { endpoint: `/budgeter/transactions/${id}`, app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterUpdateTransaction(req, id, auth),
+      },
+      DELETE: {
+        options: { endpoint: `/budgeter/transactions/${id}`, app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterDeleteTransaction(req, id, auth),
+      },
+    });
+  }
+
+  if (routePath === "/budgeter/debts") {
+    return dispatchMethods({
+      POST: {
+        options: { endpoint: "/budgeter/debts", app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterCreateDebt(req, auth),
+      },
+    });
+  }
+
+  if (routePath === "/budgeter/debts/settle-contact") {
+    return dispatchMethods({
+      POST: {
+        options: { endpoint: "/budgeter/debts/settle-contact", app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterSettleContact(req, auth),
+      },
+    });
+  }
+
+  if (segments.length === 4 && segments[0] === "budgeter" && segments[1] === "debts" && segments[3] === "payments") {
+    const debtId = segments[2];
+    return dispatchMethods({
+      POST: {
+        options: { endpoint: `/budgeter/debts/${debtId}/payments`, app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterAddDebtPayment(req, debtId, auth),
+      },
+    });
+  }
+
+  if (
+    segments.length === 5 &&
+    segments[0] === "budgeter" &&
+    segments[1] === "debts" &&
+    segments[3] === "payments"
+  ) {
+    const debtId = segments[2];
+    const paymentId = segments[4];
+    return dispatchMethods({
+      DELETE: {
+        options: { endpoint: `/budgeter/debts/${debtId}/payments/${paymentId}`, app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterDeleteDebtPayment(req, debtId, paymentId, auth),
+      },
+    });
+  }
+
+  if (segments.length === 3 && segments[0] === "budgeter" && segments[1] === "debts") {
+    const id = segments[2];
+    return dispatchMethods({
+      PATCH: {
+        options: { endpoint: `/budgeter/debts/${id}`, app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterUpdateDebt(req, id, auth),
+      },
+      DELETE: {
+        options: { endpoint: `/budgeter/debts/${id}`, app: "budgeter", requireAuth: true, metric: "requests", cost: 1 },
+        run: (auth) => handleBudgeterDeleteDebt(req, id, auth),
+      },
     });
   }
 
