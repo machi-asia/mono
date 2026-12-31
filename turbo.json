@@ -30,6 +30,38 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**", "out/**"]
     },
+    "@mono/api-client#build": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@mono/app-config#build": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@mono/auth#build": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@mono/components#build": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@mono/database#build": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@mono/game-calculator#build": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@mono/rose#build": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@mono/sync#build": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
     "build:mobile": {
       "dependsOn": ["^build"],
       "outputs": ["out/**"]

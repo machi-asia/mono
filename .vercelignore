@@ -1,11 +1,11 @@
 # Non-deployment paths excluded from Vercel uploads
-.agents/
+/.agents/
 apps/*/android/
-android/
-docs/
-assets/
+/android/
+/docs/
+/assets/
 /public/
-.turbo/
+/.turbo/
 **/.next/
 **/.next_old*/
 **/out/
