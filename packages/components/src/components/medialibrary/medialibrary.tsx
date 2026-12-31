@@ -92,6 +92,13 @@ export function MediaLibrary({
   const effectiveUserId = propUserId;
   const isConnectedMode = connected || (!controlledItems && Boolean(effectiveUserId));
 
+  const normalizedRole = useMemo(() => {
+    if (role === "admin") return "admin";
+    if (role === "pro") return "pro";
+    if (role === "guest") return "guest";
+    return "member";
+  }, [role]);
+
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const isPopupOpen = controlledIsOpen ?? internalIsOpen;
 
@@ -248,6 +255,7 @@ export function MediaLibrary({
           const rec = await uploadUserMedia(supabase, {
             file,
             userId: effectiveUserId,
+            role: normalizedRole,
           });
           const newItem: MediaItem = {
             id: rec.id,
@@ -327,13 +335,6 @@ export function MediaLibrary({
       throw err;
     }
   }
-
-  const normalizedRole = useMemo(() => {
-    if (role === "admin") return "admin";
-    if (role === "pro") return "pro";
-    if (role === "guest") return "guest";
-    return "member";
-  }, [role]);
 
   const storageLimitBytes = useMemo(() => {
     switch (normalizedRole) {

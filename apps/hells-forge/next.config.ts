@@ -9,6 +9,11 @@ const isStaticExport =
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname, "..", ".."),
   transpilePackages: ["@mono/components", "@mono/auth", "@mono/sync", "@mono/database", "@mono/api-client", "@mono/app-config"],
+  experimental: {
+    turbopackFileSystemCacheForBuild: false,
+    serverSourceMaps: false,
+    optimizePackageImports: ["@mono/components", "@mono/rose", "lucide-react"],
+  },
   ...(isStaticExport
     ? {
         output: "export",

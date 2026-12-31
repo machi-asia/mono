@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
+import * as database from "@mono/database";
 import { MediaLibrary, type MediaItem } from "./medialibrary";
 
 const mockItems: MediaItem[] = [
@@ -262,5 +263,52 @@ describe("MediaLibrary", () => {
 
     expect(screen.getByText("ADMIN")).toBeInTheDocument();
     expect(screen.getByText(/Unlimited Cloud Storage/i)).toBeInTheDocument();
+  });
+
+  it("passes normalized role to uploadUserMedia in connected mode", async () => {
+    const fakeSupabase = {} as ReturnType<typeof database.createClient>;
+    const createClientSpy = vi.spyOn(database, "createClient").mockReturnValue(fakeSupabase);
+    const listSpy = vi.spyOn(database, "listUserMedia").mockResolvedValue({
+      items: [],
+      total: 0,
+      page: 1,
+      pageSize: 100,
+      totalPages: 1,
+    });
+    const uploadSpy = vi.spyOn(database, "uploadUserMedia").mockResolvedValue({
+      id: "uploaded-1",
+      user_id: "user-pro-1",
+      name: "doc.pdf",
+      path: "users/user-pro-1/doc.pdf",
+      url: "https://bucket.supabase.co/media/doc.pdf",
+      type: "pdf",
+      mime_type: "application/pdf",
+      size: 128,
+      created_at: "2026-12-31T00:00:00.000Z",
+    });
+
+    render(<MediaLibrary connected={true} userId="user-pro-1" role="pro" />);
+
+    await waitFor(() => {
+      expect(listSpy).toHaveBeenCalledTimes(1);
+    });
+
+    const input = screen.getByLabelText("Upload files input") as HTMLInputElement;
+    const testFile = new File(["pdf bytes"], "doc.pdf", { type: "application/pdf" });
+    fireEvent.change(input, { target: { files: [testFile] } });
+
+    await waitFor(() => {
+      expect(uploadSpy).toHaveBeenCalledWith(
+        fakeSupabase,
+        expect.objectContaining({
+          userId: "user-pro-1",
+          role: "pro",
+        })
+      );
+    });
+
+    createClientSpy.mockRestore();
+    listSpy.mockRestore();
+    uploadSpy.mockRestore();
   });
 });

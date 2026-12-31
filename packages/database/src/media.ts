@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { resolveApiBaseUrl } from "@mono/app-config";
 import type { Database, MediaFileRecord, UserRole } from "./types";
 import { recordAndCheckUsage, ROLE_STORAGE_LIMIT_BYTES } from "./usages";
 
@@ -129,28 +130,106 @@ export async function listUserMedia(
   }
 }
 
+async function enforceMediaStorageQuota(
+  supabase: SupabaseClient<Database>,
+  options: { userId: string; role: UserRole; amount: number }
+): Promise<void> {
+  const { userId, role, amount } = options;
+  const monthlyLimit = ROLE_STORAGE_LIMIT_BYTES[role] ?? ROLE_STORAGE_LIMIT_BYTES.member;
+
+  if (typeof window === "undefined") {
+    const quotaCheck = await recordAndCheckUsage({
+      userId,
+      app: "media",
+      metric: "storage_bytes",
+      amount,
+      role,
+      monthlyLimitOverride: monthlyLimit,
+      clientOverride: supabase,
+    });
+
+    if (!quotaCheck.allowed) {
+      throw new Error(
+        `Storage quota exceeded (${quotaCheck.exceededType || "monthly"} limit reached). Please delete old files or upgrade your tier.`
+      );
+    }
+    return;
+  }
+
+  const fallbackCheck = () => {
+    if (role !== "admin" && amount > monthlyLimit) {
+      throw new Error(
+        "Storage quota exceeded (monthly limit reached). Please delete old files or upgrade your tier."
+      );
+    }
+  };
+
+  let accessToken: string | undefined;
+  try {
+    const sessionRes = await supabase.auth?.getSession?.();
+    accessToken = sessionRes?.data?.session?.access_token;
+  } catch {
+    // Proceed without bearer token and rely on cookies/fallback
+  }
+
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (accessToken) {
+    headers["Authorization"] = `Bearer ${accessToken}`;
+  }
+
+  let res: Response;
+  try {
+    const baseUrl = resolveApiBaseUrl().replace(/\/$/, "");
+    res = await fetch(`${baseUrl}/usage/track`, {
+      method: "POST",
+      headers,
+      credentials: "include",
+      body: JSON.stringify({
+        metric: "storage_bytes",
+        app: "media",
+        amount,
+        ...(amount <= 0 ? { checkOnly: true } : {}),
+      }),
+    });
+  } catch {
+    fallbackCheck();
+    return;
+  }
+
+  const data = (await res.json().catch(() => ({}))) as {
+    allowed?: boolean;
+    usage?: { exceededType?: string };
+    quota?: { exceededType?: string };
+  };
+
+  if (res.status === 429 || data?.allowed === false) {
+    const exceededType = data?.usage?.exceededType || data?.quota?.exceededType || "monthly";
+    throw new Error(
+      `Storage quota exceeded (${exceededType} limit reached). Please delete old files or upgrade your tier.`
+    );
+  }
+
+  if (res.ok) {
+    return;
+  }
+
+  fallbackCheck();
+}
+
 export async function uploadUserMedia(
   supabase: SupabaseClient<Database>,
   options: UploadUserMediaOptions
 ): Promise<MediaFileRecord> {
   const { file, userId, bucket = "media", role = "member" } = options;
 
-  // Enforce storage_bytes quota before uploading
-  const quotaCheck = await recordAndCheckUsage({
+  // Enforce storage_bytes quota before uploading (API route in browser, DB helper on server)
+  await enforceMediaStorageQuota(supabase, {
     userId,
-    app: "media",
-    metric: "storage_bytes",
-    amount: file.size || 0,
     role,
-    monthlyLimitOverride: ROLE_STORAGE_LIMIT_BYTES[role] ?? ROLE_STORAGE_LIMIT_BYTES.member,
-    clientOverride: supabase,
+    amount: file.size || 0,
   });
-
-  if (!quotaCheck.allowed) {
-    throw new Error(
-      `Storage quota exceeded (${quotaCheck.exceededType || "monthly"} limit reached). Please delete old files or upgrade your tier.`
-    );
-  }
 
   const sanitizedName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
   const storagePath = `users/${userId}/${Date.now()}-${sanitizedName}`;

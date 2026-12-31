@@ -635,10 +635,69 @@ export interface ClientWhisperRecorderOptions {
   lang?: string;
 }
 
+export const TRANSFORMERS_CDN_URL =
+  "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.2.0/+esm";
+
+export interface TransformersModule {
+  pipeline: (
+    task: string,
+    model: string,
+    options?: Record<string, any>
+  ) => Promise<any>;
+  env: {
+    allowLocalModels: boolean;
+    useBrowserCache: boolean;
+    backends?: {
+      onnx?: {
+        wasm?: {
+          numThreads?: number;
+          proxy?: boolean;
+        };
+      };
+    };
+  };
+}
+
+export type TransformersLoader = () => Promise<TransformersModule>;
+
+async function defaultTransformersLoader(): Promise<TransformersModule> {
+  if (typeof window === "undefined") {
+    throw new Error(
+      "Client-side Whisper (@huggingface/transformers) can only be loaded in a browser environment."
+    );
+  }
+  // Use an indirect dynamic import so Turbopack/Webpack never statically bundles
+  // @huggingface/transformers or onnxruntime-web WASM assets into client builds.
+  const dynamicImport = new Function("u", "return import(u)") as (
+    url: string
+  ) => Promise<TransformersModule>;
+  return dynamicImport(TRANSFORMERS_CDN_URL);
+}
+
+let transformersLoader: TransformersLoader = defaultTransformersLoader;
 let cachedPipeline: any = null;
 let pipelinePromise: Promise<any> | null = null;
 
-async function getWhisperPipeline(
+/**
+ * Overrides the @huggingface/transformers module loader (e.g. for unit tests
+ * or self-hosted ESM deployments). Pass null/undefined to restore the default CDN loader.
+ */
+export function setTransformersLoader(
+  loader: TransformersLoader | null | undefined
+): void {
+  transformersLoader = loader ?? defaultTransformersLoader;
+}
+
+/**
+ * Clears cached Whisper pipeline state and restores the default transformers loader.
+ */
+export function resetWhisperPipeline(): void {
+  cachedPipeline = null;
+  pipelinePromise = null;
+  transformersLoader = defaultTransformersLoader;
+}
+
+export async function getWhisperPipeline(
   onModelLoading?: () => void,
   onModelReady?: () => void
 ): Promise<any> {
@@ -655,8 +714,8 @@ async function getWhisperPipeline(
 
   pipelinePromise = (async () => {
     try {
-      const { pipeline, env } = await import("@huggingface/transformers");
-      console.log("[ClientWhisper] @huggingface/transformers imported");
+      const { pipeline, env } = await transformersLoader();
+      console.log("[ClientWhisper] @huggingface/transformers loaded");
 
       env.allowLocalModels = false;
       env.useBrowserCache = true;

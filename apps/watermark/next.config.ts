@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
     "@mono/database",
     "@mono/app-config",
   ],
+  experimental: {
+    turbopackFileSystemCacheForBuild: false,
+    serverSourceMaps: false,
+    optimizePackageImports: ["@mono/components", "@mono/rose", "lucide-react"],
+  },
   ...(isStaticExport
     ? {
         output: "export",

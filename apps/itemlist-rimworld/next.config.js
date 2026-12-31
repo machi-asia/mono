@@ -5,6 +5,11 @@ const isStaticExport =
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    turbopackFileSystemCacheForBuild: false,
+    serverSourceMaps: false,
+    optimizePackageImports: ["@mono/components", "@mono/rose", "lucide-react"],
+  },
   ...(isStaticExport
     ? {
         output: "export",

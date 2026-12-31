@@ -118,6 +118,14 @@ This runs `test:enforce` (verifying test runners and `.test` files across all wo
 - Converts `.mp4`, `.mov`, `.avi`, and `.mkv` videos to `.webm` (`libvpx-vp9` CRF `32` + `libopus` `96k` audio via `ffmpeg`, deduplicated by SHA-256) and deletes originals after verification.
 - Skips metadata/app icons (`og.png`, `icon.png`, `apple-icon.png`, `favicon.png`, `opengraph-image.png`, `twitter-image.png`) and `models/` directories, and rewrites resolved local references across `apps/`, `packages/`, and `docs/`.
 
+## Build & Deployment Optimization
+
+- **Vercel Upload Exclusions (`.vercelignore`)**: Excludes non-deployment paths (`.agents/`, `apps/*/android/`, `android/`, `docs/`, `assets/`, legacy root `/public/`, `.turbo/`, `**/.next/`, `**/.next_old*/`, `**/out/`, `coverage/`, and `*.log`) while keeping every app's `apps/*/public/` intact.
+- **Turborepo Cache Exclusions (`turbo.json`)**: `tasks.build.outputs` excludes `!.next/cache/**` and `!.next/dev/**` so cached build artifacts stay lean (while `build:mobile` retains `out/**`).
+- **Next.js Production Configs (`apps/*/next.config.{ts,js}`)**: All 17 app configs set `experimental.turbopackFileSystemCacheForBuild: false`, `experimental.serverSourceMaps: false`, and `experimental.optimizePackageImports: ["@mono/components", "@mono/rose", "lucide-react"]`; `apps/calculator/next.config.ts` also disables production webpack persistent caching (`config.cache = false`).
+- **Tree-Shaking & Subpath Exports (`@mono/components`)**: `packages/components/package.json` declares `"sideEffects": ["*.css"]` and adds a `./markdown` subpath export (`src/components/markdown/index.ts`) alongside `.` and `./tokens.css`.
+- **Runtime CDN Loader for Client-Side Whisper (`@mono/rose`)**: `packages/rose/src/utils/speechService.ts` loads `@huggingface/transformers@4.2.0` in the browser from jsDelivr via an indirect runtime `import()` (with an injectable loader hook for tests) so Turbopack/Webpack never bundles `onnxruntime-web` WASM binaries into app builds.
+
 ## Environment Verification
 
 ```bash

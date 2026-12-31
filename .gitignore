@@ -53,3 +53,6 @@ keystore.properties
 **/android/app/build/
 **/android/build/
 
+# Agent-captured temporary screenshots
+.agents/screenshots/
+

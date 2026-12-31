@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
     "@mono/api-client",
     "@mono/app-config",
   ],
+  experimental: {
+    turbopackFileSystemCacheForBuild: false,
+    serverSourceMaps: false,
+    optimizePackageImports: ["@mono/components", "@mono/rose", "lucide-react"],
+  },
   ...(isStaticExport
     ? {
         output: "export",
@@ -30,7 +35,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  webpack: (config) => {
+  webpack: (config, { dev }) => {
+    if (!dev) {
+      config.cache = false;
+    }
     config.module.rules.push({
       test: /\.xml$/i,
       type: "asset/source",

@@ -8,6 +8,11 @@ const isStaticExport =
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname, "..", ".."),
+  experimental: {
+    turbopackFileSystemCacheForBuild: false,
+    serverSourceMaps: false,
+    optimizePackageImports: ["@mono/components", "@mono/rose", "lucide-react"],
+  },
   ...(isStaticExport ? { output: "export" } : {}),
   images: {
     ...(isStaticExport ? { unoptimized: true } : {}),
