@@ -40,15 +40,16 @@ export interface UsageMetricDefinition {
 }
 
 /**
- * Maximum per-image upload size constraints by role (in KB):
- * - guest: 2 KB max
- * - member: 20 KB max
+ * Maximum per-image upload size constraints by role (in KB), aligned with
+ * lossless-only compression and stored capacity quotas:
+ * - guest: 1 MB max (1,024 KB)
+ * - member: 5 MB max (5,120 KB)
  * - pro: 10 MB max (10,240 KB)
  * - admin: unlimited (Infinity)
  */
 export const ROLE_IMAGE_MAX_SIZE_KB: Record<UserRole, number> = {
-  guest: 2,
-  member: 20,
+  guest: 1024,
+  member: 5 * 1024,
   pro: 10 * 1024,
   admin: Infinity,
 };

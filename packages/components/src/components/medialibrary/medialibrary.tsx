@@ -233,7 +233,7 @@ export function MediaLibrary({
     setIsUploading(true);
 
     try {
-      // Compress each file according to user role tier (guest: 500KB, auth: 1MB, admin: uncompressed)
+      // Apply strictly lossless compression (zero downscaling, zero lossy re-encoding)
       const processedFiles: File[] = [];
       for (let i = 0; i < rawFiles.length; i++) {
         const compressed = await compressImageFile(rawFiles[i], role);

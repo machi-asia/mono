@@ -29,9 +29,9 @@ describe("database usages module", () => {
   });
 
   it("defines accurate image size constraints per role", () => {
-    expect(ROLE_IMAGE_MAX_SIZE_KB.guest).toBe(2);
-    expect(ROLE_IMAGE_MAX_SIZE_KB.member).toBe(20);
-    expect(ROLE_IMAGE_MAX_SIZE_KB.pro).toBe(10240);
+    expect(ROLE_IMAGE_MAX_SIZE_KB.guest).toBe(1024);
+    expect(ROLE_IMAGE_MAX_SIZE_KB.member).toBe(5 * 1024);
+    expect(ROLE_IMAGE_MAX_SIZE_KB.pro).toBe(10 * 1024);
     expect(ROLE_IMAGE_MAX_SIZE_KB.admin).toBe(Infinity);
   });
 
