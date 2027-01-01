@@ -20,6 +20,8 @@ export interface WatermarkSettings {
   tileAngle: number;
   /** Export MIME format (strictly lossless PNG or WebP). */
   format: OutputFormat;
+  /** Lossless compression effort level (0..6). */
+  compressionLevel: number;
 }
 
 export interface SelectedWatermark {
@@ -37,6 +39,7 @@ export interface QueuedPhoto {
   remoteUrl?: string;
   width?: number;
   height?: number;
+  sizeBytes?: number;
 }
 
 export interface WatermarkPlacement {

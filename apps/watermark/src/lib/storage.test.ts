@@ -32,6 +32,7 @@ describe("watermark storage helpers", () => {
         tileSpacing: 75,
         tileAngle: -20,
         format: "image/webp",
+        compressionLevel: 4,
       },
     });
 
@@ -45,6 +46,7 @@ describe("watermark storage helpers", () => {
       tileSpacing: 75,
       tileAngle: -20,
       format: "image/webp",
+      compressionLevel: 4,
     });
   });
 
@@ -83,6 +85,7 @@ describe("watermark storage helpers", () => {
           tileAngle: 180,
           format: "image/jpeg",
           jpegQuality: 0.92,
+          compressionLevel: 99,
         },
       })
     );
@@ -99,6 +102,7 @@ describe("watermark storage helpers", () => {
       tileSpacing: 10,
       tileAngle: 45,
       format: "image/png",
+      compressionLevel: 6,
     });
   });
 });

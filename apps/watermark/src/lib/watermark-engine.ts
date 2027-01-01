@@ -19,6 +19,7 @@ export const DEFAULT_WATERMARK_SETTINGS: WatermarkSettings = {
   tileSpacing: 45,
   tileAngle: -30,
   format: "image/png",
+  compressionLevel: 6,
 };
 
 export interface WatermarkPresetMeta {
@@ -351,6 +352,7 @@ export async function renderWatermarkedBlob(
     const encoded = await encodeLosslessCanvas(canvas, settings.format, {
       signal: options?.signal,
       onPhase: options?.onPhase,
+      compressionLevel: settings.compressionLevel,
     });
 
     return {

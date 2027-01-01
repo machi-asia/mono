@@ -126,6 +126,14 @@ export function loadSavedPreferences(): SavedWatermarkPrefs {
         DEFAULT_WATERMARK_SETTINGS.tileAngle
       ),
       format,
+      compressionLevel: Math.round(
+        clampNumber(
+          rawSettings?.compressionLevel,
+          0,
+          6,
+          DEFAULT_WATERMARK_SETTINGS.compressionLevel
+        )
+      ),
     };
 
     return { watermark, settings, recentWatermarks };

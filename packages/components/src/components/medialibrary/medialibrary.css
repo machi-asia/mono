@@ -380,6 +380,7 @@
 }
 
 .m-media-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -388,12 +389,61 @@
   border-radius: var(--radius-sm);
   padding: 0;
   overflow: hidden;
-  cursor: pointer;
-  text-align: left;
   transition:
     transform var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.m-media-card-select {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.m-media-card-delete {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 72%);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.m-media-card-delete:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.m-media-card-delete:hover:not(:disabled) {
+  background: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.m-media-card-delete--confirm {
+  background: var(--color-error);
+  border-color: var(--color-error);
 }
 
 .m-media-card:hover {
@@ -617,18 +667,89 @@
   background: var(--color-surface-2);
 }
 
+.m-media-list-header--with-actions {
+  grid-template-columns: 1fr 100px 90px 110px 76px;
+}
+
+.m-media-col-actions {
+  text-align: right;
+}
+
 .m-media-list-row {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--color-border-soft);
+  width: 100%;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.m-media-list-row-select {
   display: grid;
   grid-template-columns: 1fr 100px 90px 110px;
   align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
   padding: var(--space-2) var(--space-4);
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--color-border-soft);
   text-align: left;
   cursor: pointer;
-  width: 100%;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  color: inherit;
+}
+
+.m-media-list-row--with-actions .m-media-list-row-select {
+  padding-right: var(--space-2);
+}
+
+.m-media-list-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 76px;
+  flex-shrink: 0;
+  padding-right: var(--space-4);
+}
+
+.m-media-list-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.m-media-list-delete:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.m-media-list-delete:hover:not(:disabled) {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.m-media-list-delete--confirm {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: #fff;
+}
+
+.m-media-list-delete--confirm:hover:not(:disabled) {
+  color: #fff;
 }
 
 .m-media-list-row:hover {

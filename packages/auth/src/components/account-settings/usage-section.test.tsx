@@ -76,9 +76,9 @@ describe("UsageSection", () => {
     expect(screen.getByText("Rose AI Messages")).toBeInTheDocument();
     expect(screen.queryByText("AI Inference Tokens")).not.toBeInTheDocument();
     expect(screen.getByText("Cloud Media Storage")).toBeInTheDocument();
-    expect(await screen.findByText("Stored Items")).toBeInTheDocument();
-    expect(screen.getByText("Stored Capacity")).toBeInTheDocument();
-    expect(screen.getByText(/25 items/i)).toBeInTheDocument();
+    expect(await screen.findByText("Storage Limit")).toBeInTheDocument();
+    expect(screen.queryByText("Stored Items")).not.toBeInTheDocument();
+    expect(screen.queryByText(/25 items/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/All API endpoints/i)).toBeInTheDocument();
 
     const refreshBtn = screen.getByRole("button", { name: "Refresh usage" });

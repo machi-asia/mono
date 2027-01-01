@@ -1,4 +1,5 @@
 import type { OutputFormat } from "./types";
+import { clampCompressionLevel, MAX_COMPRESSION_LEVEL } from "./compression-estimator";
 import type {
   LosslessEncodeRequest,
   LosslessEncodeResponse,
@@ -23,6 +24,7 @@ export interface LosslessEncodeOptions {
   signal?: AbortSignal;
   onPhase?: (phase: ExportPhase) => void;
   createWorker?: () => Worker;
+  compressionLevel?: number;
 }
 
 let cachedWorker: Worker | null = null;
@@ -150,6 +152,9 @@ function encodeInWorker(
       height: imageData.height,
       rgbaBuffer: copy.buffer,
       origin,
+      compressionLevel: clampCompressionLevel(
+        options?.compressionLevel ?? MAX_COMPRESSION_LEVEL
+      ),
     };
 
     try {

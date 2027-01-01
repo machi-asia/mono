@@ -33,7 +33,7 @@ vi.mock("@mono/components", async () => {
     ),
     Card: ({ children }: any) => <div>{children}</div>,
     Tooltip: () => null,
-    MediaLibrary: ({ isOpen, modalTitle, onSelect }: any) =>
+    MediaLibrary: ({ isOpen, modalTitle, onSelect, onItemDeleted }: any) =>
       isOpen ? (
         <div role="dialog" aria-label={modalTitle}>
           <button
@@ -48,6 +48,19 @@ vi.mock("@mono/components", async () => {
             }
           >
             Select brand-logo.png
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              onItemDeleted?.({
+                id: "wm-1",
+                name: "brand-logo.png",
+                url: "https://example.com/brand-logo.png",
+                type: "image",
+              })
+            }
+          >
+            Delete brand-logo.png
           </button>
         </div>
       ) : null,
@@ -71,6 +84,15 @@ describe("Watermark HomePage workspace", () => {
     expect(screen.getByRole("button", { name: "PNG" })).toHaveClass("active");
     expect(screen.getByRole("button", { name: "WebP" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "JPG" })).not.toBeInTheDocument();
+
+    // Lossless compression slider shows live estimated time and size reduction
+    const compressionSlider = screen.getByLabelText("Compression level") as HTMLInputElement;
+    expect(compressionSlider.value).toBe("6");
+    const maxTimeText = screen.getByLabelText("Estimated completion time").textContent;
+    expect(screen.getByLabelText("Estimated file size reduction").textContent).toMatch(/-22%/);
+    fireEvent.change(compressionSlider, { target: { value: "2" } });
+    expect(screen.getByLabelText("Estimated completion time").textContent).not.toBe(maxTimeText);
+    expect(screen.getByLabelText("Estimated file size reduction").textContent).toMatch(/-11%/);
 
     // Pick watermark from Media Library popup
     fireEvent.click(screen.getByRole("button", { name: /Choose from Media Library/i }));
@@ -101,6 +123,7 @@ describe("Watermark HomePage workspace", () => {
     fireEvent.change(screen.getByLabelText("Watermark opacity"), { target: { value: "65" } });
     fireEvent.change(screen.getByLabelText("Pattern spacing"), { target: { value: "88" } });
     fireEvent.change(screen.getByLabelText("Tilt angle"), { target: { value: "-25" } });
+    fireEvent.change(screen.getByLabelText("Compression level"), { target: { value: "3" } });
     fireEvent.click(screen.getByRole("button", { name: "WebP" }));
 
     unmount();
@@ -112,11 +135,13 @@ describe("Watermark HomePage workspace", () => {
     expect((screen.getByLabelText("Watermark opacity") as HTMLInputElement).value).toBe("65");
     expect((screen.getByLabelText("Pattern spacing") as HTMLInputElement).value).toBe("88");
     expect((screen.getByLabelText("Tilt angle") as HTMLInputElement).value).toBe("-25");
+    expect((screen.getByLabelText("Compression level") as HTMLInputElement).value).toBe("3");
     expect(screen.getByRole("radio", { name: "Repeating Pattern" })).toHaveAttribute(
       "aria-checked",
       "true"
     );
     expect(screen.getByRole("button", { name: "WebP" })).toHaveClass("active");
+    expect(screen.getByLabelText("Estimated file size reduction").textContent).toMatch(/-35%/);
     expect(screen.getByLabelText("Recently used watermarks")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "brand-logo.png" })
@@ -146,10 +171,12 @@ describe("Watermark HomePage workspace", () => {
     fireEvent.click(screen.getByRole("button", { name: /Choose from Media Library/i }));
     fireEvent.click(screen.getByRole("button", { name: "Select brand-logo.png" }));
 
-    // Add a photo via hidden file input
+    // Add a photo via hidden file input -> estimates switch to queued image count & savings
     const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
-    const photoFile = new File(["img"], "sample.png", { type: "image/png" });
+    const photoFile = new File([new Uint8Array(2048)], "sample.png", { type: "image/png" });
     fireEvent.change(fileInput, { target: { files: [photoFile] } });
+    expect(screen.getByLabelText("Estimated completion time").textContent).toMatch(/1 image/);
+    expect(screen.getByLabelText("Estimated file size reduction").textContent).toMatch(/saved/);
 
     // Start export
     fireEvent.click(screen.getByRole("button", { name: "Download Watermarked Photo" }));
@@ -166,5 +193,21 @@ describe("Watermark HomePage workspace", () => {
     });
     expect(screen.queryByRole("button", { name: /Cancel/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("clears active and recent watermark when deleted inside the Media Library popup", () => {
+    render(<HomePage />);
+
+    // Select a watermark so it becomes both active and recently used
+    fireEvent.click(screen.getByRole("button", { name: /Choose from Media Library/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Select brand-logo.png" }));
+    expect(screen.getByLabelText("Recently used watermarks")).toBeInTheDocument();
+
+    // Re-open popup and simulate deleting that watermark inside it
+    fireEvent.click(screen.getByRole("button", { name: "Change" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete brand-logo.png" }));
+
+    expect(screen.queryByLabelText("Recently used watermarks")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Choose from Media Library/i })).toBeInTheDocument();
   });
 });

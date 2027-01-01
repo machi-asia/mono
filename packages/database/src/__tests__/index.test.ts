@@ -24,7 +24,6 @@ describe("@mono/database public API exports", () => {
     expect(db.DEFAULT_USER_ROLE).toBe("member");
     expect(db.ROLE_IMAGE_MAX_SIZE_KB).toBeDefined();
     expect(db.ROLE_STORAGE_LIMIT_BYTES).toBeDefined();
-    expect(db.ROLE_STORAGE_LIMIT_ITEMS).toBeDefined();
     expect(db.ROLE_QUOTAS).toBeDefined();
     expect(db.recordAndCheckUsage).toBeDefined();
     expect(db.getUserUsageSummary).toBeDefined();

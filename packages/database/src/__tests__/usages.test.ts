@@ -2,7 +2,6 @@ import { describe, it, expect, beforeEach } from "vitest";
 import {
   ROLE_IMAGE_MAX_SIZE_KB,
   ROLE_STORAGE_LIMIT_BYTES,
-  ROLE_STORAGE_LIMIT_ITEMS,
   ROLE_QUOTAS,
   USAGE_METRICS_REGISTRY,
   registerUsageMetric,
@@ -35,14 +34,10 @@ describe("database usages module", () => {
     expect(ROLE_IMAGE_MAX_SIZE_KB.admin).toBe(Infinity);
   });
 
-  it("defines accurate storage limit bytes and stored-item limits per role", () => {
+  it("defines accurate storage limit bytes per role", () => {
     expect(ROLE_STORAGE_LIMIT_BYTES.guest).toBe(1 * 1024 * 1024);
     expect(ROLE_STORAGE_LIMIT_BYTES.member).toBe(5 * 1024 * 1024);
     expect(ROLE_STORAGE_LIMIT_BYTES.pro).toBe(1024 * 1024 * 1024);
-    expect(ROLE_STORAGE_LIMIT_ITEMS.guest).toBe(5);
-    expect(ROLE_STORAGE_LIMIT_ITEMS.member).toBe(25);
-    expect(ROLE_STORAGE_LIMIT_ITEMS.pro).toBe(500);
-    expect(ROLE_STORAGE_LIMIT_ITEMS.admin).toBe(Infinity);
     for (const role of ["guest", "member", "pro", "admin"] as const) {
       expect(ROLE_QUOTAS[role].storage_bytes.daily).toBe(ROLE_QUOTAS[role].storage_bytes.monthly);
     }

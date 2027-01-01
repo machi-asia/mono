@@ -2,7 +2,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { detectMediaType, getUserMediaStorageUsage, uploadUserMedia } from "../media";
 import type { Database } from "../types";
-import { ROLE_STORAGE_LIMIT_BYTES, ROLE_STORAGE_LIMIT_ITEMS } from "../usages";
+import { ROLE_STORAGE_LIMIT_BYTES } from "../usages";
 
 interface MockDbState {
   rowsByUser: Record<string, Array<{ size: number }>>;
@@ -172,27 +172,26 @@ describe("database media module", () => {
     expect(insert).toHaveBeenCalledTimes(1);
   });
 
-  it("enforces separate personal stored-item quotas for each guest account", async () => {
-    const fullGuestRows = Array.from({ length: ROLE_STORAGE_LIMIT_ITEMS.guest }, () => ({
-      size: 1024,
-    }));
+  it("allows more than 5 small files when under byte limit and isolates guest byte quotas per account", async () => {
+    const manySmallRows = Array.from({ length: 10 }, () => ({ size: 1024 }));
     const { supabase, upload } = createMockSupabase({
       rowsByUser: {
-        "guest-1": fullGuestRows,
-        "guest-2": [],
+        "guest-1": manySmallRows,
+        "guest-2": [{ size: ROLE_STORAGE_LIMIT_BYTES.guest - 100 }],
       },
     });
     const file = new File([new Uint8Array(1024)], "logo.png", { type: "image/png" });
 
+    // guest-1 has 10 small files totaling 10 KB (well under 1 MB limit) -> allowed
     await expect(
       uploadUserMedia(supabase, { file, userId: "guest-1", role: "guest" })
-    ).rejects.toThrow(/5\/5 stored items/);
-    expect(upload).not.toHaveBeenCalled();
+    ).resolves.toMatchObject({ id: "rec-1" });
+    expect(upload).toHaveBeenCalledTimes(1);
 
-    // Another guest account has its own isolated quota and succeeds cleanly
+    // guest-2 is near 1 MB limit -> blocked without affecting guest-1
     await expect(
       uploadUserMedia(supabase, { file, userId: "guest-2", role: "guest" })
-    ).resolves.toMatchObject({ id: "rec-1" });
+    ).rejects.toThrow(/stored capacity/i);
     expect(upload).toHaveBeenCalledTimes(1);
   });
 

@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, MediaFileRecord, UserRole } from "./types";
-import { ROLE_STORAGE_LIMIT_BYTES, ROLE_STORAGE_LIMIT_ITEMS } from "./usages";
+import { ROLE_STORAGE_LIMIT_BYTES } from "./usages";
 
 export interface UserMediaStorageUsage {
   itemCount: number;
@@ -206,17 +206,10 @@ export async function uploadUserMedia(
       : file;
   const byteSize = uploadBody instanceof Uint8Array ? uploadBody.byteLength : file.size || 0;
 
-  // Enforce personal stored-item and stored-capacity quotas from the database
-  // (never tracks incoming/outgoing traffic; deleting files immediately frees quota).
+  // Enforce personal stored-capacity quota in bytes from the database
+  // (never tracks item count or incoming/outgoing traffic; deleting files immediately frees quota).
   if (role !== "admin") {
     const current = await getUserMediaStorageUsage(supabase, userId, bucket);
-    const maxItems = ROLE_STORAGE_LIMIT_ITEMS[role] ?? ROLE_STORAGE_LIMIT_ITEMS.member;
-    if (Number.isFinite(maxItems) && current.itemCount + 1 > maxItems) {
-      throw new Error(
-        `Storage quota exceeded (${current.itemCount}/${maxItems} stored items). Please delete old files or upgrade your tier.`
-      );
-    }
-
     const maxBytes = ROLE_STORAGE_LIMIT_BYTES[role] ?? ROLE_STORAGE_LIMIT_BYTES.member;
     if (Number.isFinite(maxBytes) && current.totalBytes + byteSize > maxBytes) {
       throw new Error(

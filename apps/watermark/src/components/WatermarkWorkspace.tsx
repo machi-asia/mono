@@ -6,6 +6,11 @@ import { AuthNavbar, useAuth } from "@mono/auth";
 import { Button, MediaLibrary, Tooltip, type MediaItem } from "@mono/components";
 import { resolveSafeRoleFromUser } from "@mono/database";
 import {
+  estimateBatchCompression,
+  MAX_COMPRESSION_LEVEL,
+  MIN_COMPRESSION_LEVEL,
+} from "@/lib/compression-estimator";
+import {
   ExportCancelledError,
   type ExportPhase,
 } from "@/lib/lossless-encoder";
@@ -58,6 +63,34 @@ export function WatermarkWorkspace() {
   const [exportProgress, setExportProgress] = useState({ current: 0, total: 0 });
   const [exportError, setExportError] = useState<string | null>(null);
   const exportAbortRef = useRef<AbortController | null>(null);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  const probePhotoDimensions = useCallback((photo: QueuedPhoto) => {
+    if (typeof Image === "undefined") return;
+    const img = new Image();
+    if (photo.source === "library") {
+      img.crossOrigin = "anonymous";
+    }
+    img.onload = () => {
+      if (!mountedRef.current) return;
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      if (w <= 0 || h <= 0) return;
+      setPhotos((prev) =>
+        prev.some((p) => p.id === photo.id && (p.width !== w || p.height !== h))
+          ? prev.map((p) => (p.id === photo.id ? { ...p, width: w, height: h } : p))
+          : prev
+      );
+    };
+    img.src = photo.previewUrl;
+  }, []);
 
   useEffect(() => {
     if (!isClient) return;
@@ -111,6 +144,20 @@ export function WatermarkWorkspace() {
     setExportError(null);
   }, []);
 
+  const handleWatermarkDeleted = useCallback((item: MediaItem) => {
+    setPrefs((prev) => {
+      const matches = (entry: SelectedWatermark | null) =>
+        Boolean(entry && (entry.id === item.id || entry.url === item.url));
+      return {
+        ...prev,
+        watermark: matches(prev.watermark) ? null : prev.watermark,
+        recentWatermarks: prev.recentWatermarks.filter(
+          (entry) => entry.id !== item.id && entry.url !== item.url
+        ),
+      };
+    });
+  }, []);
+
   const handleAddFiles = useCallback((files: FileList | File[]) => {
     const incoming = Array.from(files).filter((f) => f.type.startsWith("image/"));
     if (incoming.length === 0) {
@@ -124,13 +171,17 @@ export function WatermarkWorkspace() {
       previewUrl: URL.createObjectURL(file),
       source: "local",
       file,
+      sizeBytes: file.size,
     }));
     setPhotos((prev) => {
       const next = [...prev, ...added];
       setSelectedPhotoId((curr) => curr ?? added[0].id);
       return next;
     });
-  }, []);
+    for (const item of added) {
+      probePhotoDimensions(item);
+    }
+  }, [probePhotoDimensions]);
 
   const handleSelectLibraryPhoto = useCallback((item: MediaItem) => {
     const added: QueuedPhoto = {
@@ -139,12 +190,14 @@ export function WatermarkWorkspace() {
       previewUrl: item.url,
       source: "library",
       remoteUrl: item.url,
+      sizeBytes: item.size,
     };
     setPhotos((prev) => [...prev, added]);
     setSelectedPhotoId(added.id);
     setPhotoPickerOpen(false);
     setExportError(null);
-  }, []);
+    probePhotoDimensions(added);
+  }, [probePhotoDimensions]);
 
   const handleRemovePhoto = useCallback((id: string) => {
     setPhotos((prev) => {
@@ -293,6 +346,11 @@ export function WatermarkWorkspace() {
       }
     }
   }, [handleDownloadSingle, photos, settings, watermark]);
+
+  const compressionEstimate = useMemo(
+    () => estimateBatchCompression(photos, settings.format, settings.compressionLevel),
+    [photos, settings.format, settings.compressionLevel]
+  );
 
   const canExport = Boolean(watermark && photos.length > 0 && !exporting);
   const progressPct =
@@ -522,7 +580,7 @@ export function WatermarkWorkspace() {
                   File Format
                   <Tooltip
                     variant="help"
-                    content="Both PNG and WebP are 100% lossless at maximum compression. PNG works everywhere; WebP produces smaller lossless files."
+                    content="Both PNG and WebP are 100% lossless with adjustable compression effort (0–6). PNG works everywhere; WebP produces smaller lossless files."
                   />
                 </span>
                 <div className="wm-pill-group" role="group" aria-label="Output format">
@@ -543,6 +601,51 @@ export function WatermarkWorkspace() {
                   ))}
                 </div>
               </div>
+
+              <label className="wm-slider-field wm-compression-field">
+                <span className="wm-slider-head">
+                  <span>Lossless Compression</span>
+                  <span className="wm-slider-value">
+                    Level {compressionEstimate.level} · {compressionEstimate.levelLabel}
+                  </span>
+                </span>
+                <input
+                  type="range"
+                  min={MIN_COMPRESSION_LEVEL}
+                  max={MAX_COMPRESSION_LEVEL}
+                  step={1}
+                  className="wm-slider"
+                  aria-label="Compression level"
+                  value={settings.compressionLevel}
+                  onChange={(e) => updateSetting("compressionLevel", Number(e.target.value))}
+                />
+                <span className="wm-compression-stats">
+                  <span className="wm-compression-stat">
+                    <span className="wm-compression-stat-label">Est. Time</span>
+                    <span
+                      className="wm-compression-stat-value"
+                      aria-label="Estimated completion time"
+                    >
+                      {photos.length > 0
+                        ? `${compressionEstimate.formattedTime} (${photos.length} ${photos.length === 1 ? "image" : "images"})`
+                        : `${compressionEstimate.formattedTime} / 4K image`}
+                    </span>
+                  </span>
+                  <span className="wm-compression-stat">
+                    <span className="wm-compression-stat-label">Est. Size Reduction</span>
+                    <span
+                      className="wm-compression-stat-value"
+                      aria-label="Estimated file size reduction"
+                    >
+                      {compressionEstimate.reductionPercent === 0
+                        ? "0% (standard lossless PNG)"
+                        : photos.length > 0
+                          ? `-${compressionEstimate.reductionPercent}% (~${compressionEstimate.formattedSavedBytes} saved)`
+                          : `-${compressionEstimate.reductionPercent}% vs standard PNG`}
+                    </span>
+                  </span>
+                </span>
+              </label>
 
               <div className="wm-export-box">
                 <div className="wm-export-actions">
@@ -623,6 +726,7 @@ export function WatermarkWorkspace() {
         allowedTypes={["image"]}
         modalTitle="Choose Your Watermark"
         onSelect={handleSelectWatermark}
+        onItemDeleted={handleWatermarkDeleted}
       />
 
       {/* Media Library Popup: Target photo picker */}

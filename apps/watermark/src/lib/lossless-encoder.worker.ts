@@ -10,6 +10,7 @@ export interface LosslessEncodeRequest {
   height: number;
   rgbaBuffer: ArrayBuffer;
   origin: string;
+  compressionLevel: number;
 }
 
 export type LosslessEncodeResponse =
@@ -88,24 +89,25 @@ function getWebpEncoder(origin: string): Promise<WebPModule> {
 const workerScope = self as unknown as DedicatedWorkerGlobalScope;
 
 workerScope.addEventListener("message", async (event: MessageEvent<LosslessEncodeRequest>) => {
-  const { id, format, width, height, rgbaBuffer, origin } = event.data;
+  const { id, format, width, height, rgbaBuffer, origin, compressionLevel } = event.data;
 
   try {
     const rgba = new Uint8ClampedArray(rgbaBuffer);
+    const level = Math.min(6, Math.max(0, Math.round(Number.isFinite(compressionLevel) ? compressionLevel : 6)));
     let output: Uint8Array | null = null;
 
     if (format === "image/png") {
       const oxipng = await getOxipng(origin);
-      // Level 6 = maximum lossless compression; interlace=false & optimizeAlpha=false keep pixels bit-exact.
-      output = oxipng.optimise_raw(rgba, width, height, 6, false, false);
+      // interlace=false & optimizeAlpha=false keep pixels bit-exact at every effort level (0..6).
+      output = oxipng.optimise_raw(rgba, width, height, level, false, false);
     } else {
       const webp = await getWebpEncoder(origin);
-      // lossless=1, method=6, quality=100, exact=1 = maximum lossless effort with exact RGB under transparency.
+      // lossless=1, exact=1 keep pixels bit-exact with exact RGB under transparency across effort levels 0..6.
       output = webp.encode(rgba, width, height, {
         ...webpDefaultOptions,
         lossless: 1,
-        quality: 100,
-        method: 6,
+        quality: Math.round((level / 6) * 100),
+        method: level,
         exact: 1,
       });
     }

@@ -142,15 +142,17 @@ describe("lossless-encoder", () => {
     expect(capturedWorker!.posted[0].format).toBe("image/png");
     expect(capturedWorker!.posted[0].width).toBe(4);
     expect(capturedWorker!.posted[0].height).toBe(3);
+    expect(capturedWorker!.posted[0].compressionLevel).toBe(6);
     expect(capturedWorker!.terminated).toBe(true);
     expect(toBlobMock).not.toHaveBeenCalled();
   });
 
-  it("encodes lossless WebP via worker with image/webp MIME type", async () => {
+  it("passes clamped compressionLevel to worker for lossless WebP", async () => {
     const { canvas } = createMockCanvas({ width: 8, height: 8 });
     let capturedWorker: MockWorker | null = null;
 
     const result = await encodeLosslessCanvas(canvas, "image/webp", {
+      compressionLevel: 3,
       createWorker: () => {
         capturedWorker = new MockWorker((req, w) => {
           queueMicrotask(() => {
@@ -169,6 +171,25 @@ describe("lossless-encoder", () => {
     expect(result.format).toBe("image/webp");
     expect(result.blob.type).toBe("image/webp");
     expect(capturedWorker!.posted[0].format).toBe("image/webp");
+    expect(capturedWorker!.posted[0].compressionLevel).toBe(3);
+
+    let clampedWorker: MockWorker | null = null;
+    await encodeLosslessCanvas(canvas, "image/png", {
+      compressionLevel: 99,
+      createWorker: () => {
+        clampedWorker = new MockWorker((req, w) => {
+          queueMicrotask(() => {
+            w.emitMessage({
+              id: req.id,
+              ok: true,
+              buffer: new Uint8Array([1, 2, 3]).buffer,
+            });
+          });
+        });
+        return clampedWorker as unknown as Worker;
+      },
+    });
+    expect(clampedWorker!.posted[0].compressionLevel).toBe(6);
   });
 
   it("terminates worker and rejects with ExportCancelledError when aborted", async () => {

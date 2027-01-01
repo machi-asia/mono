@@ -7,7 +7,6 @@ import { Usage } from "@mono/components";
 import {
   ROLE_QUOTAS,
   ROLE_STORAGE_LIMIT_BYTES,
-  ROLE_STORAGE_LIMIT_ITEMS,
   currentDay,
   currentMonth,
   getMetricDefinition,
@@ -51,7 +50,6 @@ export function UsageSection({ user, metrics }: UsageSectionProps) {
   const roleQuotas = ROLE_QUOTAS[role] ?? ROLE_QUOTAS.member;
 
   const [records, setRecords] = useState<UserUsageRecord[]>([]);
-  const [mediaItemCount, setMediaItemCount] = useState(0);
   const [mediaStorageBytes, setMediaStorageBytes] = useState(0);
   const [loading, setLoading] = useState(false);
 
@@ -69,14 +67,12 @@ export function UsageSection({ user, metrics }: UsageSectionProps) {
         (sum, file) => sum + Number(file.size ?? (file as { size_bytes?: number }).size_bytes ?? 0),
         0
       );
-      setMediaItemCount(mediaResult?.total ?? mediaItems.length);
       setMediaStorageBytes(totalBytes);
       if (usageCtx) {
         await usageCtx.refreshMetrics(metrics);
       }
     } catch {
       setRecords([]);
-      setMediaItemCount(0);
       setMediaStorageBytes(0);
     } finally {
       setLoading(false);
@@ -97,7 +93,6 @@ export function UsageSection({ user, metrics }: UsageSectionProps) {
           .map((def) => def.metric)
           .filter((m) => !HIDDEN_DEFAULT_METRICS.has(m));
 
-  const storageItemLimit = ROLE_STORAGE_LIMIT_ITEMS[role] ?? ROLE_STORAGE_LIMIT_ITEMS.member;
   const storageByteLimit =
     role === "admin"
       ? Infinity
@@ -114,8 +109,8 @@ export function UsageSection({ user, metrics }: UsageSectionProps) {
         metric: metricKey,
         label: override?.label ?? def.label,
         unit: override?.unit ?? def.unit,
-        dailyUsed: mediaItemCount,
-        dailyLimit: storageItemLimit,
+        dailyUsed: 0,
+        dailyLimit: Infinity,
         monthlyUsed: Math.round((mediaStorageBytes / divisor) * 10) / 10,
         monthlyLimit: Number.isFinite(storageByteLimit)
           ? Math.round((storageByteLimit / divisor) * 10) / 10
@@ -149,8 +144,8 @@ export function UsageSection({ user, metrics }: UsageSectionProps) {
   const anyLocked = summaries.some((s) =>
     s.metric === "storage_bytes"
       ? role !== "admin" &&
-        ((Number.isFinite(storageItemLimit) && mediaItemCount >= storageItemLimit) ||
-          (Number.isFinite(storageByteLimit) && mediaStorageBytes >= storageByteLimit))
+        Number.isFinite(storageByteLimit) &&
+        mediaStorageBytes >= storageByteLimit
       : s.dailyUsed >= s.dailyLimit || s.monthlyUsed >= s.monthlyLimit
   );
 
@@ -235,26 +230,17 @@ export function UsageSection({ user, metrics }: UsageSectionProps) {
           >
             <div style={{ fontWeight: 700, fontSize: "0.92rem" }}>{item.label}</div>
             {item.metric === "storage_bytes" ? (
-              Number.isFinite(item.dailyLimit) && Number.isFinite(item.monthlyLimit) ? (
-                <>
-                  <Usage
-                    label="Stored Items"
-                    used={item.dailyUsed}
-                    total={item.dailyLimit}
-                    unit="items"
-                    size="sm"
-                  />
-                  <Usage
-                    label="Stored Capacity"
-                    used={item.monthlyUsed}
-                    total={item.monthlyLimit}
-                    unit={item.unit}
-                    size="sm"
-                  />
-                </>
+              Number.isFinite(item.monthlyLimit) ? (
+                <Usage
+                  label="Storage Limit"
+                  used={item.monthlyUsed}
+                  total={item.monthlyLimit}
+                  unit={item.unit}
+                  size="sm"
+                />
               ) : (
                 <div className="auth-settings-muted">
-                  {item.dailyUsed} stored items ({item.monthlyUsed} {item.unit}) · Unlimited Cloud Storage
+                  {item.monthlyUsed} {item.unit} · Unlimited Cloud Storage
                 </div>
               )
             ) : (

@@ -240,7 +240,7 @@ describe("MediaLibrary", () => {
     expect(screen.queryByText("Spec.docx")).not.toBeInTheDocument();
   });
 
-  it("renders role badge and storage usage bar with stored item and capacity limits", () => {
+  it("renders role badge and storage usage bar with byte-only capacity limit", () => {
     render(
       <MediaLibrary
         items={mockItems}
@@ -250,11 +250,12 @@ describe("MediaLibrary", () => {
 
     expect(screen.getByText("MEMBER")).toBeInTheDocument();
     expect(screen.getByText("Storage Usage")).toBeInTheDocument();
-    expect(screen.getByText(/4 \/ 25 items/i)).toBeInTheDocument();
+    expect(screen.getByText(/650 KB \/ 5 MB/i)).toBeInTheDocument();
+    expect(screen.queryByText(/\/ 25 items/i)).not.toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: /storage usage/i })).toBeInTheDocument();
   });
 
-  it("displays separate guest stored-item limits", () => {
+  it("displays guest storage byte limit without item count cap", () => {
     render(
       <MediaLibrary
         items={mockItems}
@@ -263,7 +264,57 @@ describe("MediaLibrary", () => {
     );
 
     expect(screen.getByText("GUEST")).toBeInTheDocument();
-    expect(screen.getByText(/4 \/ 5 items/i)).toBeInTheDocument();
+    expect(screen.getByText(/650 KB \/ 1 MB/i)).toBeInTheDocument();
+    expect(screen.queryByText(/\/ 5 items/i)).not.toBeInTheDocument();
+  });
+
+  it("supports inline 2-click delete inside popup modal in gallery and list views without closing popup", async () => {
+    const handleSelect = vi.fn();
+    const handleDelete = vi.fn().mockResolvedValue(undefined);
+    const handleItemDeleted = vi.fn();
+
+    render(
+      <MediaLibrary
+        variant="popup"
+        isOpen={true}
+        items={mockItems}
+        allowedTypes={["image"]}
+        modalTitle="Choose Your Watermark"
+        onSelect={handleSelect}
+        onDelete={handleDelete}
+        onItemDeleted={handleItemDeleted}
+      />
+    );
+
+    const dialog = screen.getByRole("dialog", { name: "Choose Your Watermark" });
+    expect(within(dialog).getByText("Photo 1.jpg")).toBeInTheDocument();
+
+    // First click on inline delete prompts confirmation without selecting or closing popup
+    const deleteBtn = within(dialog).getByRole("button", { name: "Delete Photo 1.jpg" });
+    fireEvent.click(deleteBtn);
+    expect(handleSelect).not.toHaveBeenCalled();
+    expect(handleDelete).not.toHaveBeenCalled();
+    expect(within(dialog).getByRole("button", { name: "Confirm delete Photo 1.jpg" })).toBeInTheDocument();
+
+    // Second click deletes Photo 1.jpg, keeps popup open, and notifies onItemDeleted
+    fireEvent.click(within(dialog).getByRole("button", { name: "Confirm delete Photo 1.jpg" }));
+    await waitFor(() => {
+      expect(handleDelete).toHaveBeenCalledWith(mockItems[0]);
+      expect(handleItemDeleted).toHaveBeenCalledWith(mockItems[0]);
+      expect(within(dialog).queryByText("Photo 1.jpg")).not.toBeInTheDocument();
+    });
+    expect(handleSelect).not.toHaveBeenCalled();
+    expect(screen.getByRole("dialog", { name: "Choose Your Watermark" })).toBeInTheDocument();
+
+    // Switch to list mode and verify inline 2-click delete works there too
+    fireEvent.click(within(dialog).getByRole("button", { name: /list mode/i }));
+    const listDeleteBtn = within(dialog).getByRole("button", { name: "Delete Photo 2.png" });
+    fireEvent.click(listDeleteBtn);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Confirm delete Photo 2.png" }));
+    await waitFor(() => {
+      expect(handleDelete).toHaveBeenCalledWith(mockItems[3]);
+      expect(within(dialog).queryByText("Photo 2.png")).not.toBeInTheDocument();
+    });
   });
 
   it("renders unlimited storage state for admin role", () => {
@@ -329,5 +380,102 @@ describe("MediaLibrary", () => {
     listSpy.mockRestore();
     usageSpy.mockRestore();
     uploadSpy.mockRestore();
+  });
+
+  it("refetches fresh media and usage whenever the connected popup opens", async () => {
+    const fakeSupabase = {} as ReturnType<typeof database.createClient>;
+    const createClientSpy = vi.spyOn(database, "createClient").mockReturnValue(fakeSupabase);
+    const listSpy = vi
+      .spyOn(database, "listUserMedia")
+      .mockResolvedValueOnce({
+        items: [
+          {
+            id: "db-1",
+            user_id: "user-1",
+            name: "old-wm.png",
+            path: "users/user-1/old-wm.png",
+            url: "https://bucket.supabase.co/media/old-wm.png",
+            type: "image",
+            mime_type: "image/png",
+            size: 1024,
+            created_at: "2026-12-31T00:00:00.000Z",
+          },
+        ],
+        total: 1,
+        page: 1,
+        pageSize: 100,
+        totalPages: 1,
+      })
+      .mockResolvedValueOnce({
+        items: [],
+        total: 0,
+        page: 1,
+        pageSize: 100,
+        totalPages: 1,
+      });
+    const usageSpy = vi
+      .spyOn(database, "getUserMediaStorageUsage")
+      .mockResolvedValueOnce({ itemCount: 1, totalBytes: 1024 })
+      .mockResolvedValueOnce({ itemCount: 0, totalBytes: 0 });
+
+    const { rerender } = render(
+      <MediaLibrary
+        variant="popup"
+        isOpen={false}
+        connected={true}
+        userId="user-1"
+        role="guest"
+      />
+    );
+
+    expect(listSpy).not.toHaveBeenCalled();
+    expect(usageSpy).not.toHaveBeenCalled();
+
+    rerender(
+      <MediaLibrary
+        variant="popup"
+        isOpen={true}
+        connected={true}
+        userId="user-1"
+        role="guest"
+      />
+    );
+
+    await waitFor(() => {
+      expect(listSpy).toHaveBeenCalledTimes(1);
+      expect(usageSpy).toHaveBeenCalledTimes(1);
+      expect(screen.getByText("old-wm.png")).toBeInTheDocument();
+    });
+
+    // Close popup, then re-open -> should refetch and reflect backend deletion
+    rerender(
+      <MediaLibrary
+        variant="popup"
+        isOpen={false}
+        connected={true}
+        userId="user-1"
+        role="guest"
+      />
+    );
+    rerender(
+      <MediaLibrary
+        variant="popup"
+        isOpen={true}
+        connected={true}
+        userId="user-1"
+        role="guest"
+      />
+    );
+
+    await waitFor(() => {
+      expect(listSpy).toHaveBeenCalledTimes(2);
+      expect(usageSpy).toHaveBeenCalledTimes(2);
+      expect(screen.queryByText("old-wm.png")).not.toBeInTheDocument();
+      expect(screen.getByText(/No media files found/i)).toBeInTheDocument();
+    });
+
+    createClientSpy.mockRestore();
+    listSpy.mockRestore();
+    usageSpy.mockRestore();
   });
 });

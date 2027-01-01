@@ -30,6 +30,7 @@ export interface MediaLibraryProps {
   onSelect?: (item: MediaItem) => void;
   onUpload?: (files: FileList) => void | Promise<void>;
   onDelete?: (item: MediaItem) => void | Promise<void>;
+  onItemDeleted?: (item: MediaItem) => void;
   onRename?: (item: MediaItem, newName: string) => void | Promise<void>;
   accept?: string;
   multiple?: boolean;

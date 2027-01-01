@@ -15,8 +15,9 @@ describe("watermark-engine", () => {
     vi.restoreAllMocks();
   });
 
-  it("defaults to lossless PNG format", () => {
+  it("defaults to lossless PNG format at max compression level", () => {
     expect(DEFAULT_WATERMARK_SETTINGS.format).toBe("image/png");
+    expect(DEFAULT_WATERMARK_SETTINGS.compressionLevel).toBe(6);
   });
 
   it("computes single corner and center watermark placements with safe margins", () => {

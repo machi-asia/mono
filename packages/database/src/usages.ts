@@ -69,17 +69,6 @@ export const ROLE_STORAGE_LIMIT_BYTES: Record<UserRole, number> = {
 };
 
 /**
- * Maximum number of media items stored per account (each guest account has its
- * own isolated personal quota keyed by its unique user ID).
- */
-export const ROLE_STORAGE_LIMIT_ITEMS: Record<UserRole, number> = {
-  guest: 5,
-  member: 25,
-  pro: 500,
-  admin: Infinity,
-};
-
-/**
  * Standard quota matrix by role and core metric.
  */
 export const ROLE_QUOTAS: Record<UserRole, Record<CoreUsageMetric, RoleQuota> & Record<string, RoleQuota>> = {

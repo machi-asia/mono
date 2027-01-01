@@ -21,11 +21,11 @@ import {
   LayoutGrid,
   List as ListIcon,
   Search,
+  Trash2,
   X,
 } from "lucide-react";
 import {
   ROLE_STORAGE_LIMIT_BYTES,
-  ROLE_STORAGE_LIMIT_ITEMS,
   createClient,
   getUserMediaStorageUsage,
   listUserMedia,
@@ -84,6 +84,7 @@ export function MediaLibrary({
   onSelect,
   onUpload,
   onDelete,
+  onItemDeleted,
   onRename,
   accept = DEFAULT_ACCEPT,
   multiple = true,
@@ -108,6 +109,7 @@ export function MediaLibrary({
 
   function setPopupOpen(open: boolean) {
     setInternalIsOpen(open);
+    setConfirmingDeleteId(null);
     onOpenChange?.(open);
   }
 
@@ -122,6 +124,8 @@ export function MediaLibrary({
   const [internalViewMode, setInternalViewMode] = useState<MediaViewMode>(defaultViewMode);
   const [currentPage, setCurrentPage] = useState(1);
   const [activeModalItem, setActiveModalItem] = useState<MediaItem | null>(null);
+  const [confirmingDeleteId, setConfirmingDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -176,10 +180,10 @@ export function MediaLibrary({
   }, [isConnectedMode, effectiveUserId, activeFilter]);
 
   useEffect(() => {
-    if (isConnectedMode) {
-      loadConnectedMedia();
-    }
-  }, [isConnectedMode, loadConnectedMedia]);
+    if (!isConnectedMode) return;
+    if (variant === "popup" && !isPopupOpen) return;
+    loadConnectedMedia();
+  }, [isConnectedMode, variant, isPopupOpen, loadConnectedMedia]);
 
   const filteredItems = useMemo(() => {
     let list = localItems;
@@ -216,6 +220,7 @@ export function MediaLibrary({
   }
 
   function handleItemClick(item: MediaItem) {
+    setConfirmingDeleteId(null);
     if (variant === "popup") {
       onSelect?.(item);
       setPopupOpen(false);
@@ -223,6 +228,19 @@ export function MediaLibrary({
     }
     setActiveModalItem(item);
     onSelect?.(item);
+  }
+
+  function handleInlineDeleteClick(e: React.MouseEvent, item: MediaItem) {
+    e.stopPropagation();
+    e.preventDefault();
+    if (deletingId === item.id) return;
+    if (confirmingDeleteId !== item.id) {
+      setConfirmingDeleteId(item.id);
+      return;
+    }
+    void handleDeleteItem(item).catch(() => {
+      // Error message is already surfaced by handleDeleteItem
+    });
   }
 
   async function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
@@ -309,6 +327,7 @@ export function MediaLibrary({
 
   async function handleDeleteItem(item: MediaItem) {
     setErrorMessage(null);
+    setDeletingId(item.id);
     try {
       if (onDelete) {
         await onDelete(item);
@@ -330,11 +349,15 @@ export function MediaLibrary({
             }
           : prev
       );
+      setConfirmingDeleteId((curr) => (curr === item.id ? null : curr));
       setActiveModalItem(null);
+      onItemDeleted?.(item);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Failed to delete item";
       setErrorMessage(msg);
       throw err;
+    } finally {
+      setDeletingId((curr) => (curr === item.id ? null : curr));
     }
   }
 
@@ -364,22 +387,10 @@ export function MediaLibrary({
     }
   }
 
-  const storageLimitItems = useMemo(
-    () => ROLE_STORAGE_LIMIT_ITEMS[normalizedRole] ?? ROLE_STORAGE_LIMIT_ITEMS.member,
-    [normalizedRole]
-  );
-
   const storageLimitBytes = useMemo(() => {
     if (normalizedRole === "admin") return Infinity;
     return ROLE_STORAGE_LIMIT_BYTES[normalizedRole] ?? ROLE_STORAGE_LIMIT_BYTES.member;
   }, [normalizedRole]);
-
-  const storedItemCount = useMemo(() => {
-    if (isConnectedMode && connectedStorageUsage) {
-      return connectedStorageUsage.itemCount;
-    }
-    return localItems.length;
-  }, [isConnectedMode, connectedStorageUsage, localItems.length]);
 
   const totalStorageBytes = useMemo(() => {
     if (isConnectedMode && connectedStorageUsage) {
@@ -389,16 +400,9 @@ export function MediaLibrary({
   }, [isConnectedMode, connectedStorageUsage, localItems]);
 
   const storagePercentage = useMemo(() => {
-    const itemPct =
-      Number.isFinite(storageLimitItems) && storageLimitItems > 0
-        ? (storedItemCount / storageLimitItems) * 100
-        : 0;
-    const bytePct =
-      Number.isFinite(storageLimitBytes) && storageLimitBytes > 0
-        ? (totalStorageBytes / storageLimitBytes) * 100
-        : 0;
-    return Math.min(100, Math.max(itemPct, bytePct));
-  }, [storedItemCount, storageLimitItems, totalStorageBytes, storageLimitBytes]);
+    if (!Number.isFinite(storageLimitBytes) || storageLimitBytes <= 0) return 0;
+    return Math.min(100, (totalStorageBytes / storageLimitBytes) * 100);
+  }, [totalStorageBytes, storageLimitBytes]);
 
   const showAllTab = !allowedTypes || allowedTypes.length > 1;
   const showImageTab = !allowedTypes || allowedTypes.includes("image");
@@ -556,9 +560,9 @@ export function MediaLibrary({
           <div className="m-media-storage-header">
             <span className="m-media-storage-label">Storage Usage</span>
             <span className="m-media-storage-value">
-              {Number.isFinite(storageLimitBytes) && Number.isFinite(storageLimitItems)
-                ? `${storedItemCount} / ${storageLimitItems} items · ${formatBytes(totalStorageBytes)} / ${formatBytes(storageLimitBytes)} (${storagePercentage.toFixed(1)}%)`
-                : `${storedItemCount} items · Unlimited`}
+              {Number.isFinite(storageLimitBytes)
+                ? `${formatBytes(totalStorageBytes)} / ${formatBytes(storageLimitBytes)} (${storagePercentage.toFixed(1)}%)`
+                : `${formatBytes(totalStorageBytes)} / Unlimited`}
             </span>
           </div>
           {Number.isFinite(storageLimitBytes) ? (
@@ -568,7 +572,7 @@ export function MediaLibrary({
               aria-valuenow={Math.round(storagePercentage)}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-label={`Storage usage: ${storedItemCount} of ${storageLimitItems} items (${formatBytes(totalStorageBytes)} of ${formatBytes(storageLimitBytes)})`}
+              aria-label={`Storage usage: ${formatBytes(totalStorageBytes)} of ${formatBytes(storageLimitBytes)}`}
             >
               <div
                 className={`m-media-storage-fill ${
@@ -644,114 +648,171 @@ export function MediaLibrary({
         </div>
       ) : activeViewMode === "gallery" ? (
         <div className="m-media-grid" role="list" aria-label="Media grid">
-          {paginatedItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="listitem"
-              className="m-media-card"
-              onClick={() => handleItemClick(item)}
-              aria-label={`View ${item.name}`}
-            >
-              <div className="m-media-preview-box">
-                {item.type === "image" ? (
-                  <img
-                    src={item.url}
-                    alt={item.name}
-                    className="m-media-thumb"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : item.type === "pdf" ? (
-                  <PdfThumbnail
-                    url={item.url}
-                    name={item.name}
-                    className="m-media-thumb-pdf"
-                    iconSize={38}
-                  />
-                ) : (
-                  <div className="m-media-doc-preview">
-                    {renderMediaIcon(item.type, 38)}
+          {paginatedItems.map((item) => {
+            const isConfirming = confirmingDeleteId === item.id;
+            const isDeleting = deletingId === item.id;
+            return (
+              <div
+                key={item.id}
+                role="listitem"
+                className="m-media-card"
+              >
+                <button
+                  type="button"
+                  className="m-media-card-select"
+                  onClick={() => handleItemClick(item)}
+                  aria-label={`View ${item.name}`}
+                >
+                  <div className="m-media-preview-box">
+                    {item.type === "image" ? (
+                      <img
+                        src={item.url}
+                        alt={item.name}
+                        className="m-media-thumb"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : item.type === "pdf" ? (
+                      <PdfThumbnail
+                        url={item.url}
+                        name={item.name}
+                        className="m-media-thumb-pdf"
+                        iconSize={38}
+                      />
+                    ) : (
+                      <div className="m-media-doc-preview">
+                        {renderMediaIcon(item.type, 38)}
+                      </div>
+                    )}
+                    <span className={`m-media-badge-type m-media-badge-type--${item.type}`}>
+                      {item.type.toUpperCase()}
+                    </span>
                   </div>
-                )}
-                <span className={`m-media-badge-type m-media-badge-type--${item.type}`}>
-                  {item.type.toUpperCase()}
-                </span>
+                  <div className="m-media-card-info">
+                    <span className="m-media-card-name" title={item.name}>
+                      {item.name}
+                    </span>
+                    <span className="m-media-card-meta">
+                      {formatBytes(item.size)}
+                    </span>
+                  </div>
+                </button>
+                {variant === "popup" ? (
+                  <button
+                    type="button"
+                    className={`m-media-card-delete ${isConfirming ? "m-media-card-delete--confirm" : ""}`}
+                    disabled={isDeleting}
+                    onClick={(e) => handleInlineDeleteClick(e, item)}
+                    aria-label={isConfirming ? `Confirm delete ${item.name}` : `Delete ${item.name}`}
+                    title={isConfirming ? "Click again to confirm delete" : `Delete ${item.name}`}
+                  >
+                    {isDeleting ? (
+                      <Loader2 size={13} className="m-media-spin" aria-hidden="true" />
+                    ) : isConfirming ? (
+                      <span>Delete?</span>
+                    ) : (
+                      <Trash2 size={13} aria-hidden="true" />
+                    )}
+                  </button>
+                ) : null}
               </div>
-              <div className="m-media-card-info">
-                <span className="m-media-card-name" title={item.name}>
-                  {item.name}
-                </span>
-                <span className="m-media-card-meta">
-                  {formatBytes(item.size)}
-                </span>
-              </div>
-            </button>
-          ))}
+            );
+          })}
         </div>
       ) : (
         /* List Mode View */
         <div className="m-media-list" role="list" aria-label="Media list">
-          <div className="m-media-list-header">
+          <div
+            className={`m-media-list-header ${variant === "popup" ? "m-media-list-header--with-actions" : ""}`}
+          >
             <span className="m-media-col-file">File</span>
             <span className="m-media-col-type">Type</span>
             <span className="m-media-col-size">Size</span>
             <span className="m-media-col-date">Uploaded</span>
+            {variant === "popup" ? <span className="m-media-col-actions">Actions</span> : null}
           </div>
-          {paginatedItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="listitem"
-              className="m-media-list-row"
-              onClick={() => handleItemClick(item)}
-              aria-label={`View ${item.name}`}
-            >
-              <div className="m-media-col-file m-media-list-file-cell">
-                <div className="m-media-list-thumb">
-                  {item.type === "image" ? (
-                    <img
-                      src={item.url}
-                      alt={item.name}
-                      className="m-media-list-img"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : item.type === "pdf" ? (
-                    <PdfThumbnail
-                      url={item.url}
-                      name={item.name}
-                      className="m-media-list-pdf"
-                      iconSize={18}
-                    />
-                  ) : (
-                    <div className="m-media-list-icon">
-                      {renderMediaIcon(item.type, 20)}
+          {paginatedItems.map((item) => {
+            const isConfirming = confirmingDeleteId === item.id;
+            const isDeleting = deletingId === item.id;
+            return (
+              <div
+                key={item.id}
+                role="listitem"
+                className={`m-media-list-row ${variant === "popup" ? "m-media-list-row--with-actions" : ""}`}
+              >
+                <button
+                  type="button"
+                  className="m-media-list-row-select"
+                  onClick={() => handleItemClick(item)}
+                  aria-label={`View ${item.name}`}
+                >
+                  <div className="m-media-col-file m-media-list-file-cell">
+                    <div className="m-media-list-thumb">
+                      {item.type === "image" ? (
+                        <img
+                          src={item.url}
+                          alt={item.name}
+                          className="m-media-list-img"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : item.type === "pdf" ? (
+                        <PdfThumbnail
+                          url={item.url}
+                          name={item.name}
+                          className="m-media-list-pdf"
+                          iconSize={18}
+                        />
+                      ) : (
+                        <div className="m-media-list-icon">
+                          {renderMediaIcon(item.type, 20)}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-                <div className="m-media-list-name-wrap">
-                  <span className="m-media-list-name" title={item.name}>
-                    {item.name}
-                  </span>
-                </div>
-              </div>
+                    <div className="m-media-list-name-wrap">
+                      <span className="m-media-list-name" title={item.name}>
+                        {item.name}
+                      </span>
+                    </div>
+                  </div>
 
-              <div className="m-media-col-type">
-                <span className={`m-media-badge-type m-media-badge-type--inline m-media-badge-type--${item.type}`}>
-                  {item.type.toUpperCase()}
-                </span>
-              </div>
+                  <div className="m-media-col-type">
+                    <span className={`m-media-badge-type m-media-badge-type--inline m-media-badge-type--${item.type}`}>
+                      {item.type.toUpperCase()}
+                    </span>
+                  </div>
 
-              <div className="m-media-col-size m-media-list-size">
-                {formatBytes(item.size)}
-              </div>
+                  <div className="m-media-col-size m-media-list-size">
+                    {formatBytes(item.size)}
+                  </div>
 
-              <div className="m-media-col-date m-media-list-date">
-                {formatDate(item.createdAt)}
+                  <div className="m-media-col-date m-media-list-date">
+                    {formatDate(item.createdAt)}
+                  </div>
+                </button>
+                {variant === "popup" ? (
+                  <div className="m-media-list-actions">
+                    <button
+                      type="button"
+                      className={`m-media-list-delete ${isConfirming ? "m-media-list-delete--confirm" : ""}`}
+                      disabled={isDeleting}
+                      onClick={(e) => handleInlineDeleteClick(e, item)}
+                      aria-label={isConfirming ? `Confirm delete ${item.name}` : `Delete ${item.name}`}
+                      title={isConfirming ? "Click again to confirm delete" : `Delete ${item.name}`}
+                    >
+                      {isDeleting ? (
+                        <Loader2 size={13} className="m-media-spin" aria-hidden="true" />
+                      ) : isConfirming ? (
+                        <span>Delete?</span>
+                      ) : (
+                        <Trash2 size={14} aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                ) : null}
               </div>
-            </button>
-          ))}
+            );
+          })}
         </div>
       )}
 
