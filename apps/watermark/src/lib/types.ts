@@ -6,7 +6,7 @@ export type WatermarkPreset =
   | "center"
   | "tile";
 
-export type OutputFormat = "image/jpeg" | "image/png";
+export type OutputFormat = "image/png" | "image/webp";
 
 export interface WatermarkSettings {
   preset: WatermarkPreset;
@@ -18,10 +18,8 @@ export interface WatermarkSettings {
   tileSpacing: number;
   /** Rotation angle in degrees for repeating full-picture mode (-45..45). */
   tileAngle: number;
-  /** Export MIME format. */
+  /** Export MIME format (strictly lossless PNG or WebP). */
   format: OutputFormat;
-  /** JPEG compression quality (0.5..1). */
-  jpegQuality: number;
 }
 
 export interface SelectedWatermark {

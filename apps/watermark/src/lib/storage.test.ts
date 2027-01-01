@@ -31,8 +31,7 @@ describe("watermark storage helpers", () => {
         opacity: 50,
         tileSpacing: 75,
         tileAngle: -20,
-        format: "image/png",
-        jpegQuality: 0.8,
+        format: "image/webp",
       },
     });
 
@@ -45,8 +44,7 @@ describe("watermark storage helpers", () => {
       opacity: 50,
       tileSpacing: 75,
       tileAngle: -20,
-      format: "image/png",
-      jpegQuality: 0.8,
+      format: "image/webp",
     });
   });
 
@@ -72,7 +70,7 @@ describe("watermark storage helpers", () => {
     expect(reselected[0].id).toBe("wm-4");
   });
 
-  it("clamps out-of-range slider values and seeds recentWatermarks from legacy v1 payloads", () => {
+  it("clamps out-of-range slider values and migrates legacy jpeg payloads to lossless PNG", () => {
     localStorage.setItem(
       "machi_watermark_prefs_v1",
       JSON.stringify({
@@ -83,8 +81,8 @@ describe("watermark storage helpers", () => {
           opacity: 1,
           tileSpacing: -10,
           tileAngle: 180,
-          format: "image/webp",
-          jpegQuality: 5,
+          format: "image/jpeg",
+          jpegQuality: 0.92,
         },
       })
     );
@@ -100,8 +98,7 @@ describe("watermark storage helpers", () => {
       opacity: 10,
       tileSpacing: 10,
       tileAngle: 45,
-      format: DEFAULT_WATERMARK_SETTINGS.format,
-      jpegQuality: 1,
+      format: "image/png",
     });
   });
 });

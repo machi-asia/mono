@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Image as ImageIcon } from "lucide-react";
 import { Card } from "@mono/components";
 import {
@@ -28,8 +28,39 @@ export function WatermarkPreview({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const photoHandleRef = useRef<LoadedImageHandle | null>(null);
   const wmHandleRef = useRef<LoadedImageHandle | null>(null);
+  const settingsRef = useRef<WatermarkSettings>(settings);
+  const rafIdRef = useRef<number | null>(null);
   const [dimensions, setDimensions] = useState<string | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
+
+  useEffect(() => {
+    settingsRef.current = settings;
+  }, [settings]);
+
+  const scheduleRedraw = useCallback(() => {
+    if (rafIdRef.current !== null) return;
+    let executed = false;
+    const run = () => {
+      executed = true;
+      rafIdRef.current = null;
+      if (canvasRef.current && photoHandleRef.current) {
+        drawWatermarkedCanvas(
+          canvasRef.current,
+          photoHandleRef.current.img,
+          wmHandleRef.current?.img ?? null,
+          settingsRef.current
+        );
+      }
+    };
+    if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+      const id = window.requestAnimationFrame(run);
+      if (!executed) {
+        rafIdRef.current = id;
+      }
+    } else {
+      run();
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -52,15 +83,7 @@ export function WatermarkPreview({
         const h = handle.img.naturalHeight || handle.img.height;
         setDimensions(`${w} × ${h} px`);
         setPreviewError(null);
-        if (canvasRef.current) {
-          drawWatermarkedCanvas(
-            canvasRef.current,
-            handle.img,
-            wmHandleRef.current?.img ?? null,
-            settings,
-            1280
-          );
-        }
+        scheduleRedraw();
       })
       .catch(() => {
         if (!active) return;
@@ -72,16 +95,14 @@ export function WatermarkPreview({
     };
     // Redraw on settings change happens in the dedicated effect below
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [photo?.id]);
+  }, [photo?.id, scheduleRedraw]);
 
   useEffect(() => {
     let active = true;
     if (!watermark?.url) {
       wmHandleRef.current?.revoke();
       wmHandleRef.current = null;
-      if (canvasRef.current && photoHandleRef.current) {
-        drawWatermarkedCanvas(canvasRef.current, photoHandleRef.current.img, null, settings, 1280);
-      }
+      scheduleRedraw();
       return;
     }
 
@@ -94,15 +115,7 @@ export function WatermarkPreview({
         wmHandleRef.current?.revoke();
         wmHandleRef.current = handle;
         setPreviewError(null);
-        if (canvasRef.current && photoHandleRef.current) {
-          drawWatermarkedCanvas(
-            canvasRef.current,
-            photoHandleRef.current.img,
-            handle.img,
-            settings,
-            1280
-          );
-        }
+        scheduleRedraw();
       })
       .catch(() => {
         if (!active) return;
@@ -112,23 +125,19 @@ export function WatermarkPreview({
     return () => {
       active = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [watermark?.url]);
+  }, [watermark?.url, scheduleRedraw]);
 
   useEffect(() => {
-    if (canvasRef.current && photoHandleRef.current) {
-      drawWatermarkedCanvas(
-        canvasRef.current,
-        photoHandleRef.current.img,
-        wmHandleRef.current?.img ?? null,
-        settings,
-        1280
-      );
-    }
-  }, [settings]);
+    settingsRef.current = settings;
+    scheduleRedraw();
+  }, [settings, scheduleRedraw]);
 
   useEffect(() => {
     return () => {
+      if (rafIdRef.current !== null && typeof window !== "undefined") {
+        window.cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
+      }
       photoHandleRef.current?.revoke();
       wmHandleRef.current?.revoke();
     };

@@ -18,7 +18,7 @@ const VALID_PRESETS: readonly WatermarkPreset[] = [
   "tile",
 ];
 
-const VALID_FORMATS: readonly OutputFormat[] = ["image/jpeg", "image/png"];
+const VALID_FORMATS: readonly OutputFormat[] = ["image/png", "image/webp"];
 
 export interface SavedWatermarkPrefs {
   watermark: SelectedWatermark | null;
@@ -126,12 +126,6 @@ export function loadSavedPreferences(): SavedWatermarkPrefs {
         DEFAULT_WATERMARK_SETTINGS.tileAngle
       ),
       format,
-      jpegQuality: clampNumber(
-        rawSettings?.jpegQuality,
-        0.5,
-        1,
-        DEFAULT_WATERMARK_SETTINGS.jpegQuality
-      ),
     };
 
     return { watermark, settings, recentWatermarks };

@@ -1,10 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { Download, FolderOpen, Stamp } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Download, FolderOpen, Stamp, X } from "lucide-react";
 import { AuthNavbar, useAuth } from "@mono/auth";
 import { Button, MediaLibrary, Tooltip, type MediaItem } from "@mono/components";
 import { resolveSafeRoleFromUser } from "@mono/database";
+import {
+  ExportCancelledError,
+  type ExportPhase,
+} from "@/lib/lossless-encoder";
 import {
   loadSavedPreferences,
   recordRecentWatermark,
@@ -50,8 +54,10 @@ export function WatermarkWorkspace() {
   const [photoPickerOpen, setPhotoPickerOpen] = useState(false);
 
   const [exporting, setExporting] = useState(false);
+  const [exportPhase, setExportPhase] = useState<ExportPhase | null>(null);
   const [exportProgress, setExportProgress] = useState({ current: 0, total: 0 });
   const [exportError, setExportError] = useState<string | null>(null);
+  const exportAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     if (!isClient) return;
@@ -60,13 +66,15 @@ export function WatermarkWorkspace() {
 
   useEffect(() => {
     return () => {
+      exportAbortRef.current?.abort();
+      exportAbortRef.current = null;
       for (const p of photos) {
         if (p.source === "local" && p.previewUrl.startsWith("blob:")) {
           URL.revokeObjectURL(p.previewUrl);
         }
       }
     };
-    // Only revoke remaining object URLs on unmount
+    // Only abort exports and revoke remaining object URLs on unmount
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -163,28 +171,58 @@ export function WatermarkWorkspace() {
     setExportError(null);
   }, []);
 
+  const handleCancelExport = useCallback(() => {
+    exportAbortRef.current?.abort();
+    exportAbortRef.current = null;
+    setExporting(false);
+    setExportPhase(null);
+    setExportError(null);
+  }, []);
+
   const handleDownloadSingle = useCallback(
     async (photo: QueuedPhoto) => {
       if (!watermark) {
         setExportError("Please pick a watermark image in Step 1 first.");
         return;
       }
+      exportAbortRef.current?.abort();
+      const controller = new AbortController();
+      exportAbortRef.current = controller;
+
       setExporting(true);
+      setExportPhase("rendering");
       setExportProgress({ current: 1, total: 1 });
       setExportError(null);
       try {
         const { blob, filename } = await renderWatermarkedBlob(
           photo,
           watermark.url,
-          settings
+          settings,
+          {
+            signal: controller.signal,
+            onPhase: (phase) => {
+              if (!controller.signal.aborted) {
+                setExportPhase(phase);
+              }
+            },
+          }
         );
-        triggerBlobDownload(blob, filename);
+        if (!controller.signal.aborted) {
+          triggerBlobDownload(blob, filename);
+        }
       } catch (err) {
+        if (err instanceof ExportCancelledError || controller.signal.aborted) {
+          return;
+        }
         setExportError(
           err instanceof Error ? err.message : "Could not export this photo."
         );
       } finally {
-        setExporting(false);
+        if (exportAbortRef.current === controller) {
+          exportAbortRef.current = null;
+          setExporting(false);
+          setExportPhase(null);
+        }
       }
     },
     [settings, watermark]
@@ -204,30 +242,55 @@ export function WatermarkWorkspace() {
       return;
     }
 
+    exportAbortRef.current?.abort();
+    const controller = new AbortController();
+    exportAbortRef.current = controller;
+
     setExporting(true);
+    setExportPhase("rendering");
     setExportProgress({ current: 0, total: photos.length });
     setExportError(null);
     try {
       const entries: Array<{ name: string; data: Uint8Array }> = [];
       for (let i = 0; i < photos.length; i += 1) {
+        if (controller.signal.aborted) {
+          throw new ExportCancelledError();
+        }
         setExportProgress({ current: i + 1, total: photos.length });
         const { blob, filename } = await renderWatermarkedBlob(
           photos[i],
           watermark.url,
-          settings
+          settings,
+          {
+            signal: controller.signal,
+            onPhase: (phase) => {
+              if (!controller.signal.aborted) {
+                setExportPhase(phase);
+              }
+            },
+          }
         );
         const bytes = new Uint8Array(await blob.arrayBuffer());
         entries.push({ name: filename, data: bytes });
       }
-      const zipBlob = createStoreZip(entries);
-      const stamp = new Date().toISOString().slice(0, 10);
-      triggerBlobDownload(zipBlob, `watermarked-photos-${stamp}.zip`);
+      if (!controller.signal.aborted) {
+        const zipBlob = createStoreZip(entries);
+        const stamp = new Date().toISOString().slice(0, 10);
+        triggerBlobDownload(zipBlob, `watermarked-photos-${stamp}.zip`);
+      }
     } catch (err) {
+      if (err instanceof ExportCancelledError || controller.signal.aborted) {
+        return;
+      }
       setExportError(
         err instanceof Error ? err.message : "Could not create ZIP file."
       );
     } finally {
-      setExporting(false);
+      if (exportAbortRef.current === controller) {
+        exportAbortRef.current = null;
+        setExporting(false);
+        setExportPhase(null);
+      }
     }
   }, [handleDownloadSingle, photos, settings, watermark]);
 
@@ -236,6 +299,18 @@ export function WatermarkWorkspace() {
     exportProgress.total > 0
       ? Math.round((exportProgress.current / exportProgress.total) * 100)
       : 0;
+  const formatLabel = settings.format === "image/webp" ? "WebP" : "PNG";
+  const exportButtonLabel = exporting
+    ? exportPhase === "compressing"
+      ? exportProgress.total > 1
+        ? `Compressing lossless ${formatLabel} (${exportProgress.current} of ${exportProgress.total})…`
+        : `Compressing lossless ${formatLabel}…`
+      : exportProgress.total > 1
+        ? `Rendering ${exportProgress.current} of ${exportProgress.total}…`
+        : "Rendering photo…"
+    : photos.length > 1
+      ? `Download All (${photos.length} photos .zip)`
+      : "Download Watermarked Photo";
 
   return (
     <div className="wm-body">
@@ -447,14 +522,14 @@ export function WatermarkWorkspace() {
                   File Format
                   <Tooltip
                     variant="help"
-                    content="JPG gives smaller files for sharing. PNG keeps sharpest edges and transparency."
+                    content="Both PNG and WebP are 100% lossless at maximum compression. PNG works everywhere; WebP produces smaller lossless files."
                   />
                 </span>
                 <div className="wm-pill-group" role="group" aria-label="Output format">
                   {(
                     [
-                      { value: "image/jpeg", label: "JPG" },
                       { value: "image/png", label: "PNG" },
+                      { value: "image/webp", label: "WebP" },
                     ] as Array<{ value: OutputFormat; label: string }>
                   ).map((opt) => (
                     <button
@@ -470,21 +545,30 @@ export function WatermarkWorkspace() {
               </div>
 
               <div className="wm-export-box">
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="lg"
-                  disabled={!canExport}
-                  loading={exporting}
-                  onClick={() => void handleDownloadAll()}
-                >
-                  <Download size={16} />
-                  {exporting
-                    ? `Processing ${exportProgress.current} of ${exportProgress.total}…`
-                    : photos.length > 1
-                      ? `Download All (${photos.length} photos .zip)`
-                      : "Download Watermarked Photo"}
-                </Button>
+                <div className="wm-export-actions">
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="lg"
+                    disabled={!canExport}
+                    loading={exporting}
+                    onClick={() => void handleDownloadAll()}
+                  >
+                    <Download size={16} />
+                    {exportButtonLabel}
+                  </Button>
+                  {exporting ? (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="lg"
+                      onClick={handleCancelExport}
+                    >
+                      <X size={16} />
+                      Cancel
+                    </Button>
+                  ) : null}
+                </div>
 
                 {exporting && exportProgress.total > 1 ? (
                   <div className="wm-progress-track" role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100}>

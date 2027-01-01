@@ -1,3 +1,8 @@
+import {
+  encodeLosslessCanvas,
+  ExportCancelledError,
+  type ExportPhase,
+} from "./lossless-encoder";
 import type {
   OutputFormat,
   QueuedPhoto,
@@ -13,8 +18,7 @@ export const DEFAULT_WATERMARK_SETTINGS: WatermarkSettings = {
   opacity: 65,
   tileSpacing: 45,
   tileAngle: -30,
-  format: "image/jpeg",
-  jpegQuality: 0.92,
+  format: "image/png",
 };
 
 export interface WatermarkPresetMeta {
@@ -128,7 +132,7 @@ export function buildWatermarkedFilename(
     .replace(/[\\/:*?"<>|]+/g, "_")
     .slice(0, 120);
   const base = cleaned || "photo";
-  const ext = format === "image/png" ? "png" : "jpg";
+  const ext = format === "image/webp" ? "webp" : "png";
   return `${base}-watermarked.${ext}`;
 }
 
@@ -185,6 +189,55 @@ export async function loadCorsSafeImage(source: string | File): Promise<LoadedIm
   return { img, revoke: () => {} };
 }
 
+function createHighQualityScaledCanvas(
+  source: HTMLImageElement,
+  targetWidth: number,
+  targetHeight: number
+): HTMLCanvasElement | null {
+  if (typeof document === "undefined") return null;
+
+  const srcW = source.naturalWidth || source.width || 1;
+  const srcH = source.naturalHeight || source.height || 1;
+  const destW = Math.max(1, Math.round(targetWidth));
+  const destH = Math.max(1, Math.round(targetHeight));
+
+  let currentSource: HTMLImageElement | HTMLCanvasElement = source;
+  let currW = srcW;
+  let currH = srcH;
+
+  // Progressive 2× halving avoids aliasing/blurring when downscaling watermarks >2×.
+  while (currW > destW * 2 || currH > destH * 2) {
+    const nextW = Math.max(destW, Math.round(currW / 2));
+    const nextH = Math.max(destH, Math.round(currH / 2));
+    if (nextW === currW && nextH === currH) break;
+
+    const stepCanvas = document.createElement("canvas");
+    stepCanvas.width = nextW;
+    stepCanvas.height = nextH;
+    const stepCtx = stepCanvas.getContext("2d");
+    if (!stepCtx) return null;
+
+    stepCtx.imageSmoothingEnabled = true;
+    stepCtx.imageSmoothingQuality = "high";
+    stepCtx.drawImage(currentSource, 0, 0, nextW, nextH);
+
+    currentSource = stepCanvas;
+    currW = nextW;
+    currH = nextH;
+  }
+
+  const finalCanvas = document.createElement("canvas");
+  finalCanvas.width = destW;
+  finalCanvas.height = destH;
+  const finalCtx = finalCanvas.getContext("2d");
+  if (!finalCtx) return null;
+
+  finalCtx.imageSmoothingEnabled = true;
+  finalCtx.imageSmoothingQuality = "high";
+  finalCtx.drawImage(currentSource, 0, 0, destW, destH);
+  return finalCanvas;
+}
+
 export function drawWatermarkedCanvas(
   canvas: HTMLCanvasElement,
   photoImg: HTMLImageElement,
@@ -209,6 +262,8 @@ export function drawWatermarkedCanvas(
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
   ctx.clearRect(0, 0, drawW, drawH);
   ctx.drawImage(photoImg, 0, 0, drawW, drawH);
 
@@ -219,31 +274,62 @@ export function drawWatermarkedCanvas(
   const layout = computeWatermarkPlacements(drawW, drawH, wmNatW, wmNatH, settings);
   const alpha = Math.min(1, Math.max(0.1, settings.opacity / 100));
 
+  const targetW = Math.max(1, Math.round(layout.width));
+  const targetH = Math.max(1, Math.round(layout.height));
+  const needsSteppedScale = wmNatW > targetW * 2 || wmNatH > targetH * 2;
+  const shouldCacheTile = layout.placements.length > 1;
+  const wmSource: HTMLImageElement | HTMLCanvasElement =
+    (needsSteppedScale || shouldCacheTile
+      ? createHighQualityScaledCanvas(wmImg, targetW, targetH)
+      : null) ?? wmImg;
+
   ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
   ctx.globalAlpha = alpha;
   for (const p of layout.placements) {
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    if (p.rotationRad !== 0) {
+    if (p.rotationRad === 0) {
+      const dx = Math.round(p.x - targetW / 2);
+      const dy = Math.round(p.y - targetH / 2);
+      ctx.drawImage(wmSource, dx, dy, targetW, targetH);
+    } else {
+      ctx.save();
+      ctx.translate(p.x, p.y);
       ctx.rotate(p.rotationRad);
+      ctx.drawImage(
+        wmSource,
+        -layout.width / 2,
+        -layout.height / 2,
+        layout.width,
+        layout.height
+      );
+      ctx.restore();
     }
-    ctx.drawImage(
-      wmImg,
-      -layout.width / 2,
-      -layout.height / 2,
-      layout.width,
-      layout.height
-    );
-    ctx.restore();
   }
   ctx.restore();
+}
+
+export interface RenderWatermarkedOptions {
+  signal?: AbortSignal;
+  onPhase?: (phase: ExportPhase) => void;
 }
 
 export async function renderWatermarkedBlob(
   photo: QueuedPhoto,
   watermarkUrl: string,
-  settings: WatermarkSettings
-): Promise<{ blob: Blob; filename: string }> {
+  settings: WatermarkSettings,
+  options?: RenderWatermarkedOptions
+): Promise<{
+  blob: Blob;
+  filename: string;
+  format: OutputFormat;
+  usedFallback: boolean;
+}> {
+  if (options?.signal?.aborted) {
+    throw new ExportCancelledError();
+  }
+
+  options?.onPhase?.("rendering");
   const photoSource = photo.file ?? photo.remoteUrl ?? photo.previewUrl;
   const [photoHandle, wmHandle] = await Promise.all([
     loadCorsSafeImage(photoSource),
@@ -251,23 +337,27 @@ export async function renderWatermarkedBlob(
   ]);
 
   try {
+    if (options?.signal?.aborted) {
+      throw new ExportCancelledError();
+    }
+
     const canvas = document.createElement("canvas");
     drawWatermarkedCanvas(canvas, photoHandle.img, wmHandle.img, settings);
 
-    const blob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob(
-        (b) => {
-          if (b) resolve(b);
-          else reject(new Error("Could not export watermarked photo."));
-        },
-        settings.format,
-        settings.format === "image/jpeg" ? settings.jpegQuality : undefined
-      );
+    if (options?.signal?.aborted) {
+      throw new ExportCancelledError();
+    }
+
+    const encoded = await encodeLosslessCanvas(canvas, settings.format, {
+      signal: options?.signal,
+      onPhase: options?.onPhase,
     });
 
     return {
-      blob,
-      filename: buildWatermarkedFilename(photo.name, settings.format),
+      blob: encoded.blob,
+      filename: buildWatermarkedFilename(photo.name, encoded.format),
+      format: encoded.format,
+      usedFallback: encoded.usedFallback,
     };
   } finally {
     photoHandle.revoke();
